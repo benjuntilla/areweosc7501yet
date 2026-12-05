@@ -26,7 +26,7 @@ jobs:
       # Commits on a PR branch can be work in progress, since the PR title becomes the
       # squash commit, but none may carry AI attribution: no AI co-author or sign-off,
       # no "Generated with" marker and no session trailer.
-      - uses: commit-check/commit-check-action@v2.18.2
+      - uses: commit-check/commit-check-action@v2.26.0
         env:
           CCHK_CONVENTIONAL_COMMITS: false
           CCHK_SUBJECT_MIN_LENGTH: 1
@@ -42,7 +42,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/dependency-review-action@v5.0.0
+      - uses: actions/dependency-review-action@v5.0.1
 
   verify:
     name: Lint, check, test and build
@@ -50,7 +50,7 @@ jobs:
     # Playwright's image has the browsers and the fonts that screenshots render with, and
     # `pnpm screenshots` renders in the same image. Keep its tag at the @playwright/test version.
     container:
-      image: mcr.microsoft.com/playwright:v1.64.1-noble@sha256:47b510dd9230bf0b9bfc9b20102241e577ea7a99334ab4c3ca19f19770e9b8ea
+      image: mcr.microsoft.com/playwright:v1.65.2-noble@sha256:d25b33f3d4d72b7cdc149823ebe8ced8df5d9cd2ceb543cfc92e1bfac071d2e5
       # The runner's user, who owns the checkout. As root, git refuses the checkout as unsafe.
       options: --user 1001
     timeout-minutes: 10
@@ -59,7 +59,7 @@ jobs:
         with:
           persist-credentials: false
       # The postinstall hook in .config/mise.toml runs pnpm install, which uses the frozen lockfile in CI.
-      - uses: jdx/mise-action@v5.2.3
+      - uses: jdx/mise-action@v5.5.0
       - run: node scripts/ci.ts
       - name: Upload screenshots
         if: failure()
