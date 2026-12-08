@@ -19,3 +19,9 @@ source = "https://github.com/expo/expo/pull/51289"
 date = 2026-10-27T17:25:46Z
 state = "working"
 source = "https://github.com/expo/expo/commit/9bd718d7e2725316d10cf8d47b214508bb4473d1"
+
+[[history]]
+date = 2026-12-02T15:45:17Z
+state = "done"
+source = "https://github.com/expo/expo/releases/tag/%40expo/cli%4058.1.23"
+version = "@expo/cli@58.1.23"
