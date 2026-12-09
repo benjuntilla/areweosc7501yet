@@ -1,0 +1,11 @@
+name = "Cogno"
+url = "https://cogno.rocks/"
+repo = "biberklatsche/Cogno"
+role = "terminal"
+category = "emulators"
+spec_revision = "0.4"
+
+[[history]]
+date = 2026-12-09
+state = "idle"
+source = "https://github.com/biberklatsche/Cogno/issues/185"
