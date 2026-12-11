@@ -9,3 +9,8 @@ spec_revision = "0.4"
 date = 2026-12-09
 state = "idle"
 source = "https://github.com/biberklatsche/Cogno/issues/185"
+
+[[history]]
+date = 2026-12-10
+state = "working"
+source = "https://github.com/biberklatsche/Cogno/pull/190"
