@@ -25,7 +25,7 @@
 	"devDependencies": {
 		"@axe-core/playwright": "4.14.0",
 		"@cloudflare/build-output-utils": "0.9.4",
-		"@cloudflare/config": "0.28.0",
+		"@cloudflare/config": "1.2.0",
 		"@distilled.cloud/core": "1.0.0-rc.17",
 		"@distilled.cloud/github": "1.0.0-rc.17",
 		"@double-great/stylelint-a11y": "3.8.1",

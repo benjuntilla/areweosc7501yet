@@ -24,8 +24,8 @@ importers:
         specifier: 0.9.4
         version: 0.9.4
       '@cloudflare/config':
-        specifier: 0.28.0
-        version: 0.28.0
+        specifier: 1.2.0
+        version: 1.2.0
       '@distilled.cloud/core':
         specifier: 1.0.0-rc.17
         version: 1.0.0-rc.17(effect@4.0.6)
@@ -183,6 +183,9 @@ packages:
 
   '@cloudflare/config@0.28.0':
     resolution: {integrity: sha512-2SaZn5rzNSxAR5VQYIlMm8+zHj2EGfLbaN+abYiPXDI42IFRCHSENpDxjAQpLj2NZnUVszHY4h6T1XljwHk5eQ==}
+
+  '@cloudflare/config@1.2.0':
+    resolution: {integrity: sha512-C4pVwVn73DQugjS6fd+KK03MifuATbxaUoVrdrRCVyoK2FGjC1OYvqS35Q5HmtXSDWVBn38ZlcXWFkXqZk5wVQ==}
 
   '@cloudflare/runtime-types@0.1.15':
     resolution: {integrity: sha512-E8WCMGir4IRp/ksqodMWGpxHJvgtfgW9lbVM5mNAdWrnonMNOtGocyxVt6hG8/RGW9sjFWR7F7Cp3SCF1Cz6zg==}
@@ -4126,6 +4129,10 @@ snapshots:
       '@cloudflare/config': 0.28.0
 
   '@cloudflare/config@0.28.0':
+    dependencies:
+      zod: 4.6.6
+
+  '@cloudflare/config@1.2.0':
     dependencies:
       zod: 4.6.6
 
