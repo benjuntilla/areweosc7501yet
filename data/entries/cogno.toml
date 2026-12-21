@@ -5,6 +5,9 @@ role = "terminal"
 category = "emulators"
 spec_revision = "0.4"
 
+[github]
+popular = false
+
 [[history]]
 date = 2026-12-09
 state = "idle"
@@ -14,3 +17,8 @@ source = "https://github.com/biberklatsche/Cogno/issues/185"
 date = 2026-12-10
 state = "working"
 source = "https://github.com/biberklatsche/Cogno/pull/190"
+
+[[history]]
+date = 2026-12-10T07:17:35Z
+state = "working"
+source = "https://github.com/biberklatsche/Cogno/commit/6ca5f73984db16ade1c4f98ed64b5a064ac7f698"
