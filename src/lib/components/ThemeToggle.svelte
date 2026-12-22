@@ -40,8 +40,10 @@
 			role="radio"
 			aria-checked={choice.theme === theme}
 			tabindex={choice.theme === theme ? 0 : -1}
-			onclick={() => choose(theme)}>{labels[theme]}</button
+			onclick={() => choose(theme)}
 		>
+			{labels[theme]}
+		</button>
 	{/each}
 </div>
 
@@ -60,7 +62,8 @@
 	}
 
 	button {
-		padding: var(--theme-toggle-padding) var(--theme-toggle-option-padding-x);
+		padding-block: var(--theme-toggle-padding);
+		padding-inline: var(--theme-toggle-option-padding-x);
 		color: var(--theme-toggle-label);
 		border-radius: var(--theme-toggle-option-radius);
 		transition: var(--transition-state);
@@ -73,9 +76,6 @@
 	[aria-checked='true'] {
 		color: var(--theme-toggle-label-active);
 		background: var(--theme-toggle-thumb);
-		box-shadow:
-			0 2px 2px -1px var(--theme-toggle-thumb-shadow),
-			0 1px 1px -0.5px var(--theme-toggle-thumb-shadow),
-			0 0 0 0.5px var(--theme-toggle-thumb-ring);
+		box-shadow: var(--theme-toggle-thumb-shadow);
 	}
 </style>

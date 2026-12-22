@@ -8,7 +8,7 @@
 	import SearchDialog from '#lib/components/SearchDialog.svelte';
 	import Sidebar from '#lib/components/Sidebar.svelte';
 	import TopBar from '#lib/components/TopBar.svelte';
-	import { siteTitle } from '#lib/meta.ts';
+	import { siteTitle, siteUrl } from '#lib/meta.ts';
 	import type { LayoutProps } from './$types';
 
 	let { data, children }: LayoutProps = $props();
@@ -45,9 +45,13 @@
 </script>
 
 <svelte:head>
+	<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
 	<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 	<link rel="preload" href={inter} as="font" type="font/woff2" crossorigin="anonymous" />
 	<link rel="alternate" type="application/atom+xml" title={siteTitle} href="/feed.xml" />
+	<meta property="og:image" content={new URL('/og.png', siteUrl).href} />
+	<meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
 
 <svelte:window {onkeydown} />
@@ -71,10 +75,11 @@
 <style>
 	.skip-link {
 		position: fixed;
-		inset-block-start: 16px;
-		inset-inline-start: clamp(24px, 50% - 536px, 64px);
+		inset-block-start: var(--page-skip-link-top);
+		inset-inline-start: var(--sidebar-inset);
 		z-index: 10;
-		padding: var(--nav-item-padding-y) var(--nav-item-padding-x);
+		padding-block: var(--nav-item-padding-y);
+		padding-inline: var(--nav-item-padding-x);
 		color: var(--content-text-strong);
 		background: var(--card-background);
 		border-radius: var(--nav-item-radius);
@@ -85,14 +90,18 @@
 		translate: 0 0;
 	}
 
+	/* The column centers in the window but stays clear of the sidebar. */
 	.column {
 		display: flex;
 		flex-direction: column;
 		gap: var(--layout-section-gap);
-		inline-size: 576px;
-		padding: var(--layout-page-padding-top) 0 var(--layout-page-padding-bottom);
-		/* stylelint-disable-next-line declaration-property-unit-allowed-list -- page grid: the 576px column centers in the window but stays clear of the sidebar */
-		margin-inline-start: max(272px, 50% - 288px);
+		inline-size: var(--page-column-width);
+		padding-block: var(--layout-page-padding-top) var(--layout-page-padding-bottom);
+		padding-inline: 0;
+		margin-inline-start: max(
+			var(--sidebar-inset-min) + var(--sidebar-width) + var(--sidebar-column-gap),
+			50% - var(--page-column-width) / 2
+		);
 	}
 
 	/* stylelint-disable-next-line a11y/no-outline-none -- main takes focus only from the skip link, which shows the ring */

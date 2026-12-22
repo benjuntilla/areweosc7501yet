@@ -2,7 +2,6 @@
 	import { cover } from '#lib/client/cover.svelte.ts';
 	import { loadSearch, searchKeys } from '#lib/client/search.ts';
 	import type { Side } from '#lib/domain/overview.ts';
-	import { Number as Num } from 'effect';
 	import { flushSync } from 'svelte';
 	import Icon from './Icon.svelte';
 	import Logo from './Logo.svelte';
@@ -79,7 +78,7 @@
 			settling = false;
 			goingUp = up > 0;
 			// Past either end of its way, the bar holds still, so the anchor moves along with the page.
-			anchor = Num.clamp(anchor, { minimum: y - height, maximum: y });
+			anchor = Math.min(Math.max(anchor, y - height), y);
 			shown = anchor + height - y;
 		}
 		lastY = y;
@@ -101,9 +100,7 @@
 
 <header
 	id="top-bar"
-	class:stays={cover.stays !== undefined}
-	class:pinned
-	class:settling
+	class={{ stays: cover.stays !== undefined, pinned, settling }}
 	style:--fade={cover.fade}
 	style:--shown="{shown}px"
 	style:--follow="{anchor}px {anchor + height}px"
@@ -126,7 +123,7 @@
 			<Icon name="search" />
 		</button>
 		<button
-			class="button"
+			class="button menu-button"
 			type="button"
 			aria-label="Menu"
 			aria-expanded={menuOpen}
@@ -181,7 +178,7 @@
 	/* A link or focus that scrolls up brings the bar back, so what it scrolls to lands below it. */
 	@media (width < 1100px) {
 		:global(:root) {
-			scroll-padding-block-start: calc(var(--layout-page-padding-top) * 2 + 36px);
+			scroll-padding-block-start: calc(var(--layout-page-padding-top) * 2 + var(--top-bar-height));
 		}
 	}
 
@@ -196,15 +193,17 @@
 	   the content, on a strip of the page's paper. Its place in the page stays empty. */
 	header:is(.pinned, :has(:global(:focus-visible))) {
 		position: static;
-		block-size: 36px;
+		block-size: var(--top-bar-height);
 		opacity: 1;
 	}
 
 	header:is(.pinned, :has(:global(:focus-visible))) > .top-bar {
 		position: fixed;
-		inset: 0 0 auto;
+		inset-block: 0 auto;
+		inset-inline: 0;
 		z-index: 1;
-		padding: var(--layout-page-padding-top) var(--layout-page-padding-x);
+		padding-block: var(--layout-page-padding-top);
+		padding-inline: var(--layout-page-padding-x);
 		background: var(--page-background);
 	}
 
@@ -216,6 +215,7 @@
 	/* Where it can, the page's own scrolling moves the bar, so it keeps up with the finger on iOS,
 	   which scrolls apart from scripts. Longhands, so the build keeps the duration at auto, which spans
 	   the range. */
+	/* stylelint-disable-next-line plugin/use-baseline -- without the check, browsers that lack it would hide the bar until scrolling stops */
 	@supports (animation-timeline: scroll()) and (animation-range: normal) {
 		header.pinned:not(.settling, :has(:global(:focus-visible))) > .top-bar {
 			animation-name: top-bar-follow;
@@ -265,15 +265,12 @@
 		color: var(--top-bar-icon-strong);
 		background: var(--top-bar-button-background);
 		border-radius: var(--top-bar-button-radius);
-		box-shadow:
-			0 2px 2px -1px var(--top-bar-button-shadow),
-			0 1px 1px -0.5px var(--top-bar-button-shadow),
-			0 0 0 0.5px var(--top-bar-button-ring);
+		box-shadow: var(--top-bar-button-shadow);
 	}
 
 	.button::before {
 		position: absolute;
-		inset: -4px;
+		inset: calc(var(--top-bar-button-hit-outset) * -1);
 		content: '';
 	}
 
@@ -282,11 +279,10 @@
 		max-inline-size: none;
 		block-size: 100%;
 		max-block-size: none;
-		padding: var(--layout-page-padding-top) var(--layout-page-padding-x) var(--menu-padding-bottom);
+		padding-block: var(--layout-page-padding-top) var(--menu-padding-bottom);
+		padding-inline: var(--layout-page-padding-x);
 		margin: 0;
-		/* stylelint-disable-next-line property-layout-mappings -- overflow-block needs Safari 26 */
 		overflow-y: auto;
-		/* stylelint-disable-next-line plugin/use-baseline -- where it is missing, the page behind scrolls along with the menu */
 		overscroll-behavior: contain;
 		color: inherit;
 		background: var(--page-background);
@@ -300,7 +296,8 @@
 	}
 
 	.sheet :global(.item) {
-		padding: var(--menu-item-padding-y) var(--menu-item-padding-x);
+		padding-block: var(--menu-item-padding-y);
+		padding-inline: var(--menu-item-padding-x);
 		font-size: var(--type-body-size);
 		line-height: var(--type-body-line-height);
 		border-radius: var(--menu-item-radius);
@@ -317,7 +314,7 @@
 	}
 
 	.sheet :global(.group) {
-		padding: var(--menu-group-padding-top) 0 var(--menu-group-padding-bottom)
-			var(--menu-item-padding-x);
+		padding-block: var(--menu-group-padding-top) var(--menu-group-padding-bottom);
+		padding-inline: var(--menu-item-padding-x) 0;
 	}
 </style>

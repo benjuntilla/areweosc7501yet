@@ -47,8 +47,7 @@
 		{#if category.more.length > 0}
 			<div
 				bind:this={tail}
-				class="tail"
-				class:open={expanded}
+				class={['tail', { open: expanded }]}
 				id="{category.id}-more"
 				style:--fold-shift="{foldShift}px"
 			>
@@ -63,14 +62,14 @@
 			</div>
 			<button
 				bind:this={toggle}
-				class="more-chip type-small"
-				class:open={expanded}
-				class:folded
+				class={['more-chip type-small', { open: expanded, folded }]}
 				type="button"
 				aria-expanded={expanded}
 				aria-controls="{category.id}-more"
-				{onclick}>{expanded ? 'Show fewer' : `+ ${category.more.length} more`}</button
+				{onclick}
 			>
+				{expanded ? 'Show fewer' : `+ ${category.more.length} more`}
+			</button>
 		{/if}
 	</div>
 </section>
@@ -87,7 +86,7 @@
 		flex-wrap: wrap;
 		gap: var(--chip-list-row-gap) var(--chip-list-gap);
 		align-items: center;
-		transition: margin-block-end var(--motion-toc-unfold-duration) cubic-bezier(0.4, 0, 0.2, 1);
+		transition: margin-block-end var(--motion-toc-unfold-duration) var(--motion-ease-fold);
 	}
 
 	/* A folded tail still starts a flex line of its own, so take back the row gap above it. */
@@ -106,7 +105,7 @@
 		grid-template-rows: 0fr;
 		order: 2;
 		transition:
-			grid-template-rows var(--motion-toc-unfold-duration) cubic-bezier(0.4, 0, 0.2, 1),
+			grid-template-rows var(--motion-toc-unfold-duration) var(--motion-ease-fold),
 			visibility 0s var(--motion-toc-unfold-duration);
 	}
 
@@ -153,7 +152,8 @@
 
 	.more-chip {
 		order: 1;
-		padding: var(--more-chip-padding-y) var(--more-chip-padding-x);
+		padding-block: var(--more-chip-padding-y);
+		padding-inline: var(--more-chip-padding-x);
 		color: var(--chip-label-muted);
 		background: var(--chip-background);
 		border-radius: var(--more-chip-radius);

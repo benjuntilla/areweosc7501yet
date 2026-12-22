@@ -1,5 +1,10 @@
 import type { Config } from 'stylelint';
 
+// Primitives and the steps that alias them are named by value, like --neutral-57-a080 or --space-2.
+const primitiveToken = /var\(\s*--(?:font-[\w-]+|[\w-]+-(?:a?\d+|full))\s*[,)]/u;
+// 0s is fine, as in a delay.
+const literalDuration = /\b(?!0m?s\b)[\d.]+m?s\b/u;
+
 export default {
 	extends: [
 		'stylelint-config-standard',
@@ -22,50 +27,59 @@ export default {
 		'selector-max-id': 0,
 		'selector-max-specificity': '0,3,1',
 
-		'property-layout-mappings': 'flow-relative',
+		// The flow-relative overflow properties need Safari 26.
+		'property-layout-mappings': ['flow-relative', { ignoreProperties: [/^overflow/u] }],
 		'unit-layout-mappings': 'flow-relative',
 		'value-keyword-layout-mappings': 'flow-relative',
 
 		'a11y/no-outline-none': true,
 		'plugin/use-baseline': [
 			true,
-			{ available: 'newly', ignoreProperties: { 'font-family': ['ui-monospace'] } }
+			{
+				available: 'newly',
+				ignoreProperties: {
+					'font-family': ['ui-monospace'],
+					// Where it is missing, the page behind scrolls along.
+					'overscroll-behavior': ['contain']
+				}
+			}
 		],
 
-		// Colors, spacing, radii and type come from tokens.
+		// Colors, lengths, durations, easings, opacities and type come from tokens.
 		'color-no-hex': true,
 		// A mask only reads alpha, so black there means opaque, not a color.
 		'color-named': ['never', { ignoreProperties: ['/^mask/'] }],
-		'function-disallowed-list': [
-			'rgb',
-			'rgba',
-			'hsl',
-			'hsla',
-			'hwb',
-			'lab',
-			'lch',
-			'oklab',
-			'oklch',
-			'color'
-		],
+		'function-disallowed-list': [/^(rgba?|hsla?|hwb|(ok)?(lab|lch)|color|cubic-bezier)$/u],
+		// Media queries can't read custom properties, so breakpoints stay in px.
+		'unit-disallowed-list': [['px', 'rem'], { ignoreMediaFeatureNames: { px: ['width'] } }],
 		// Unlike declaration-strict-value, this also sees lengths inside calc(), min() and max().
 		'declaration-property-unit-allowed-list': {
-			'/^(margin|padding)|gap$|radius$|^(font-size|letter-spacing)$/': ['%']
+			// An em margin scales with the text it sits in.
+			'/^margin/': ['%', 'em'],
+			'/^padding|gap$|radius$|^(font-size|letter-spacing)$/': ['%']
 		},
-		// Weights and line heights are often unitless, so the unit rule can't see them.
+		// Weights, line heights and opacities are often unitless, so the unit rules can't see them.
 		'scale-unlimited/declaration-strict-value': [
-			['font-weight', 'line-height'],
-			{ ignoreValues: ['inherit'], ignoreAtRules: ['@font-face'] }
-		],
-		// The space, radius and stroke steps are named by value and alias one size each in every mode,
-		// so they count as primitives too.
-		'declaration-property-value-disallowed-list': [
+			['font-weight', 'line-height', 'opacity'],
 			{
-				'/.*/': [
-					/var\(\s*--(?:(?:neutral|amber|gray|green|indigo|lavender|lime|mix|orange|pink|red|violet|size|font|space|radius|stroke)-|opacity-\d)/u
-				]
-			},
-			{ message: 'Use a semantic or component token, not a primitive one' }
+				ignoreValues: { 'font-weight': 'inherit', 'line-height': 'inherit', opacity: ['0', '1'] },
+				ignoreAtRules: ['@font-face']
+			}
+		],
+		'declaration-property-value-disallowed-list': [
+			{ '/.*/': [primitiveToken, literalDuration] },
+			{ message: 'Use a semantic or component token, not a primitive one or a literal duration' }
 		]
-	}
+	},
+	overrides: [
+		{
+			// The card is drawn larger than any site breakpoint, so its sizes aren't tokens.
+			files: ['../src/routes/og.png/ShareCard.svelte'],
+			rules: {
+				'unit-disallowed-list': null,
+				'declaration-property-unit-allowed-list': null,
+				'scale-unlimited/declaration-strict-value': null
+			}
+		}
+	]
 } satisfies Config;

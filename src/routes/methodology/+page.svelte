@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { siteTitle } from '#lib/meta.ts';
+	import Head from '#lib/components/Head.svelte';
 	import StateGlyph from '#lib/components/StateGlyph.svelte';
 	import StateWord from '#lib/components/StateWord.svelte';
 	import { featuredStars, ladderRows } from '#lib/domain/derive.ts';
@@ -22,13 +23,10 @@
 	const spec = 'https://www.superlogical.com/rex/docs/build/program-status';
 </script>
 
-<svelte:head>
-	<title>Methodology · {siteTitle}</title>
-	<meta
-		name="description"
-		content="How {siteTitle} decides each state and each verdict, and where its data comes from."
-	/>
-</svelte:head>
+<Head
+	title="Methodology"
+	description="How {siteTitle} decides each state and each verdict, and where its data comes from."
+/>
 
 {#snippet definition(section: { id: string; label: string }, state: State)}
 	<h2 class="type-h2 definition" id={section.id}>
@@ -115,7 +113,7 @@
 			Thus the verdict can change before a release. The entry counts as half because users cannot use
 			it yet.
 		</p>
-		<table class="ladder type-small">
+		<table class="type-small">
 			<thead>
 				<tr><th scope="col">Score</th><th scope="col">Word</th></tr>
 			</thead>
@@ -130,9 +128,9 @@
 	<section aria-labelledby={roles.id}>
 		<h2 class="type-h2" id={roles.id}>{roles.label}</h2>
 		<p>
-			This site uses the terms program and terminal <a href="{spec}#conventions"
-				>as the spec defines them</a
-			>.
+			This site uses the terms program and terminal <a href="{spec}#conventions">
+				as the spec defines them
+			</a>.
 		</p>
 		<p>
 			If a library or engine helps a program send reports, it is under programs. If it helps a
@@ -156,17 +154,19 @@
 			OSC 7501 is at its fourth revision, and more revisions are likely. Each entry MUST record the
 			spec revision of its last check. A new revision MUST NOT change the state of an entry. If a
 			new revision affects an entry, that entry SHOULD get a note. The <a
-				href="{spec}#revision-history">revision history</a
-			> of the spec has the details.
+				href="{spec}#revision-history"
+			>
+				revision history
+			</a> of the spec has the details.
 		</p>
 	</section>
 
 	<section aria-labelledby={checks.id}>
 		<h2 class="type-h2" id={checks.id}>{checks.label}</h2>
 		<p>
-			Each Monday, a <a href="https://github.com/benjuntilla/areweosc7501yet/actions"
-				>GitHub Action</a
-			>
+			Each Monday, a <a href="https://github.com/benjuntilla/areweosc7501yet/actions">
+				GitHub Action
+			</a>
 			finds new PRs and issues that mention OSC 7501. The action also compares each <StateWord
 				state="working"
 			/> entry with the latest release of its project. The action puts all findings into one PR. A person
@@ -176,19 +176,17 @@
 			Each entry shows the date of its last check. If the action cannot follow the last history
 			block of an entry, a person SHOULD check that entry manually at least every 30 days. The
 			action can follow a PR, an issue, a commit, or a release in the GitHub repo of the project. If
-			a featured entry changes state, the change shows in the <a
-				href="/feed.xml"
-				data-sveltekit-reload>Atom feed</a
-			>.
+			a featured entry changes state, the change shows on <a href="/changes">Changes</a> and in the
+			<a href="/feed.xml" data-sveltekit-reload>Atom feed</a>.
 		</p>
 	</section>
 
 	<section aria-labelledby={sources.id}>
 		<h2 class="type-h2" id={sources.id}>{sources.label}</h2>
 		<p>
-			The first list came from <a href="https://github.com/hyeebeen/awesome-osc7501"
-				>awesome-osc7501</a
-			>
+			The first list came from <a href="https://github.com/hyeebeen/awesome-osc7501">
+				awesome-osc7501
+			</a>
 			by hyeebeen. We checked the featured entries against primary sources. Like that list, our data is
 			CC0. <a href="/data.json" data-sveltekit-reload>/data.json</a> has every entry and its history.
 		</p>
@@ -212,32 +210,8 @@
 		font-weight: var(--type-weight-medium);
 	}
 
-	.ladder {
-		inline-size: 100%;
-		border-collapse: collapse;
-		background: var(--card-background);
-		border-radius: var(--card-radius);
-		box-shadow: var(--card-elevation);
-	}
-
-	th,
-	td {
-		padding: var(--table-cell-padding-y) var(--table-cell-padding-x);
-		font-weight: inherit;
-		text-align: start;
-	}
-
-	thead th {
-		color: var(--content-text-muted);
-	}
-
 	tbody th {
-		inline-size: 160px;
+		inline-size: var(--table-row-head-width);
 		color: var(--content-text-strong);
-	}
-
-	tr + tr,
-	tbody tr {
-		border-block-start: 1px solid var(--content-divider);
 	}
 </style>

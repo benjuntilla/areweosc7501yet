@@ -39,22 +39,21 @@
 
 <style>
 	/* The sidebar scrolls, and a scroll box clips what reaches past it. So it reaches past its content
-	   by a focus ring's width and its 2 px offset, and the rings show in full. */
+	   by a focus ring's width and offset, and the rings show in full. */
 	.sidebar {
-		--ring-room: calc(var(--focus-ring-stroke-width) + 2px);
+		--ring-room: calc(var(--focus-ring-stroke-width) + var(--focus-ring-offset));
 
 		position: fixed;
 		inset-block-start: var(--layout-page-padding-top);
-		inset-inline-start: clamp(24px, 50% - 536px, 64px);
+		inset-inline-start: var(--sidebar-inset);
 		box-sizing: content-box;
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
-		inline-size: 200px;
+		inline-size: var(--sidebar-width);
 		max-block-size: calc(100svb - var(--layout-page-padding-top) - var(--ring-room));
 		padding: var(--ring-room);
 		margin: calc(var(--ring-room) * -1);
-		/* stylelint-disable-next-line property-layout-mappings -- overflow-block needs Safari 26 */
 		overflow-y: auto;
 
 		/* Focus scrolls clear of the fades below. */
@@ -86,7 +85,7 @@
 		initial-value: 0;
 	}
 
-	@supports (animation-timeline: scroll()) and (animation-range: normal) {
+	@supports (animation-timeline: scroll()) {
 		.sidebar {
 			/* Longhands, so the build keeps the duration at auto, which spans each range. */
 			animation-name: sidebar-fade-start, sidebar-fade-end;
@@ -112,11 +111,13 @@
 	}
 
 	.sidebar > :global(.search) {
-		margin: var(--sidebar-search-margin-top) 0 var(--sidebar-search-margin-bottom);
+		margin-block: var(--sidebar-search-margin-top) var(--sidebar-search-margin-bottom);
+		margin-inline: 0;
 	}
 
 	.sidebar > :global(.theme-toggle) {
-		margin: var(--sidebar-theme-toggle-margin-top) 0 var(--layout-page-padding-top);
+		margin-block: var(--sidebar-theme-toggle-margin-top) var(--layout-page-padding-top);
+		margin-inline: 0;
 	}
 
 	@media (width < 1100px) {

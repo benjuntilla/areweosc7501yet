@@ -49,8 +49,7 @@
 </script>
 
 <aside
-	class="rail"
-	class:drawn={image !== undefined}
+	class={['rail', { drawn: image !== undefined }]}
 	aria-label="Adoption"
 	style:--warp-reach="{warp / 2}px"
 	style:--tile="{tile}px"
@@ -95,33 +94,38 @@
 			style:--working="{pct(side, side.working)}%"
 		>
 			<span
-				class="label type-caption"
-				class:shown={!overview || cover.covered[side.id] === true}
+				class={['label type-caption', { shown: !overview || cover.covered[side.id] === true }]}
 				aria-hidden="true"
 			>
 				<span class="line name" style:--i="0"><Icon name={side.role} size={12} />{side.name}</span>
-				<span class="line" style:--i="1"
-					><StateGlyph state="done" size={12} />{side.done} of {side.featured} done</span
-				>
-				<span class="line" style:--i="2"
-					><StateGlyph state="working" size={12} />{side.working} working</span
-				>
+				<span class="line" style:--i="1">
+					<StateGlyph state="done" size={12} />{side.done} of {side.featured} done
+				</span>
+				<span class="line" style:--i="2">
+					<StateGlyph state="working" size={12} />{side.working} working
+				</span>
 			</span>
 			<span class="bar">
-				<span class="fill"><span class="field" {@attach warpOnce}></span></span>
+				<span class="fill grain"><span class="field" {@attach warpOnce}></span></span>
 			</span>
 		</a>
 	{/each}
 </aside>
 
 <style>
+	/* The rail takes the room right of the column, less a gap, between a smallest and a largest width. */
 	.rail {
 		position: fixed;
-		inset: 12px 12px 12px auto;
+		inset-block: var(--rail-inset);
+		inset-inline: auto var(--rail-inset);
 		display: flex;
 		flex-direction: column;
 		gap: var(--rail-gap);
-		inline-size: clamp(80px, 50% - 460px, 480px);
+		inline-size: clamp(
+			var(--rail-min-width),
+			50% - var(--page-column-width) / 2 - var(--rail-content-gap) - var(--rail-inset),
+			var(--rail-max-width)
+		);
 	}
 
 	@media (width < 1100px) {
@@ -181,6 +185,8 @@
 
 	/* Done shows the field in full; working above it shows the field faintly. */
 	.fill {
+		--grain-opacity: var(--rail-grain-opacity);
+
 		position: absolute;
 		inset: 0;
 		mask: linear-gradient(
@@ -190,23 +196,6 @@
 				calc(var(--done) + var(--working)),
 			transparent 0
 		);
-	}
-
-	/* White noise, blended overlay, so the grain lightens and darkens without shifting hue. */
-	.fill::after {
-		position: absolute;
-		inset: 0;
-		content: '';
-		background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 1.48 0 0 -0.24  0 1.48 0 0 -0.24  0 1.48 0 0 -0.24  0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
-		mix-blend-mode: overlay;
-		opacity: calc(var(--rail-grain-opacity) / 100);
-	}
-
-	/* One grain dot per screen pixel. */
-	@media (resolution >= 2x) {
-		.fill::after {
-			background-size: 100px;
-		}
 	}
 
 	/* The ramp is twice the bar's height. Scrolling the page slides the field up, from the ramp's
@@ -268,7 +257,7 @@
 	.label {
 		position: absolute;
 		inset-block-start: 0;
-		inset-inline-end: calc(100% + 12px);
+		inset-inline-end: calc(100% + var(--rail-label-offset));
 		display: flex;
 		flex-direction: column;
 		white-space: nowrap;

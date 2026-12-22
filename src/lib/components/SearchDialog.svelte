@@ -32,11 +32,14 @@
 		)
 			return swap();
 		from.style.viewTransitionName = 'search';
-		await document.startViewTransition(() => {
+		const transition = document.startViewTransition(() => {
 			from.style.viewTransitionName = '';
 			to.style.viewTransitionName = 'search';
 			swap();
-		}).finished;
+		});
+		// A resize skips the animation and rejects ready, but the swap still happens.
+		transition.ready.catch(() => {});
+		await transition.finished;
 		to.style.viewTransitionName = '';
 	};
 
@@ -130,9 +133,9 @@
 			autocomplete="off"
 			spellcheck="false"
 		/>
-		<button class="esc" type="button" aria-label="Close search (esc)" onclick={() => void close()}
-			>esc</button
-		>
+		<button class="esc" type="button" aria-label="Close search (esc)" onclick={() => void close()}>
+			esc
+		</button>
 	</div>
 	{#if matches.length > 0}
 		<div bind:this={list} class="list" id="search-list" role="listbox" aria-label="Programs">
@@ -152,12 +155,13 @@
 							onclick={() => go(match.slug)}
 						>
 							<StateGlyph state={match.state} />
-							<span class="name type-small"
-								>{#each match.parts as part, i (i)}{#if i % 2 === 1}<mark>{part}</mark
-										>{:else}{part}{/if}{/each}</span
-							>
+							<span class="name type-small">
+								{#each match.parts as part, i (i)}{#if i % 2 === 1}<mark>
+											{part}
+										</mark>{:else}{part}{/if}{/each}
+							</span>
 							<span class="state">{match.state}</span>
-							<span class="enter" aria-hidden="true">↵</span>
+							<span class="enter"><Icon name="enter" size={12} /></span>
 						</div>
 					{/each}
 				</div>
@@ -167,9 +171,9 @@
 		<div class="empty">
 			<p class="type-h3">Nothing matches “{q}”.</p>
 			<p class="type-body">
-				If you think it belongs here, <a href="/contribute" onclick={() => dialog?.close()}
-					>add it</a
-				>
+				If you think it belongs here, <a href="/contribute" onclick={() => dialog?.close()}>
+					add it
+				</a>
 				and we’ll check.
 			</p>
 		</div>
@@ -191,7 +195,7 @@
 	.search-dialog {
 		position: absolute;
 		inset-block: calc(var(--scroll-y) + 12vb) auto;
-		inline-size: min(var(--search-dialog-width), 100vi - 32px);
+		inline-size: min(var(--search-dialog-width), 100vi - var(--layout-page-padding-x) * 2);
 		max-inline-size: none;
 		max-block-size: min(var(--search-dialog-max-height), 76vb);
 		padding: 0;
@@ -257,16 +261,16 @@
 	}
 
 	.list {
-		padding: 0 var(--search-dialog-results-padding) var(--search-dialog-results-padding);
-		/* stylelint-disable-next-line property-layout-mappings -- overflow-block needs Safari 26 */
+		padding-block: 0 var(--search-dialog-results-padding);
+		padding-inline: var(--search-dialog-results-padding);
 		overflow-y: auto;
-		/* stylelint-disable-next-line plugin/use-baseline -- where it is missing, the page behind scrolls along with the list */
 		overscroll-behavior: contain;
 	}
 
 	.heading {
-		padding: var(--search-dialog-heading-padding-top) var(--search-dialog-item-padding-x)
+		padding-block: var(--search-dialog-heading-padding-top)
 			var(--search-dialog-heading-padding-bottom);
+		padding-inline: var(--search-dialog-item-padding-x);
 		color: var(--search-dialog-meta);
 	}
 
@@ -274,7 +278,8 @@
 		display: flex;
 		gap: var(--search-dialog-item-gap);
 		align-items: center;
-		padding: var(--search-dialog-item-padding-y) var(--search-dialog-item-padding-x);
+		padding-block: var(--search-dialog-item-padding-y);
+		padding-inline: var(--search-dialog-item-padding-x);
 		cursor: pointer;
 		border-radius: var(--search-dialog-item-radius);
 	}
@@ -296,15 +301,16 @@
 		border-radius: var(--search-dialog-mark-radius);
 	}
 
-	.state,
-	.enter {
+	.state {
 		font-size: var(--search-dialog-state-size);
 		line-height: var(--search-dialog-state-line-height);
 		color: var(--search-dialog-meta);
 	}
 
 	.enter {
+		display: flex;
 		visibility: hidden;
+		color: var(--search-dialog-meta);
 	}
 
 	.option[aria-selected='true'] .enter {
@@ -315,8 +321,8 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--search-dialog-empty-gap);
-		padding: var(--search-dialog-empty-padding-top) var(--search-dialog-input-padding-x)
-			var(--search-dialog-empty-padding-bottom);
+		padding-block: var(--search-dialog-empty-padding-top) var(--search-dialog-empty-padding-bottom);
+		padding-inline: var(--search-dialog-input-padding-x);
 		color: var(--search-dialog-meta);
 	}
 

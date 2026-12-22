@@ -4,8 +4,11 @@ repo = "wezterm/wezterm"
 role = "terminal"
 category = "emulators"
 spec_revision = "0.4"
-last_checked_date = 2026-10-24
-history = []
 
 [github]
 popular = true
+
+[[history]]
+date = 2026-12-12T15:33:50Z
+state = "idle"
+source = "https://github.com/wezterm/wezterm/issues/8474"

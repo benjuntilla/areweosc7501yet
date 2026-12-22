@@ -57,16 +57,16 @@
 		overflow: hidden;
 		background: var(--card-background);
 		border-radius: var(--card-radius);
-		box-shadow: var(--card-elevation);
+		box-shadow: var(--card-shadow);
 	}
 
 	.head {
 		display: flex;
 		gap: var(--code-block-head-gap);
 		align-items: center;
-		padding: var(--code-block-head-padding-y) var(--code-block-head-padding-right)
-			var(--code-block-head-padding-y) var(--code-block-padding-x);
-		border-block-end: 1px solid var(--content-divider);
+		padding-block: var(--code-block-head-padding-y);
+		padding-inline: var(--code-block-padding-x) var(--code-block-head-padding-right);
+		border-block-end: var(--content-divider-width) solid var(--content-divider);
 	}
 
 	.label,
@@ -103,10 +103,9 @@
 
 	/* Code never wraps: long lines scroll sideways inside the card. */
 	.card :global(pre) {
-		padding: var(--code-block-padding-top) var(--code-block-padding-x)
-			var(--code-block-padding-bottom);
+		padding-block: var(--code-block-padding-top) var(--code-block-padding-bottom);
+		padding-inline: var(--code-block-padding-x);
 		margin: 0;
-		/* stylelint-disable-next-line property-layout-mappings -- overflow-inline needs Safari 26 */
 		overflow-x: auto;
 		white-space: pre;
 	}

@@ -1,0 +1,5 @@
+{
+	// For svelte-check. TypeScript 7 needs the mapper to read Svelte files, and oxlint rejects it in tsconfig.json.
+	"extends": "./tsconfig.json",
+	"contentMappers": [{ "package": "@sveltejs/ts-content-mapper" }]
+}

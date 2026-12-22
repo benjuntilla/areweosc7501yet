@@ -21,9 +21,12 @@
 }
 
 :root {
-	--card-elevation:
-		0 4px 6px -3px var(--card-shadow), 0 2px 2px -1px var(--card-shadow),
-		0 1px 1px 0 var(--card-shadow), 0 0 0 1px var(--card-ring);
+	/* The sidebar sits left of the centered column, between a smallest and a largest inset. */
+	--sidebar-inset: clamp(
+		var(--sidebar-inset-min),
+		50% - var(--page-column-width) / 2 - var(--sidebar-column-gap) - var(--sidebar-width),
+		var(--sidebar-inset-max)
+	);
 
 	/* Lift: an item rises into place as it fades in, and sinks as it fades out. */
 	--transition-lift-in:
@@ -134,7 +137,32 @@ a[href^='http']::after {
 
 :focus-visible {
 	outline: var(--focus-ring-stroke-width) solid var(--focus-ring-stroke);
-	outline-offset: 2px;
+	outline-offset: var(--focus-ring-offset);
+}
+
+table {
+	inline-size: 100%;
+	border-collapse: collapse;
+	background: var(--card-background);
+	border-radius: var(--card-radius);
+	box-shadow: var(--card-shadow);
+}
+
+th,
+td {
+	padding-block: var(--table-cell-padding-y);
+	padding-inline: var(--table-cell-padding-x);
+	font-weight: inherit;
+	text-align: start;
+}
+
+thead th {
+	color: var(--content-text-muted);
+}
+
+tr + tr,
+tbody tr {
+	border-block-start: var(--content-divider-width) solid var(--content-divider);
 }
 
 .type-h1 {
@@ -203,15 +231,14 @@ a[href^='http']::after {
 
 .visually-hidden:not(:focus-within, :active) {
 	position: absolute;
-	inline-size: 1px;
-	block-size: 1px;
+	inline-size: var(--visually-hidden-size);
+	block-size: var(--visually-hidden-size);
 	overflow: hidden;
 	white-space: nowrap;
 	clip-path: inset(50%);
 }
 
-/* State names in running text get their glyph in front. */
-/* stylelint-disable declaration-property-unit-allowed-list -- spaced in em to scale with the text around it */
+/* State names in running text get their glyph in front, spaced in em to scale with the text. */
 .state-inline {
 	margin-inline-start: 0.2em;
 	white-space: nowrap;
@@ -224,7 +251,6 @@ a[href^='http']::after {
 	margin-inline-end: 0.15em;
 	vertical-align: -0.075em;
 }
-/* stylelint-enable declaration-property-unit-allowed-list */
 
 .page {
 	display: flex;
@@ -253,4 +279,22 @@ a[href^='http']::after {
 	font-size: var(--type-code-size);
 	line-height: var(--type-code-size);
 	letter-spacing: var(--type-code-tracking);
+}
+
+/* Grain: white noise, blended overlay, so it lightens and darkens without shifting hue. The element
+   sets --grain-opacity, a percentage, and is positioned. */
+.grain::after {
+	position: absolute;
+	inset: 0;
+	content: '';
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 1.48 0 0 -0.24  0 1.48 0 0 -0.24  0 1.48 0 0 -0.24  0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+	mix-blend-mode: overlay;
+	opacity: calc(var(--grain-opacity) / 100);
+}
+
+/* One grain dot per screen pixel. */
+@media (resolution >= 2x) {
+	.grain::after {
+		background-size: calc(var(--grain-tile-size) / 2);
+	}
 }

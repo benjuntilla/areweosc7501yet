@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { hoverIntent, placeUnder } from '#lib/client/popover.ts';
 	import type { Chip } from '#lib/domain/overview.ts';
+	import MiddleEllipsis from './MiddleEllipsis.svelte';
 	import StateGlyph from './StateGlyph.svelte';
 
 	let { chip, highlight = false }: { chip: Chip; highlight?: boolean } = $props();
@@ -13,12 +14,6 @@
 	// Hover opens the popover once the pointer rests on the chip. It waits for the pointer to move,
 	// so a chip that scrolls under a still pointer, as on a jump to an entry, leaves it alone.
 	const intent = $derived(popover ? hoverIntent(popover) : undefined);
-
-	// Long names truncate in the middle, like Finder: the start shrinks, the end stays.
-	const split = $derived.by(() => {
-		const tail = Math.min(20, Math.floor(chip.name.length / 2));
-		return [chip.name.slice(0, chip.name.length - tail), chip.name.slice(chip.name.length - tail)];
-	});
 
 	const ontoggle = (event: ToggleEvent) => {
 		open = event.newState === 'open';
@@ -37,10 +32,14 @@
 		link?.focus();
 	};
 
-	// A mouse click on an open popover keeps it open; touch toggles it natively.
+	// A mouse click on an open popover keeps it open; touch toggles it natively. The pointer type
+	// comes from the press, because iOS Safari reports a tap's click as a mouse click. A click with
+	// no press, as from a screen reader, toggles.
+	let pointerType = '';
+
 	const onclick = (event: MouseEvent) => {
-		if (event instanceof PointerEvent && event.pointerType === 'mouse' && open)
-			event.preventDefault();
+		if (pointerType === 'mouse' && open) event.preventDefault();
+		pointerType = '';
 	};
 
 	// Tabbing past the chip and its popover closes it.
@@ -55,14 +54,16 @@
 	<button
 		bind:this={button}
 		id={chip.slug}
-		class="chip type-small"
-		class:muted={chip.state === 'idle' || chip.state === 'error'}
-		class:highlight
+		class={[
+			'chip type-small',
+			{ muted: chip.state === 'idle' || chip.state === 'error', highlight }
+		]}
 		type="button"
 		popovertarget="popover-{chip.slug}"
 		aria-haspopup="dialog"
 		aria-expanded={open}
 		aria-label="{chip.name}, {chip.state}"
+		onpointerdown={(e) => (pointerType = e.pointerType)}
 		onpointermove={(e) => intent?.enter(e)}
 		onpointerleave={(e) => intent?.leave(e)}
 		{onfocus}
@@ -71,9 +72,7 @@
 		{onfocusout}
 	>
 		<StateGlyph state={chip.state} />
-		<span class="name"
-			><span class="start">{split[0]}</span><span class="end">{split[1]}</span></span
-		>
+		<MiddleEllipsis text={chip.name} />
 	</button>
 	<div
 		bind:this={popover}
@@ -119,9 +118,9 @@
 		display: flex;
 		gap: var(--chip-gap);
 		align-items: center;
-		max-inline-size: 280px;
-		padding: var(--chip-padding-y) var(--chip-padding-right) var(--chip-padding-y)
-			var(--chip-padding-left);
+		max-inline-size: var(--chip-max-width);
+		padding-block: var(--chip-padding-y);
+		padding-inline: var(--chip-padding-left) var(--chip-padding-right);
 		color: var(--chip-label);
 		text-align: start;
 		border-radius: var(--chip-radius);
@@ -141,28 +140,8 @@
 		background: var(--chip-background-pressed);
 	}
 
-	.name {
-		display: flex;
-		min-inline-size: 0;
-		white-space: nowrap;
-	}
-
-	.start,
-	.end {
-		white-space: pre;
-	}
-
-	.start {
-		overflow: hidden;
-		text-overflow: ellipsis;
-	}
-
-	.end {
-		flex-shrink: 0;
-	}
-
 	.highlight {
-		animation: highlight 1.6s var(--motion-ease-state);
+		animation: highlight var(--motion-chip-highlight-duration) var(--motion-ease-state);
 	}
 
 	@keyframes highlight {
@@ -182,18 +161,15 @@
 	.popover {
 		flex-direction: column;
 		gap: var(--popover-gap);
-		inline-size: min(300px, 100vi - 32px);
-		padding: var(--popover-padding-y) var(--popover-padding-x);
+		inline-size: min(var(--popover-width), 100vi - var(--layout-page-padding-x) * 2);
+		padding-block: var(--popover-padding-y);
+		padding-inline: var(--popover-padding-x);
 		margin: 0;
 		color: var(--popover-body);
 		background: var(--popover-background);
 		border: 0;
 		border-radius: var(--popover-radius);
-		box-shadow:
-			0 4px 6px -3px var(--popover-shadow),
-			0 2px 2px -1px var(--popover-shadow),
-			0 1px 1px 0 var(--popover-shadow),
-			0 0 0 1px var(--popover-ring);
+		box-shadow: var(--popover-shadow);
 		opacity: 0;
 		transition:
 			opacity var(--motion-state-duration) ease-out,
@@ -218,15 +194,30 @@
 		}
 	}
 
+	/* The popover lines up with an edge of its chip. The margin on its far side keeps it inside the
+	   page padding: where neither edge leaves room, as on phones, it centers on the chip instead. */
 	@supports (anchor-name: --x) {
 		.popover {
-			margin: var(--popover-offset) 0;
+			margin-block: var(--popover-offset);
+			margin-inline: 0 var(--layout-page-padding-x);
 			position-area: block-end span-inline-end;
 			position-try-fallbacks:
 				flip-block,
 				flip-inline,
-				flip-block flip-inline;
+				flip-block flip-inline,
+				--centered-below,
+				--centered-above;
 		}
+	}
+
+	@position-try --centered-below {
+		margin-inline: var(--layout-page-padding-x);
+		position-area: block-end span-all;
+	}
+
+	@position-try --centered-above {
+		margin-inline: var(--layout-page-padding-x);
+		position-area: block-start span-all;
 	}
 
 	.head {

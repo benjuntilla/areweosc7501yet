@@ -148,8 +148,7 @@
 </script>
 
 <div
-	class="drum"
-	class:dragging
+	class={['drum', { dragging }]}
 	bind:this={drum}
 	aria-hidden="true"
 	onpointerenter={() => (hovered = true)}
@@ -163,20 +162,21 @@
 		{@const offset = ((((row - Math.round(position)) % rows) + rows + rows / 2) % rows) - rows / 2}
 		{@const word = wordAt(row, position)}
 		<span
-			class="row"
-			class:front={offset === 0}
+			class={['row', { front: offset === 0 }]}
 			style:transform={rowTransform(position - row)}
 			style:--offset={offset}
-			style:--word-color="var(--status-{word})">{word}.</span
+			style:--word-color="var(--status-{word})"
 		>
+			{word}.
+		</span>
 	{/each}
 </div>
 
 <style>
 	.drum {
 		position: relative;
-		inline-size: 84px;
-		block-size: 98px;
+		inline-size: var(--hero-drum-width);
+		block-size: var(--hero-drum-height);
 		font-size: var(--type-drum-size);
 		line-height: var(--type-drum-line-height);
 		touch-action: none;
@@ -195,7 +195,7 @@
 		inset-inline: 0;
 		color: var(--content-text-muted);
 		white-space: nowrap;
-		opacity: 0.55;
+		opacity: calc(var(--hero-drum-row-opacity) / 100);
 	}
 
 	.front {
@@ -213,7 +213,7 @@
 	@keyframes reveal {
 		from {
 			opacity: 0;
-			translate: 0 8px;
+			translate: 0 var(--motion-drum-reveal-distance);
 		}
 	}
 </style>

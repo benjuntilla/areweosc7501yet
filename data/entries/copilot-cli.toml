@@ -1,0 +1,15 @@
+name = "GitHub Copilot CLI"
+url = "https://github.com/github/copilot-cli"
+repo = "github/copilot-cli"
+role = "program"
+category = "coding-agents"
+spec_revision = "0.4"
+
+[github]
+popular = true
+
+[[history]]
+date = 2026-11-06T01:47:00Z
+state = "done"
+source = "https://github.com/github/copilot-cli/releases/tag/v1.0.106"
+version = "v1.0.106"

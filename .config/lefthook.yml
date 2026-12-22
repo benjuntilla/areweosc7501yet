@@ -38,7 +38,7 @@ pre-push:
           - name: typos
             run: mise exec -- typos --config .config/typos.toml
           - name: workflows
-            run: mise exec -- actionlint && mise exec -- zizmor --quiet --config .config/zizmor.yml .github/workflows
+            run: mise exec -- actionlint && mise exec -- zizmor --quiet .github/workflows
           - name: site
             group:
               piped: true
