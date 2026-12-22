@@ -110,9 +110,11 @@ const card = (site: Site, css: string): Node =>
 		)
 	);
 
-// The site loads variable Inter as woff2, which satori can't read, so the card uses static woff.
+// Satori draws a variable font at its default weight, 400.
 const inter = readFile(
-	fileURLToPath(import.meta.resolve('@fontsource/inter/files/inter-latin-400-normal.woff'))
+	fileURLToPath(
+		import.meta.resolve('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2')
+	)
 );
 
 /** The 1200×630 share card for the current verdicts, as a PNG. */
