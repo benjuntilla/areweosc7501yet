@@ -193,6 +193,20 @@
 			"$value": "{radius.16}"
 		}
 	},
+	"visually-hidden": {
+		"size": {
+			"$type": "dimension",
+			"$value": "{size.1}",
+			"$description": "Size of text hidden from view but not from screen readers, which skip an element with no size."
+		}
+	},
+	"grain": {
+		"tile-size": {
+			"$type": "dimension",
+			"$value": "{size.200}",
+			"$description": "Size of the grain's noise tile, as drawn in base.css."
+		}
+	},
 	"status": {
 		"done": {
 			"$type": "color",
