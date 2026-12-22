@@ -40,16 +40,20 @@
 		// Closing hides the rows at once in Safari, so stay open until they have folded.
 		const running = tail?.parentElement?.getAnimations({ subtree: true }) ?? [];
 		const folds = running.filter((animation) => animation instanceof CSSTransition);
-		await Promise.allSettled(folds.map(async (fold) => fold.finished));
+		await Promise.allSettled(
+			folds.map(async (fold) => {
+				await fold.finished;
+			})
+		);
 		if (click === clicks) closing = false;
 	};
 
 	// The browser unfolds the rows itself when find in page has a match there. Safari doesn't scroll
-	// to the match, so bring the rows into view.
+	// to the match, so bring the top of the rows into view.
 	const ontoggle = (event: Event & { currentTarget: HTMLDetailsElement }) => {
 		if (!event.currentTarget.open || expanded) return;
 		expanded = true;
-		toggle?.scrollIntoView({ block: 'center' });
+		tail?.scrollIntoView();
 	};
 </script>
 
