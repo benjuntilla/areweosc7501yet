@@ -40,6 +40,8 @@ overrides:
   # @lhci/cli asks for 8.x, which has GHSA-w5hq-g745-h8pq. 11.1.1 has the fix and still supports
   # require and v4, the only function it calls.
   uuid: 11.1.1
+  # momentic pins 8.21.0, which has GHSA-37g9-w4hg-h9qr. 8.23.0 has the fix.
+  ws@8.21.0: 8.23.4
   # @cloudflare/config and miniflare pin 4.6.5, which has GHSA-mrhx-c7xc-m3w5, and knip and
   # chromium-bidi share that copy. 4.6.6 has the fix. Drop this once @cloudflare/config is on 0.28.1
   # and cf on 1.0.0-beta.23, which pin 4.6.6 or drop zod.
