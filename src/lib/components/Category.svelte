@@ -35,6 +35,14 @@
 		if (expanded && toggle?.matches(':focus-visible')) tail?.querySelector('button')?.focus();
 		else toggle?.scrollIntoView({ block: 'nearest' });
 	};
+
+	// The browser unfolds the rows itself when find in page has a match there. Safari doesn't scroll
+	// to the match, so bring the rows into view.
+	const ontoggle = (event: Event & { currentTarget: HTMLDetailsElement }) => {
+		if (!event.currentTarget.open || expanded) return;
+		expanded = true;
+		toggle?.scrollIntoView({ block: 'center' });
+	};
 </script>
 
 <section class="category" id={category.id} aria-labelledby="{category.id}-head">
@@ -46,7 +54,7 @@
 			{/each}
 		</ul>
 		{#if category.more.length > 0}
-			<details class:folded bind:open={expanded} style:--fold-shift="{foldShift}px">
+			<details class:folded open={expanded} {ontoggle} style:--fold-shift="{foldShift}px">
 				<summary bind:this={toggle} class="more-chip type-small" {onclick}>
 					<span class="when-folded">+ {category.more.length} more</span>
 					<span class="when-open">Show fewer</span>
@@ -109,6 +117,9 @@
 		grid-template-rows: 1fr;
 		translate: 0 0;
 		transition-timing-function: var(--motion-ease-unfold);
+
+		/* The rows show at once, so that one can take focus. */
+		transition-duration: var(--motion-toc-unfold-duration), 0s;
 	}
 
 	/* Safari's find skips text in a clipped box with no height, so the clip goes once it's folded. */
