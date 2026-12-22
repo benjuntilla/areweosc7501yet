@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { Effect } from 'effect';
 	import { onMount } from 'svelte';
 	import Icon from './Icon.svelte';
 
@@ -20,22 +19,22 @@
 		scripted = true;
 	});
 
-	// Each click interrupts the previous click's feedback, so only the latest one sets and clears it.
-	let interruptPrevious: (() => void) | undefined;
-	const copy = () => {
-		interruptPrevious?.();
+	// Only the latest click sets and clears the feedback.
+	let clicks = 0;
+	let timer: ReturnType<typeof setTimeout> | undefined;
+	const copy = async () => {
+		clicks += 1;
+		const click = clicks;
+		clearTimeout(timer);
 		// The status empties first, so screen readers announce a repeated result again.
 		result = undefined;
-		interruptPrevious = Effect.runCallback(
-			Effect.gen(function* () {
-				result = yield* Effect.tryPromise(() => navigator.clipboard.writeText(code)).pipe(
-					Effect.as('copied' as const),
-					Effect.orElseSucceed(() => 'failed' as const)
-				);
-				yield* Effect.sleep('1500 millis');
-				result = undefined;
-			})
+		const copied = await navigator.clipboard?.writeText(code).then(
+			() => true,
+			() => false
 		);
+		if (click !== clicks) return;
+		result = copied ? 'copied' : 'failed';
+		timer = setTimeout(() => (result = undefined), 1500);
 	};
 </script>
 

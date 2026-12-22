@@ -27,7 +27,7 @@
 			event.key === '/' &&
 			!(
 				event.target instanceof Element &&
-				event.target.matches('input, textarea, [contenteditable]')
+				event.target.matches('input:not([type="radio"]), textarea, [contenteditable]')
 			);
 		if (!k && !slash) return;
 		event.preventDefault();
