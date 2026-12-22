@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { cover, uncover } from '#lib/client/cover.svelte.ts';
+	import { cover } from '#lib/client/cover.svelte.ts';
 	import { loadSearch, searchKeys } from '#lib/client/search.ts';
 	import type { Side } from '#lib/domain/overview.ts';
 	import Icon from './Icon.svelte';
@@ -22,40 +22,75 @@
 	// browsers without them (Safari before 26.2); the command then finds the menu already in that state.
 	const openMenu = () => sheet?.showModal();
 	const closeMenu = () => sheet?.close();
+
+	let bar: HTMLElement;
+	// At the top of the page, the bar is in its own place. Once out of sight, it waits above the
+	// window. Scrolling up slides it in, and scrolling down slides it out.
+	let place: 'own' | 'waiting' | 'in' | 'out' = $state('own');
+	let lastY = 0;
+	let lastPageHeight = 0;
+
+	// In its own place, the bar has scrolled off the window or the overview's content covers it.
+	const outOfSight = () => {
+		const { bottom } = bar.getBoundingClientRect();
+		return bottom <= 0 || bottom > cover.edge;
+	};
+
+	const onscroll = () => {
+		// iOS bounces past the end of the page, and the bounce back is not a scroll up. The end can be
+		// up to a pixel short of this, as scrollHeight is a whole number.
+		const pageHeight = document.documentElement.scrollHeight;
+		const end = pageHeight - innerHeight - 1;
+		const y = Math.min(scrollY, end);
+		// When the page grows or shrinks, the browser moves it by itself, and the bar holds still.
+		const moved = pageHeight === lastPageHeight ? y - lastY : 0;
+		// From 1,100 px the bar does not show at all.
+		if (y <= 0 || bar.offsetHeight === 0) place = 'own';
+		else if (place === 'own' && outOfSight()) place = 'waiting';
+		// A taller window also pulls the page up when it is at its end.
+		if (place !== 'own' && moved < 0 && y < end) place = 'in';
+		else if (place === 'in' && moved > 0) place = 'out';
+		lastY = y;
+		lastPageHeight = pageHeight;
+	};
 </script>
+
+<svelte:window {onscroll} />
 
 <header
 	id="top-bar"
-	class={['top-bar', { stays: cover.stays !== undefined }]}
+	class={['place-' + place, { stays: cover.stays !== undefined }]}
 	style:--fade={cover.fade}
-	onfocusin={(event) => uncover(event.currentTarget)}
+	bind:this={bar}
 >
-	<Logo size={36} />
-	<span class="spacer"></span>
-	<button
-		class="button search-button"
-		type="button"
-		aria-label="Search"
-		aria-haspopup="dialog"
-		aria-keyshortcuts={searchKeys}
-		onpointerenter={loadSearch}
-		onfocus={loadSearch}
-		onclick={(event) => onsearch(event.currentTarget)}
-	>
-		<Icon name="search" />
-	</button>
-	<button
-		class="button menu-button"
-		type="button"
-		aria-label="Menu"
-		aria-expanded={menuOpen}
-		aria-haspopup="dialog"
-		commandfor="menu"
-		command="show-modal"
-		onclick={openMenu}
-	>
-		<Icon name="menu" />
-	</button>
+	<div class="top-bar">
+		<Logo size={36} />
+		<span class="spacer"></span>
+		<button
+			class="button search-button"
+			type="button"
+			aria-label="Search"
+			aria-haspopup="dialog"
+			aria-keyshortcuts={searchKeys}
+			onpointerenter={loadSearch}
+			onfocus={loadSearch}
+			onclick={(event) => onsearch(event.currentTarget)}
+		>
+			<Icon name="search" />
+		</button>
+		<button
+			class="button menu-button"
+			type="button"
+			aria-label="Menu"
+			aria-expanded={menuOpen}
+			aria-haspopup="dialog"
+			commandfor="menu"
+			command="show-modal"
+			onclick={openMenu}
+		>
+			<Icon name="menu" />
+		</button>
+	</div>
 </header>
 
 <dialog
@@ -91,20 +126,51 @@
 	}
 
 	@media (width >= 1100px) {
-		header.top-bar {
+		header {
 			display: none;
 		}
 	}
 
-	/* On the overview, the bar stays put and fades with the top. Focus shows it in full. */
+	/* A link or focus that scrolls up brings the bar back, so what it scrolls to lands below it. */
+	@media (width < 1100px) {
+		:global(:root) {
+			scroll-padding-block-start: calc(var(--layout-page-padding-top) * 2 + var(--top-bar-height));
+		}
+	}
+
+	/* On the overview, the bar stays put and fades with the top. */
 	.stays {
 		position: sticky;
 		inset-block-start: var(--layout-page-padding-top);
 		opacity: var(--fade);
 	}
 
-	.stays:has(:focus-visible) {
+	/* Out of its own place, or holding keyboard focus, the bar is fixed to the top of the window above
+	   the content, on a strip of the page's paper. Its place in the page stays empty. */
+	header:is(:not(.place-own), :has(:global(:focus-visible))) {
+		position: static;
+		block-size: var(--top-bar-height);
 		opacity: 1;
+	}
+
+	header:is(:not(.place-own), :has(:global(:focus-visible))) > .top-bar {
+		position: fixed;
+		inset-block: 0 auto;
+		inset-inline: 0;
+		z-index: 1;
+		padding-block: var(--layout-page-padding-top);
+		padding-inline: var(--layout-page-padding-x);
+		background: var(--page-background);
+	}
+
+	header:is(.place-waiting, .place-out):not(:has(:global(:focus-visible))) > .top-bar {
+		translate: 0 -100%;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		header:is(.place-in, .place-out) > .top-bar {
+			transition: translate var(--motion-top-bar-slide-duration) var(--motion-ease-unfold);
+		}
 	}
 
 	.spacer {

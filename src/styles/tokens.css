@@ -282,6 +282,8 @@
 	--motion-state-duration: 120ms;
 	/* Nav TOC unfold/fold: grid-template-rows 0fr↔1fr + opacity (Rex: 200ms). */
 	--motion-toc-unfold-duration: 200ms;
+	/* Below 1,100 px, the top bar slides in when you scroll up and out when you scroll down (ease-unfold). */
+	--motion-top-bar-slide-duration: 200ms;
 	/* One loop of the working glyph: each dot brightens, then dims. */
 	--motion-working-spin-duration: 1200ms;
 	/* Between the working glyph's dots. */
