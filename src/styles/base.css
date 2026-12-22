@@ -180,7 +180,7 @@ tbody tr {
 	line-height: var(--type-h1-line-height);
 	color: var(--heading-text);
 	letter-spacing: var(--type-h1-tracking);
-	overflow-wrap: break-word;
+	overflow-wrap: anywhere;
 }
 
 .type-section {
