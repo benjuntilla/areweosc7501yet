@@ -1,5 +1,6 @@
 // The weekly PR body: candidates from GitHub search, and the Markdown that lists every finding.
-import * as Gh from '@distilled.cloud/github';
+import * as Repos from '@distilled.cloud/github/repos';
+import * as Search from '@distilled.cloud/github/search';
 import { Array, DateTime, Effect, Option } from 'effect';
 import { markdownTable } from 'markdown-table';
 import { sameRepo } from '../../src/lib/domain/formats.ts';
@@ -29,11 +30,11 @@ export const staleEntries = (entries: ReadonlyArray<SlugEntry>, now: DateTime.Ut
 /** One issue or PR per untracked repo that mentioned the protocol in the past week. */
 export const candidates = (tracked: ReadonlyArray<string>, since: DateTime.Utc) =>
 	Effect.gen(function* () {
-		const hits: Array<Gh.search.IssueSearchResultItem> = [];
+		const hits: Array<Search.IssueSearchResultItem> = [];
 		for (const q of queries) {
 			// Search stops at 1,000 results, ten pages of 100.
 			for (let page = 1; page <= 10; page++) {
-				const s = yield* Gh.search.issuesAndPullRequests({
+				const s = yield* Search.issuesAndPullRequests({
 					q: `${q} created:>=${DateTime.formatIsoDateUtc(since)}`,
 					per_page: 100,
 					page
@@ -60,22 +61,20 @@ export const candidates = (tracked: ReadonlyArray<string>, since: DateTime.Utc) 
 			found,
 			(h) => {
 				const [owner = '', repo = ''] = repoOf(h).split('/');
-				return Gh.repos
-					.get({ owner, repo })
-					.pipe(
-						Effect.map(
-							({ parent, source }) =>
-								![parent, source].some(
-									(f) => f !== undefined && tracked.some((r) => sameRepo(r, f.full_name))
-								)
-						)
-					);
+				return Repos.get({ owner, repo }).pipe(
+					Effect.map(
+						({ parent, source }) =>
+							![parent, source].some(
+								(f) => f !== undefined && tracked.some((r) => sameRepo(r, f.full_name))
+							)
+					)
+				);
 			},
 			{ concurrency: 4 }
 		);
 	});
 
-const repoOf = (h: Gh.search.IssueSearchResultItem) =>
+const repoOf = (h: Search.IssueSearchResultItem) =>
 	h.repository_url.replace('https://api.github.com/repos/', '');
 
 // Titles come from strangers: show them as plain text, without pinging people or linking issues here.
@@ -84,7 +83,7 @@ const inert = (s: string) =>
 
 export const body = (
 	results: ReadonlyArray<Checked>,
-	found: Option.Option<ReadonlyArray<Gh.search.IssueSearchResultItem>>,
+	found: Option.Option<ReadonlyArray<Search.IssueSearchResultItem>>,
 	stale: ReadonlyArray<{ slug: string; last: string }>
 ) => {
 	const changes = results.flatMap((r) => r.changes);

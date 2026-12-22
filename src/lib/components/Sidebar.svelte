@@ -86,7 +86,7 @@
 		initial-value: 0;
 	}
 
-	@supports (animation-timeline: scroll()) and (animation-range: normal) {
+	@supports (animation-timeline: scroll()) {
 		.sidebar {
 			/* Longhands, so the build keeps the duration at auto, which spans each range. */
 			animation-name: sidebar-fade-start, sidebar-fade-end;
@@ -112,11 +112,13 @@
 	}
 
 	.sidebar > :global(.search) {
-		margin: var(--sidebar-search-margin-top) 0 var(--sidebar-search-margin-bottom);
+		margin-block: var(--sidebar-search-margin-top) var(--sidebar-search-margin-bottom);
+		margin-inline: 0;
 	}
 
 	.sidebar > :global(.theme-toggle) {
-		margin: var(--sidebar-theme-toggle-margin-top) 0 var(--layout-page-padding-top);
+		margin-block: var(--sidebar-theme-toggle-margin-top) var(--layout-page-padding-top);
+		margin-inline: 0;
 	}
 
 	@media (width < 1100px) {

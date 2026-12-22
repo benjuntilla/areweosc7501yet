@@ -4,9 +4,12 @@ repo = "ghostty-org/ghostty"
 role = "terminal"
 category = "emulators"
 spec_revision = "0.4"
-note = "libghostty-vt parses reports, but the app drops them."
-last_checked_date = 2026-10-24
-history = []
+note = "libghostty-vt parses reports, but the app drops them. The draft PR covers Linux only."
 
 [github]
 popular = true
+
+[[history]]
+date = 2026-12-11T19:36:58Z
+state = "working"
+source = "https://github.com/ghostty-org/ghostty/pull/15587"

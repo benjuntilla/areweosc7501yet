@@ -12,8 +12,7 @@
 </script>
 
 <svg
-	class="state-glyph {className}"
-	class:spin
+	class={['state-glyph', className, { spin }]}
 	style:--glyph-color="var(--status-{state})"
 	width={size}
 	height={size}

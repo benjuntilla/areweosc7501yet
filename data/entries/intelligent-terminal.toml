@@ -4,7 +4,7 @@ repo = "microsoft/intelligent-terminal"
 role = "terminal"
 category = "emulators"
 spec_revision = "0.4"
-note = "The pull request adds it as an experimental feature."
+note = "Turn on Agent Status in the sidebar to see it."
 
 [github]
 popular = true
@@ -18,3 +18,14 @@ source = "https://github.com/microsoft/intelligent-terminal/issues/1096"
 date = 2026-10-25T13:18:14Z
 state = "working"
 source = "https://github.com/microsoft/intelligent-terminal/pull/1232"
+
+[[history]]
+date = 2026-11-17T13:27:45Z
+state = "working"
+source = "https://github.com/microsoft/intelligent-terminal/commit/4f4c83459cd961db6c9d7ee67a7d13d0ca8a485a"
+
+[[history]]
+date = 2026-11-19T02:57:28Z
+state = "done"
+source = "https://github.com/microsoft/intelligent-terminal/releases/tag/v0.3.3213"
+version = "v0.3.3213"
