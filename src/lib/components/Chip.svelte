@@ -13,7 +13,11 @@
 
 	// Hover opens the popover once the pointer rests on the chip. It waits for the pointer to move,
 	// so a chip that scrolls under a still pointer, as on a jump to an entry, leaves it alone.
-	const intent = $derived(popover ? hoverIntent(popover) : undefined);
+	// Without anchor positioning the popover centers in the window, too far to reach before it
+	// closes, so there it opens on click only.
+	const intent = $derived(
+		popover && CSS.supports('anchor-name: --x') ? hoverIntent(popover) : undefined
+	);
 
 	const ontoggle = (event: ToggleEvent) => {
 		open = event.newState === 'open';
