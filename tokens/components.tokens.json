@@ -1179,7 +1179,7 @@
 				"value": 200,
 				"unit": "ms"
 			},
-			"$description": "Below 1,100 px, when the page stops with the top bar part way in, the bar finishes sliding the way it was going (ease-unfold)."
+			"$description": "Below 1,100 px, the top bar slides in when you scroll up and out when you scroll down (ease-unfold)."
 		}
 	},
 	"hero": {
