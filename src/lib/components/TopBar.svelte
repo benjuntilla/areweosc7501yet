@@ -73,7 +73,6 @@
 				flushSync(() => (pinned = true));
 				anchor = lastY - strip.offsetHeight;
 			}
-			// The strip's height changes with the window's width.
 			height = strip.offsetHeight;
 			settling = false;
 			goingUp = up > 0;
@@ -94,9 +93,19 @@
 		anchor = lastY + shown - height;
 		settling = true;
 	};
+
+	// The strip's height changes with the window's width. All of the bar keeps showing, or none of it.
+	const onresize = () => {
+		const resized = strip.offsetHeight;
+		// From 1,100 px the strip has no height.
+		if (!pinned || resized === 0) return;
+		if (shown === 0) anchor += height - resized;
+		else shown += resized - height;
+		height = resized;
+	};
 </script>
 
-<svelte:window {onscroll} {onscrollend} />
+<svelte:window {onscroll} {onscrollend} {onresize} />
 
 <header
 	id="top-bar"
@@ -237,7 +246,7 @@
 	}
 
 	@media (prefers-reduced-motion: no-preference) {
-		header.settling > .top-bar {
+		header.settling:not(:has(:global(:focus-visible))) > .top-bar {
 			animation: top-bar-settle var(--motion-top-bar-slide-duration) var(--motion-ease-unfold);
 		}
 	}
