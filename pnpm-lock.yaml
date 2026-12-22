@@ -115,6 +115,9 @@ importers:
       oxlint-tsgolint:
         specifier: 7.1.2000
         version: 7.1.2000
+      postcss:
+        specifier: 8.5.35
+        version: 8.5.35
       postcss-html:
         specifier: 2.0.1
         version: 2.0.1(postcss@8.5.35)

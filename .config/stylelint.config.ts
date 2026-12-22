@@ -1,4 +1,21 @@
+import { atRule, type Parser, root } from 'postcss';
 import type { Config } from 'stylelint';
+import { type AST, parse } from 'svelte/compiler';
+
+const isStyleDirective = (node: unknown): node is AST.StyleDirective =>
+	typeof node === 'object' && node !== null && 'type' in node && node.type === 'StyleDirective';
+
+/** Reads a component as the custom properties it sets with style:--name, each as an @property. */
+const parseStyleDirectives: Parser = (source) => {
+	const properties = root();
+	JSON.stringify(parse(source.toString(), { modern: true }).fragment, (_key, node: unknown) => {
+		if (isStyleDirective(node)) {
+			properties.append(atRule({ name: 'property', params: node.name }));
+		}
+		return node;
+	});
+	return properties;
+};
 
 export default {
 	extends: [
@@ -12,6 +29,11 @@ export default {
 		'stylelint-plugin-use-baseline'
 	],
 	ignoreFiles: ['../src/styles/tokens.css'],
+	// Where no-unknown-custom-properties finds the names, besides the file it checks.
+	referenceFiles: [
+		'../src/styles/{tokens,base}.css',
+		{ files: '../src/**/*.svelte', customSyntax: { parse: parseStyleDirectives } }
+	],
 	// The site is English only, so the layout rules can map physical properties and fix them.
 	languageOptions: { directionality: { block: 'top-to-bottom', inline: 'left-to-right' } },
 	reportDescriptionlessDisables: true,
@@ -31,6 +53,9 @@ export default {
 			true,
 			{ available: 'newly', ignoreProperties: { 'font-family': ['ui-monospace'] } }
 		],
+
+		// A misspelled token would otherwise fail silently.
+		'no-unknown-custom-properties': true,
 
 		// Colors, lengths, durations, easings, opacities and type come from tokens.
 		'color-no-hex': true,
