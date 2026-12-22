@@ -18,12 +18,12 @@ export default {
 		'stylelint-plugin-use-baseline'
 	],
 	ignoreFiles: ['../src/styles/tokens.css'],
-	// Where no-unknown-custom-properties finds the names, besides the file it checks.
+	// These define our CSS variables. Using a name that none of them defines is an error.
 	referenceFiles: [
 		'../src/styles/{tokens,base}.css',
 		{
 			files: '../src/**/*.svelte',
-			// Svelte's style:--name directives, as declarations.
+			// Components also define variables with style:--name, which stylelint can't read itself.
 			customSyntax: {
 				parse: (source) =>
 					parse(
