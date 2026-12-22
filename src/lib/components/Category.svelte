@@ -20,17 +20,24 @@
 	let findable = $state(false);
 	let found = $state(false);
 
-	// Other browsers keep the folded rows hidden from find in page. Without scripts they all show.
-	onMount(() => {
+	// Lets find in page reach the rows of a folded tail, once it has closed.
+	const allowFind = async () => {
+		findable = false;
+		await tick();
+		const moving = tail?.getAnimations() ?? [];
+		await Promise.allSettled(moving.map(async (animation) => animation.finished));
 		findable = 'onbeforematch' in document;
-	});
+	};
+	onMount(allowFind);
 
-	// Find in page scrolls to the match right after this, so the rows must open at once.
+	// The browser scrolls to the match right after this, so the rows must open at once. Safari
+	// doesn't scroll, so bring the rows into view for it.
 	const onbeforematch = () => {
 		flushSync(() => {
 			found = true;
 			expanded = true;
 		});
+		tail?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
 	};
 
 	// The URL can be shared. Unfolding from the keyboard moves focus to the first revealed chip,
@@ -40,6 +47,7 @@
 		found = false;
 		expanded = !expanded;
 		folded = !expanded;
+		if (folded) void allowFind();
 		const url = new URL(location.href);
 		url.hash = expanded ? `${category.id}-all` : '';
 		replaceState(url, {});
@@ -63,7 +71,7 @@
 		{#if category.more.length > 0}
 			<div
 				bind:this={tail}
-				class={['tail', { open: expanded, folded, found }]}
+				class={['tail', { open: expanded, found }]}
 				hidden={findable && !expanded ? 'until-found' : undefined}
 				{onbeforematch}
 				id="{category.id}-more"
@@ -142,14 +150,8 @@
 		visibility: hidden;
 	}
 
-	/* Only after "Show fewer", so that the rows can't take focus while the page loads. Browsers
-	   without allow-discrete skip this and keep the transition above. */
-	@media (prefers-reduced-motion: no-preference) {
-		.tail.folded[hidden] {
-			transition:
-				grid-template-rows var(--motion-toc-unfold-duration) var(--motion-ease-fold),
-				content-visibility var(--motion-toc-unfold-duration) allow-discrete;
-		}
+	.tail[hidden] {
+		transition: none;
 	}
 
 	.tail-inner {
@@ -161,6 +163,11 @@
 		padding: var(--focus-ring-stroke-width);
 		margin: calc(var(--focus-ring-stroke-width) * -1);
 		overflow: hidden;
+	}
+
+	/* Safari's find skips text in a clipped box with no height. */
+	.tail[hidden] .tail-inner {
+		overflow: visible;
 	}
 
 	.tail-inner > * {
