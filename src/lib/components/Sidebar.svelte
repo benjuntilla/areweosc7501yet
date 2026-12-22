@@ -86,7 +86,7 @@
 		initial-value: 0;
 	}
 
-	@supports (animation-timeline: scroll()) and (animation-range: normal) {
+	@supports (animation-timeline: scroll()) {
 		.sidebar {
 			/* Longhands, so the build keeps the duration at auto, which spans each range. */
 			animation-name: sidebar-fade-start, sidebar-fade-end;

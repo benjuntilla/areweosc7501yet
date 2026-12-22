@@ -167,8 +167,10 @@
 			class:front={offset === 0}
 			style:transform={rowTransform(position - row)}
 			style:--offset={offset}
-			style:--word-color="var(--status-{word})">{word}.</span
+			style:--word-color="var(--status-{word})"
 		>
+			{word}.
+		</span>
 	{/each}
 </div>
 

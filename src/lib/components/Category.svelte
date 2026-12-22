@@ -69,8 +69,10 @@
 				type="button"
 				aria-expanded={expanded}
 				aria-controls="{category.id}-more"
-				{onclick}>{expanded ? 'Show fewer' : `+ ${category.more.length} more`}</button
+				{onclick}
 			>
+				{expanded ? 'Show fewer' : `+ ${category.more.length} more`}
+			</button>
 		{/if}
 	</div>
 </section>

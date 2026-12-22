@@ -60,8 +60,9 @@
 	<ul>
 		<li>
 			<!-- svelte-ignore a11y_autofocus -->
-			<a class="item" href="/" aria-current={here('/')} {autofocus} onclick={onnavigate}>Overview</a
-			>
+			<a class="item" href="/" aria-current={here('/')} {autofocus} onclick={onnavigate}>
+				Overview
+			</a>
 			<ul class="toc">
 				{#each sides as side (side.id)}
 					<li>
@@ -80,8 +81,10 @@
 										class="toc-link"
 										href="/#{category.id}"
 										aria-current={at('/', category.id)}
-										onclick={onnavigate}>{category.name}</a
+										onclick={onnavigate}
 									>
+										{category.name}
+									</a>
 								</li>
 							{/each}
 						</ul>
@@ -94,9 +97,9 @@
 	<ul aria-labelledby="{uid}-about">
 		{#each about as link (link.href)}
 			<li>
-				<a class="item" href={link.href} aria-current={here(link.href)} onclick={onnavigate}
-					>{link.label}</a
-				>
+				<a class="item" href={link.href} aria-current={here(link.href)} onclick={onnavigate}>
+					{link.label}
+				</a>
 				{@render toc(link.href)}
 			</li>
 		{/each}
@@ -110,8 +113,10 @@
 					href={link.href}
 					aria-current={here(link.href)}
 					data-sveltekit-reload={link.reload ? '' : undefined}
-					onclick={onnavigate}>{link.label}</a
+					onclick={onnavigate}
 				>
+					{link.label}
+				</a>
 				{@render toc(link.href)}
 			</li>
 		{/each}

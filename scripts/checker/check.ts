@@ -1,4 +1,6 @@
-import * as Gh from '@distilled.cloud/github';
+import * as Issues from '@distilled.cloud/github/issues';
+import * as Pulls from '@distilled.cloud/github/pulls';
+import * as Repos from '@distilled.cloud/github/repos';
 import { Array, DateTime, Effect, Equivalence, Option, Struct } from 'effect';
 import { featuredStars } from '../../src/lib/domain/derive.ts';
 import { githubRepoOf, sameRepo } from '../../src/lib/domain/formats.ts';
@@ -65,17 +67,15 @@ const none: Step = {};
 const to = (next: HistoryBlock): Step => ({ next });
 
 const reopenedAt = (n: number, ctx: Context) =>
-	Gh.issues
-		.listEvents({ owner: ctx.owner, repo: ctx.name, issue_number: n, per_page: 100 })
-		.pipe(
-			Effect.map((events) =>
-				DateTime.makeUnsafe(events.findLast((e) => e.event === 'reopened')?.created_at ?? ctx.now)
-			)
-		);
+	Issues.listEvents({ owner: ctx.owner, repo: ctx.name, issue_number: n, per_page: 100 }).pipe(
+		Effect.map((events) =>
+			DateTime.makeUnsafe(events.findLast((e) => e.event === 'reopened')?.created_at ?? ctx.now)
+		)
+	);
 
 const fromPull = (current: HistoryBlock, n: number, url: string, ctx: Context) =>
 	Effect.gen(function* () {
-		const pr = yield* Gh.pulls.get({ owner: ctx.owner, repo: ctx.name, pull_number: n });
+		const pr = yield* Pulls.get({ owner: ctx.owner, repo: ctx.name, pull_number: n });
 		if (pr.merged_at !== null && pr.merge_commit_sha !== null) {
 			const source = `https://github.com/${ctx.repo}/commit/${pr.merge_commit_sha}`;
 			return to({ date: DateTime.makeUnsafe(pr.merged_at), state: 'working', source });
@@ -96,7 +96,7 @@ const fromCommit = (current: HistoryBlock, sha: string, ctx: Context) =>
 			.filter((r) => DateTime.isGreaterThanOrEqualTo(r.published, current.date))
 			.toSorted((a, b) => DateTime.Order(a.published, b.published));
 		for (const r of since) {
-			const { status } = yield* Gh.repos.compareCommits({
+			const { status } = yield* Repos.compareCommits({
 				owner: ctx.owner,
 				repo: ctx.name,
 				basehead: `${sha}...${r.tag}`,
@@ -111,7 +111,7 @@ const fromCommit = (current: HistoryBlock, sha: string, ctx: Context) =>
 
 const fromIssue = (current: HistoryBlock, n: number, url: string, ctx: Context) =>
 	Effect.gen(function* () {
-		const issue = yield* Gh.issues.get({ owner: ctx.owner, repo: ctx.name, issue_number: n });
+		const issue = yield* Issues.get({ owner: ctx.owner, repo: ctx.name, issue_number: n });
 		if (current.state === 'error' && issue.state === 'open') {
 			return to({ date: yield* reopenedAt(n, ctx), state: 'idle', source: url });
 		}
@@ -143,11 +143,11 @@ const step = (current: HistoryBlock, ctx: Context) =>
 /** Whether it's popular, and the stable releases on its release line. */
 export const refresh = (owner: string, name: string, prefix?: string) =>
 	Effect.gen(function* () {
-		const { stargazers_count } = yield* Gh.repos.get({ owner, repo: name });
-		const releases = yield* Gh.repos.listReleases({ owner, repo: name, per_page: 30 });
-		const latest = yield* Gh.repos
-			.getLatestRelease({ owner, repo: name })
-			.pipe(Effect.catchTag('NotFound', () => Effect.succeed(null)));
+		const { stargazers_count } = yield* Repos.get({ owner, repo: name });
+		const releases = yield* Repos.listReleases({ owner, repo: name, per_page: 30 });
+		const latest = yield* Repos.getLatestRelease({ owner, repo: name }).pipe(
+			Effect.catchTag('NotFound', () => Effect.succeed(null))
+		);
 		// Stable means a full release, or whatever GitHub marks Latest, even with an rc tag. Latest
 		// can be older than the newest 30 releases, so it joins them.
 		const stable = Array.unionWith(releases, latest === null ? [] : [latest], sameTag).flatMap(

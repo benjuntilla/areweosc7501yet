@@ -40,8 +40,10 @@
 			role="radio"
 			aria-checked={choice.theme === theme}
 			tabindex={choice.theme === theme ? 0 : -1}
-			onclick={() => choose(theme)}>{labels[theme]}</button
+			onclick={() => choose(theme)}
 		>
+			{labels[theme]}
+		</button>
 	{/each}
 </div>
 

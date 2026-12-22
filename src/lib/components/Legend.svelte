@@ -21,9 +21,9 @@
 		{/each}
 	</dl>
 	<p class="type-small">
-		Learn more about each state <a href="/methodology"
-			>here<span class="visually-hidden">: Methodology</span></a
-		>.
+		Learn more about each state <a href="/methodology">
+			here<span class="visually-hidden">: Methodology</span>
+		</a>.
 	</p>
 </div>
 

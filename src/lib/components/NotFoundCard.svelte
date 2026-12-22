@@ -175,10 +175,14 @@
 		position: absolute;
 		inset-block-start: 20px;
 		inset-inline-start: 24px;
+
+		/* jscpd:ignore-start: the code card sets the same type. */
 		font-family: var(--type-family-mono), ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 		font-size: var(--type-code-size);
 		line-height: var(--type-code-line-height);
 		letter-spacing: var(--type-code-tracking);
+
+		/* jscpd:ignore-end */
 		opacity: calc(var(--error-card-code-opacity) / 100);
 	}
 

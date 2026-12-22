@@ -130,9 +130,9 @@
 			autocomplete="off"
 			spellcheck="false"
 		/>
-		<button class="esc" type="button" aria-label="Close search (esc)" onclick={() => void close()}
-			>esc</button
-		>
+		<button class="esc" type="button" aria-label="Close search (esc)" onclick={() => void close()}>
+			esc
+		</button>
 	</div>
 	{#if matches.length > 0}
 		<div bind:this={list} class="list" id="search-list" role="listbox" aria-label="Programs">
@@ -152,10 +152,11 @@
 							onclick={() => go(match.slug)}
 						>
 							<StateGlyph state={match.state} />
-							<span class="name type-small"
-								>{#each match.parts as part, i (i)}{#if i % 2 === 1}<mark>{part}</mark
-										>{:else}{part}{/if}{/each}</span
-							>
+							<span class="name type-small">
+								{#each match.parts as part, i (i)}{#if i % 2 === 1}<mark>
+											{part}
+										</mark>{:else}{part}{/if}{/each}
+							</span>
 							<span class="state">{match.state}</span>
 							<span class="enter" aria-hidden="true">↵</span>
 						</div>
@@ -167,9 +168,9 @@
 		<div class="empty">
 			<p class="type-h3">Nothing matches “{q}”.</p>
 			<p class="type-body">
-				If you think it belongs here, <a href="/contribute" onclick={() => dialog?.close()}
-					>add it</a
-				>
+				If you think it belongs here, <a href="/contribute" onclick={() => dialog?.close()}>
+					add it
+				</a>
 				and we’ll check.
 			</p>
 		</div>

@@ -100,12 +100,12 @@
 				aria-hidden="true"
 			>
 				<span class="line name" style:--i="0"><Icon name={side.role} size={12} />{side.name}</span>
-				<span class="line" style:--i="1"
-					><StateGlyph state="done" size={12} />{side.done} of {side.featured} done</span
-				>
-				<span class="line" style:--i="2"
-					><StateGlyph state="working" size={12} />{side.working} working</span
-				>
+				<span class="line" style:--i="1">
+					<StateGlyph state="done" size={12} />{side.done} of {side.featured} done
+				</span>
+				<span class="line" style:--i="2">
+					<StateGlyph state="working" size={12} />{side.working} working
+				</span>
 			</span>
 			<span class="bar">
 				<span class="fill grain"><span class="field" {@attach warpOnce}></span></span>
