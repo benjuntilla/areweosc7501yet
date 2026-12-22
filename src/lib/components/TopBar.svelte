@@ -40,12 +40,15 @@
 		// iOS bounces past the end of the page, and the bounce back is not a scroll up. The end can be
 		// up to a pixel short of this, as scrollHeight is a whole number.
 		const pageHeight = document.documentElement.scrollHeight;
-		const y = Math.min(scrollY, pageHeight - innerHeight - 1);
+		const end = pageHeight - innerHeight - 1;
+		const y = Math.min(scrollY, end);
 		// When the page grows or shrinks, the browser moves it by itself, and the bar holds still.
 		const moved = pageHeight === lastPageHeight ? y - lastY : 0;
-		if (y <= 0) place = 'own';
+		// From 1,100 px the bar does not show at all.
+		if (y <= 0 || bar.offsetHeight === 0) place = 'own';
 		else if (place === 'own' && outOfSight()) place = 'waiting';
-		if (place !== 'own' && moved < 0) place = 'in';
+		// A taller window also pulls the page up when it is at its end.
+		if (place !== 'own' && moved < 0 && y < end) place = 'in';
 		else if (place === 'in' && moved > 0) place = 'out';
 		lastY = y;
 		lastPageHeight = pageHeight;
