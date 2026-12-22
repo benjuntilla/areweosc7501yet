@@ -44,14 +44,22 @@ export default {
 		'selector-max-id': 0,
 		'selector-max-specificity': '0,3,1',
 
-		'property-layout-mappings': 'flow-relative',
+		// The flow-relative overflow properties need Safari 26.
+		'property-layout-mappings': ['flow-relative', { ignoreProperties: [/^overflow/u] }],
 		'unit-layout-mappings': 'flow-relative',
 		'value-keyword-layout-mappings': 'flow-relative',
 
 		'a11y/no-outline-none': true,
 		'plugin/use-baseline': [
 			true,
-			{ available: 'newly', ignoreProperties: { 'font-family': ['ui-monospace'] } }
+			{
+				available: 'newly',
+				ignoreProperties: {
+					'font-family': ['ui-monospace'],
+					// Where it is missing, the page behind scrolls along.
+					'overscroll-behavior': ['contain']
+				}
+			}
 		],
 
 		// A misspelled token would otherwise fail silently.

@@ -260,9 +260,7 @@
 	.list {
 		padding-block: 0 var(--search-dialog-results-padding);
 		padding-inline: var(--search-dialog-results-padding);
-		/* stylelint-disable-next-line property-layout-mappings -- overflow-block needs Safari 26 */
 		overflow-y: auto;
-		/* stylelint-disable-next-line plugin/use-baseline -- where it is missing, the page behind scrolls along with the list */
 		overscroll-behavior: contain;
 	}
 

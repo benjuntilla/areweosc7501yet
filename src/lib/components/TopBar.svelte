@@ -141,9 +141,7 @@
 		padding-block: var(--layout-page-padding-top) var(--menu-padding-bottom);
 		padding-inline: var(--layout-page-padding-x);
 		margin: 0;
-		/* stylelint-disable-next-line property-layout-mappings -- overflow-block needs Safari 26 */
 		overflow-y: auto;
-		/* stylelint-disable-next-line plugin/use-baseline -- where it is missing, the page behind scrolls along with the menu */
 		overscroll-behavior: contain;
 		color: inherit;
 		background: var(--page-background);
