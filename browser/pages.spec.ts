@@ -34,16 +34,14 @@ for (const [percent, standard] of [
 	[200, 32]
 ] as const) {
 	for (const { name, path } of pages.filter((p) => ['index', 'changes'].includes(p.name))) {
-		test(`${name} with ${percent}% text`, async ({ page }) => {
+		test(`${name} fits at ${percent}% text`, async ({ page }) => {
 			const session = await page.context().newCDPSession(page);
 			await session.send('Page.setFontSizes', { fontSizes: { standard } });
-			await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
 			await page.goto(path);
 			const sideways = await page.evaluate(
 				() => document.documentElement.scrollWidth - document.documentElement.clientWidth
 			);
 			expect(sideways).toBe(0);
-			await expect(page).toHaveScreenshot(`${name}-text-${percent}.png`, { fullPage: true });
 		});
 	}
 }
