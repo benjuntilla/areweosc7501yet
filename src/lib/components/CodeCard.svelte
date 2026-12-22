@@ -19,17 +19,21 @@
 		scripted = true;
 	});
 
+	// Only the latest click sets and clears the feedback.
+	let clicks = 0;
 	let timer: ReturnType<typeof setTimeout> | undefined;
 	const copy = async () => {
+		clicks += 1;
+		const click = clicks;
+		clearTimeout(timer);
 		// The status empties first, so screen readers announce a repeated result again.
 		result = undefined;
-		try {
-			await navigator.clipboard.writeText(code);
-			result = 'copied';
-		} catch {
-			result = 'failed';
-		}
-		clearTimeout(timer);
+		const copied = await navigator.clipboard?.writeText(code).then(
+			() => true,
+			() => false
+		);
+		if (click !== clicks) return;
+		result = copied ? 'copied' : 'failed';
 		timer = setTimeout(() => (result = undefined), 1500);
 	};
 </script>
