@@ -16,15 +16,18 @@
 	let toggle: HTMLElement | undefined = $state();
 	let tail: HTMLDivElement | undefined = $state();
 	let folded = $state(false);
+	let closing = $state(false);
+	let clicks = 0;
 	let foldShift = $state(0);
 
 	// The URL can be shared. Unfolding from the keyboard moves focus to the first revealed chip,
 	// which comes before the toggle in tab order. Otherwise the toggle keeps focus and stays in view.
 	const onclick = async (event: MouseEvent) => {
 		event.preventDefault();
+		const click = ++clicks;
 		const tailTop = tail?.offsetTop ?? 0;
 		expanded = !expanded;
-		folded = !expanded;
+		folded = closing = !expanded;
 		const url = new URL(location.href);
 		url.hash = expanded ? `${category.id}-all` : '';
 		replaceState(url, {});
@@ -34,6 +37,11 @@
 		if (!expanded && tail) foldShift = tailTop - tail.offsetTop;
 		if (expanded && toggle?.matches(':focus-visible')) tail?.querySelector('button')?.focus();
 		else toggle?.scrollIntoView({ block: 'nearest' });
+		// Closing hides the rows at once in Safari, so stay open until they have folded.
+		const running = tail?.parentElement?.getAnimations({ subtree: true }) ?? [];
+		const folds = running.filter((animation) => animation instanceof CSSTransition);
+		await Promise.allSettled(folds.map(async (fold) => fold.finished));
+		if (click === clicks) closing = false;
 	};
 
 	// The browser unfolds the rows itself when find in page has a match there. Safari doesn't scroll
@@ -54,7 +62,12 @@
 			{/each}
 		</ul>
 		{#if category.more.length > 0}
-			<details class:folded open={expanded} {ontoggle} style:--fold-shift="{foldShift}px">
+			<details
+				class:folded={folded && !expanded}
+				open={expanded || closing}
+				{ontoggle}
+				style:--fold-shift="{foldShift}px"
+			>
 				<summary bind:this={toggle} class="more-chip type-small" {onclick}>
 					<span class="when-folded">+ {category.more.length} more</span>
 					<span class="when-open">Show fewer</span>
@@ -88,7 +101,7 @@
 	}
 
 	/* The folded rows still start a flex line of their own, so take back the row gap above it. */
-	.chips:has(> details:not([open])) {
+	.chips:has(> details:is(:not([open]), .folded)) {
 		margin-block-end: calc(var(--chip-list-row-gap) * -1);
 	}
 
@@ -101,25 +114,19 @@
 		display: contents;
 	}
 
-	/* Folding hides the rows only once they have closed, so they can fade out first. */
 	details::details-content {
 		display: grid;
 		flex-basis: 100%;
 		grid-template-rows: 0fr;
 		order: 2;
 		translate: 0 var(--fold-shift);
-		transition:
-			grid-template-rows var(--motion-toc-unfold-duration) var(--motion-ease-fold),
-			content-visibility var(--motion-toc-unfold-duration) allow-discrete;
+		transition: grid-template-rows var(--motion-toc-unfold-duration) var(--motion-ease-fold);
 	}
 
-	details[open]::details-content {
+	details[open]:not(.folded)::details-content {
 		grid-template-rows: 1fr;
 		translate: 0 0;
 		transition-timing-function: var(--motion-ease-unfold);
-
-		/* The rows show at once, so that one can take focus. */
-		transition-duration: var(--motion-toc-unfold-duration), 0s;
 	}
 
 	/* Safari's find skips text in a clipped box with no height, so the clip goes once it's folded. */
@@ -132,12 +139,10 @@
 		padding: var(--focus-ring-stroke-width);
 		margin: calc(var(--focus-ring-stroke-width) * -1);
 		overflow: visible;
-		transition: overflow 0s var(--motion-toc-unfold-duration) allow-discrete;
 	}
 
 	[open] .tail {
 		overflow: clip;
-		transition-delay: 0s;
 	}
 
 	.tail > * {
@@ -146,7 +151,7 @@
 		transition: var(--transition-lift-out);
 	}
 
-	[open] .tail > * {
+	[open]:not(.folded) .tail > * {
 		opacity: 1;
 		translate: 0 0;
 		transition: var(--transition-lift-in);
@@ -170,12 +175,12 @@
 		transition: background-color var(--motion-state-duration) var(--motion-ease-state);
 	}
 
-	[open] > .more-chip {
+	:where([open]:not(.folded)) > .more-chip {
 		order: 3;
 	}
 
-	[open] .when-folded,
-	details:not([open]) .when-open {
+	[open]:not(.folded) .when-folded,
+	details:is(:not([open]), .folded) .when-open {
 		display: none;
 	}
 
@@ -208,7 +213,7 @@
 		}
 
 		.tail > *,
-		[open] .tail > * {
+		[open]:not(.folded) .tail > * {
 			translate: 0 0;
 			transition: opacity var(--motion-state-duration) ease-out;
 		}
