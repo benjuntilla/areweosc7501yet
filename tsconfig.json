@@ -1,4 +1,5 @@
 {
 	"extends": ["@tsconfig/strictest/tsconfig.json", "$app/tsconfig"],
+	"contentMappers": [{ "package": "@sveltejs/ts-content-mapper" }],
 	"include": ["src", "scripts", "browser", ".config/*.ts", "vite.config.ts", "cloudflare.config.ts"]
 }
