@@ -52,6 +52,9 @@ importers:
       '@lhci/cli':
         specifier: 0.18.0
         version: 0.18.0(@types/node@26.6.5)(supports-color@10.2.2)
+      '@lucide/svelte':
+        specifier: 1.94.0
+        version: 1.94.0(svelte@5.61.1)
       '@playwright/test':
         specifier: 1.66.1
         version: 1.66.1
@@ -704,6 +707,11 @@ packages:
   '@lhci/utils@0.18.0':
     resolution: {integrity: sha512-ULFybW8p7UlTrihY7/sLKveJiVoSeyYPBqwn7JlwHyq2z/BJfm53MZXj5zNPsZHH6Rwbe4wFSdRXU507iRJPwg==}
     engines: {node: '>=22.19.0'}
+
+  '@lucide/svelte@1.94.0':
+    resolution: {integrity: sha512-mS8AiC38M0lZ25gve4k4Fyw9K5ATWZlcbTOSRoaXsxqXTcVH0Xkxek7Pdk84Kac3sl7FXQn1wK/ItvCFD4ufyg==}
+    peerDependencies:
+      svelte: ^5
 
   '@napi-rs/wasm-runtime@1.2.7':
     resolution: {integrity: sha512-zJccwplOAbgfZju95IUHazLnx9RAPtPN2YGJXI6UbrgeaR9QfPjGrQL6ERkSAtnVCA4Q+83ApGyaX5zdpCaKkQ==}
@@ -4398,6 +4406,10 @@ snapshots:
       - supports-color
       - utf-8-validate
       - yauzl
+
+  '@lucide/svelte@1.94.0(svelte@5.61.1)':
+    dependencies:
+      svelte: 5.61.1
 
   '@napi-rs/wasm-runtime@1.2.7(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)':
     dependencies:

@@ -1,6 +1,8 @@
 <script lang="ts">
+	import Check from '@lucide/svelte/icons/check';
+	import Copy from '@lucide/svelte/icons/copy';
+	import X from '@lucide/svelte/icons/x';
 	import { onMount } from 'svelte';
-	import Icon from './Icon.svelte';
 
 	interface Props {
 		/** What the snippet is: a file path or the shell it runs in. */
@@ -42,7 +44,9 @@
 	<figcaption class="head">
 		<span class="label">{label}</span>
 		<button class="copy" type="button" hidden={!scripted} aria-label="Copy code" onclick={copy}>
-			<Icon name={result === 'copied' ? 'check' : result === 'failed' ? 'close' : 'copy'} />
+			{#if result === 'copied'}<Check />
+			{:else if result === 'failed'}<X />
+			{:else}<Copy />{/if}
 		</button>
 	</figcaption>
 	{@html html}

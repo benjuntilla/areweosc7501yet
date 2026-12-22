@@ -132,12 +132,6 @@
 		clearTimeout(settling);
 		settling = setTimeout(() => settle(speed, glide.wheel), 55);
 	};
-
-	$effect(() => {
-		if (!drum) return;
-		drum.addEventListener('wheel', onwheel, { passive: false });
-		return () => drum?.removeEventListener('wheel', onwheel);
-	});
 </script>
 
 <div
@@ -150,6 +144,7 @@
 	{onpointermove}
 	{onpointerup}
 	onpointercancel={onpointerup}
+	{onwheel}
 >
 	{#each { length: rows } as _, row (row)}
 		{@const offset = ((((row - Math.round(position)) % rows) + rows + rows / 2) % rows) - rows / 2}

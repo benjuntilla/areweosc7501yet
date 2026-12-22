@@ -2,7 +2,7 @@
 	import { page } from '$app/state';
 	import type { Side } from '#lib/domain/overview.ts';
 	import { tocs } from '#lib/toc.ts';
-	import Icon from './Icon.svelte';
+	import { roleIcons } from './role-icons.ts';
 	import StateGlyph from './StateGlyph.svelte';
 
 	interface Props {
@@ -65,6 +65,7 @@
 			</a>
 			<ul class="toc">
 				{#each sides as side (side.id)}
+					{@const RoleIcon = roleIcons[side.role]}
 					<li>
 						<a
 							class="toc-link side"
@@ -72,7 +73,7 @@
 							aria-current={at('/', side.id)}
 							onclick={onnavigate}
 						>
-							<Icon name={side.role} size={12} />{side.name}
+							<RoleIcon />{side.name}
 						</a>
 						<ul class="toc">
 							{#each side.categories as category (category.id)}
@@ -259,6 +260,8 @@
 	}
 
 	.side :global(svg) {
+		inline-size: var(--icon-size-xs);
+		block-size: var(--icon-size-xs);
 		color: var(--content-icon);
 	}
 </style>
