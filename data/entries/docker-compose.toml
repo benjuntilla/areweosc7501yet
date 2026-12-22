@@ -1,0 +1,14 @@
+name = "Docker Compose"
+url = "https://github.com/docker/compose"
+repo = "docker/compose"
+role = "program"
+category = "clis"
+spec_revision = "0.4"
+
+[github]
+popular = true
+
+[[history]]
+date = 2026-12-08T01:17:43Z
+state = "working"
+source = "https://github.com/docker/compose/pull/14598"

@@ -25,11 +25,11 @@
 
 ## Development
 
-Run `mise install` with [mise](https://mise.jdx.dev) [activated](https://mise.jdx.dev/getting-started.html#activate-mise) in your shell. It installs the pinned tools, the dependencies, and the git hooks.
+With [mise](https://mise.jdx.dev) [activated](https://mise.jdx.dev/getting-started.html#activate-mise) in your shell, run `mise install` to get the pinned tools, dependencies, and git hooks. Then start the site with `pnpm dev`.
 
-A commit formats and lints its staged files. A push runs CI's checks except the cf build. If the push changes `schema/` or `src/styles/tokens.css`, commit the new files and push again. jj doesn't run git hooks, so run `pnpm lefthook run pre-push --force` before `jj git push`.
+Committing formats and lints your staged files. Pushing runs CI's checks, except the `cf` build. If a push changes `schema/` or `src/styles/tokens.css`, commit the new files and push again.
 
-Screenshots only match when the browser runs in Playwright's Docker image, as it does in CI, so other runs skip them. When a page changes, run `pnpm screenshots` with Docker running and commit the screenshots that change. Without Docker, take them from the `screenshots` artifact of the failed CI run.
+If you change how a page looks, run `pnpm screenshots` with Docker running and commit the new images. Without Docker, get them from the `screenshots` artifact of the failed CI run.
 
 ### Editor
 
