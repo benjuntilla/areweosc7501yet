@@ -4,13 +4,13 @@ import { Resvg } from '@resvg/resvg-js';
 import satori from 'satori';
 import type { RoleSummary } from '../../domain/derive.ts';
 import type { Site } from '../../domain/site.ts';
-import { type Node, sideIcon, stateGlyph } from './glyph.ts';
+import { doneGlyph, type Node, roleIcon, workingGlyph } from './glyph.ts';
 import { token } from './tokens.ts';
 import { siteTitle } from '#lib/meta.ts';
 
-// The meter's field ramp, lime end on the left as on the site. Satori blends stops in sRGB, and
-// the ramp's ten stops keep that within a few levels of the site's OKLab blend.
-const gradient = `linear-gradient(270deg, ${token('meter-field')})`;
+// Satori resolves the card's var()s from the site's stylesheet, in light mode at the card's width.
+// Vitest blanks CSS imports, so it's read from disk, from the project root.
+const stylesheet = readFile('src/styles/tokens.css', 'utf8');
 
 // The card is drawn larger than any site breakpoint, so its sizes aren't tokens.
 const meterWidth = 524;
@@ -21,25 +21,6 @@ const div = (style: Style, ...children: ReadonlyArray<Node | string>): Node => (
 	type: 'div',
 	props: { style: { display: 'flex', ...style }, children }
 });
-
-/** One run of the meter: the full-width gradient, clipped to [from, to) of the track. */
-const segment = (from: number, to: number, opacity: number): Node =>
-	div(
-		{
-			position: 'absolute',
-			left: from * meterWidth,
-			width: (to - from) * meterWidth,
-			height: '100%',
-			overflow: 'hidden',
-			opacity
-		},
-		div({
-			marginLeft: -from * meterWidth,
-			width: meterWidth,
-			flexShrink: 0,
-			backgroundImage: gradient
-		})
-	);
 
 const count = (icon: Node, text: string): Node =>
 	div(
@@ -53,7 +34,7 @@ const verdict = (name: string, role: 'program' | 'terminal', word: string): Node
 		{ flexDirection: 'column', gap: 5.4, height: 84 },
 		div(
 			{ alignItems: 'center', gap: 10.8 },
-			sideIcon(role, 24.3),
+			roleIcon(role, 24.3),
 			div(
 				{ fontSize: 27, lineHeight: '35.1px', letterSpacing: -0.3, color: token('verdict-label') },
 				`${name}:`
@@ -65,20 +46,26 @@ const verdict = (name: string, role: 'program' | 'terminal', word: string): Node
 		)
 	);
 
+/** The gradient over the track, masked to solid for done, faded for working and hidden after. */
 const meter = (v: RoleSummary): Node => {
-	const doneEnd = v.featured === 0 ? 0 : v.done / v.featured;
-	const workingEnd = v.featured === 0 ? 0 : (v.done + v.working) / v.featured;
+	const percent = (n: number) => `${v.featured === 0 ? 0 : (n / v.featured) * 100}%`;
+	const done = percent(v.done);
+	const working = percent(v.done + v.working);
+	const ghost = `rgb(0 0 0 / calc(${token('meter-ghost-opacity')} * 1%))`;
 	return div(
 		{
-			position: 'relative',
 			width: meterWidth,
 			height: 12,
 			borderRadius: token('meter-radius'),
 			overflow: 'hidden',
 			backgroundColor: token('meter-track')
 		},
-		segment(0, doneEnd, 1),
-		segment(doneEnd, workingEnd, Number(token('meter-ghost-opacity')) / 100)
+		div({
+			width: '100%',
+			// The ramp's lime end is on the left, as on the site.
+			backgroundImage: `linear-gradient(270deg, ${token('meter-field')})`,
+			maskImage: `linear-gradient(90deg, black ${done}, ${ghost} ${done} ${working}, transparent ${working})`
+		})
 	);
 };
 
@@ -89,12 +76,12 @@ const column = (name: string, role: 'program' | 'terminal', v: RoleSummary): Nod
 		meter(v),
 		div(
 			{ gap: 36.75 },
-			count(stateGlyph('done', 21), `${v.done} of ${v.featured} done`),
-			count(stateGlyph('working', 21), `${v.working} working`)
+			count(doneGlyph(21), `${v.done} of ${v.featured} done`),
+			count(workingGlyph(21), `${v.working} working`)
 		)
 	);
 
-const card = (site: Site): Node =>
+const card = (site: Site, css: string): Node =>
 	div(
 		{
 			position: 'relative',
@@ -103,6 +90,7 @@ const card = (site: Site): Node =>
 			backgroundColor: token('page-background'),
 			fontFamily: 'Inter'
 		},
+		{ type: 'style', props: { children: css } },
 		div(
 			{
 				position: 'absolute',
@@ -129,7 +117,9 @@ const inter = readFile(
 
 /** The 1200×630 share card for the current verdicts, as a PNG. */
 export const renderOgImage = async (site: Site): Promise<Uint8Array<ArrayBuffer>> => {
-	const svg = await satori(card(site), {
+	// Satori drops the color stops of a gradient that wraps across lines.
+	const css = (await stylesheet).replaceAll('\n', ' ');
+	const svg = await satori(card(site, css), {
 		width: 1200,
 		height: 630,
 		fonts: [{ name: 'Inter', data: await inter, weight: 400, style: 'normal' }]

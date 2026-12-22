@@ -1,52 +1,49 @@
-import { render } from 'svelte/server';
-import Icon from '#lib/components/Icon.svelte';
-import StateGlyph from '#lib/components/StateGlyph.svelte';
-import { token } from './tokens.ts';
+import { icons, stateShapes, workingDots } from '#lib/glyphs.ts';
+import { fade, type Token, token } from './tokens.ts';
 
+/** An element in the plain-object form that satori takes in place of JSX. */
 export interface Node {
 	type: string;
 	props: Record<string, unknown>;
 }
 
-const attrs = (source: string): Record<string, string> => {
-	const entries: Array<[string, string]> = Array.from(
-		source.matchAll(/([\w-]+)="([^"]*)"/gu),
-		(m): [string, string] => [
-			(m[1] ?? '').replaceAll(/-(\w)/gu, (_, c: string) => c.toUpperCase()),
-			m[2] ?? ''
-		]
-	).filter(([name]) => name !== 'class' && name !== 'style');
-	return Object.fromEntries(entries);
-};
+const svg = (size: number, children: ReadonlyArray<Node>): Node => ({
+	type: 'svg',
+	props: { width: size, height: size, viewBox: '0 0 14 14', fill: 'none', children }
+});
 
-/**
- * A glyph component's markup as an inline SVG node, wrapped so satori fills currentColor
- * with `color`. It parses only the flat <svg><path/>…</svg> the glyph components render.
- */
-const inline = (markup: string, color: string, opacityOf: (i: number) => number): Node => {
-	const root = /<svg([^>]*)>/u.exec(markup)?.[1] ?? '';
-	const children = Array.from(markup.matchAll(/<(path|rect)([^>]*)>/gu), (m, i) => ({
-		type: m[1] ?? 'path',
-		props: { ...attrs(m[2] ?? ''), opacity: opacityOf(i) }
-	}));
-	return {
-		type: 'div',
-		props: {
-			style: { display: 'flex', color },
-			children: { type: 'svg', props: { ...attrs(root), children } }
-		}
-	};
-};
-
-// StateGlyph's still frame lights the first three dots and ghosts the rest.
-const ghost = Number(token('state-glyph-icon-opacity')) / 100;
-
-export const stateGlyph = (state: 'done' | 'working', size: number): Node =>
-	inline(
-		render(StateGlyph, { props: { state, size, spin: false } }).body,
-		token(`status-${state}`),
-		(i) => (state === 'working' && i >= 3 ? ghost : 1)
+const outline = (
+	{ paths, strokeWidth }: { paths: ReadonlyArray<string>; strokeWidth: number },
+	color: Token,
+	size: number
+): Node =>
+	svg(
+		size,
+		paths.map((d) => ({
+			type: 'path',
+			props: {
+				d,
+				stroke: token(color),
+				strokeWidth,
+				strokeLinecap: 'round',
+				strokeLinejoin: 'round'
+			}
+		}))
 	);
 
-export const sideIcon = (name: 'program' | 'terminal', size: number): Node =>
-	inline(render(Icon, { props: { name, size } }).body, token('content-icon'), () => 1);
+export const doneGlyph = (size: number): Node => outline(stateShapes.done, 'status-done', size);
+
+export const workingGlyph = (size: number): Node =>
+	svg(
+		size,
+		workingDots.map(({ path, lit }) => ({
+			type: 'path',
+			props: {
+				d: path,
+				fill: lit ? token('status-working') : fade('status-working', 'state-glyph-icon-opacity')
+			}
+		}))
+	);
+
+export const roleIcon = (role: 'program' | 'terminal', size: number): Node =>
+	outline(icons[role], 'content-icon', size);
