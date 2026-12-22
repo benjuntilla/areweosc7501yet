@@ -115,7 +115,8 @@
 <style>
 	.rail {
 		position: fixed;
-		inset: 12px 12px 12px auto;
+		inset-block: 12px;
+		inset-inline: auto 12px;
 		display: flex;
 		flex-direction: column;
 		gap: var(--rail-gap);

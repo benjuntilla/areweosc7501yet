@@ -119,8 +119,8 @@
 		gap: var(--chip-gap);
 		align-items: center;
 		max-inline-size: 280px;
-		padding: var(--chip-padding-y) var(--chip-padding-right) var(--chip-padding-y)
-			var(--chip-padding-left);
+		padding-block: var(--chip-padding-y);
+		padding-inline: var(--chip-padding-left) var(--chip-padding-right);
 		color: var(--chip-label);
 		text-align: start;
 		border-radius: var(--chip-radius);
@@ -162,7 +162,8 @@
 		flex-direction: column;
 		gap: var(--popover-gap);
 		inline-size: min(300px, 100vi - 32px);
-		padding: var(--popover-padding-y) var(--popover-padding-x);
+		padding-block: var(--popover-padding-y);
+		padding-inline: var(--popover-padding-x);
 		margin: 0;
 		color: var(--popover-body);
 		background: var(--popover-background);

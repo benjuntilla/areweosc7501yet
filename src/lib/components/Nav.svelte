@@ -139,7 +139,8 @@
 
 	.item {
 		display: inline-block;
-		padding: var(--nav-item-padding-y) var(--nav-item-padding-x);
+		padding-block: var(--nav-item-padding-y);
+		padding-inline: var(--nav-item-padding-x);
 		font-size: var(--type-nav-size);
 		line-height: var(--type-nav-line-height);
 		color: var(--nav-item);
@@ -162,8 +163,8 @@
 	}
 
 	.group {
-		padding: var(--nav-group-padding-top) 0 var(--nav-group-padding-bottom)
-			var(--nav-item-padding-x);
+		padding-block: var(--nav-group-padding-top) var(--nav-group-padding-bottom);
+		padding-inline: var(--nav-item-padding-x) 0;
 		font-size: var(--type-nav-size);
 		line-height: var(--type-nav-line-height);
 		color: var(--nav-group-label);
@@ -211,7 +212,8 @@
 		display: flex;
 		gap: var(--nav-group-gap);
 		align-items: center;
-		padding: var(--nav-toc-item-padding-y) 0;
+		padding-block: var(--nav-toc-item-padding-y);
+		padding-inline: 0;
 		font-size: var(--nav-toc-size);
 		line-height: var(--nav-toc-line-height);
 		color: var(--nav-item);

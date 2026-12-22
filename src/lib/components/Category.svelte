@@ -152,7 +152,8 @@
 
 	.more-chip {
 		order: 1;
-		padding: var(--more-chip-padding-y) var(--more-chip-padding-x);
+		padding-block: var(--more-chip-padding-y);
+		padding-inline: var(--more-chip-padding-x);
 		color: var(--chip-label-muted);
 		background: var(--chip-background);
 		border-radius: var(--more-chip-radius);

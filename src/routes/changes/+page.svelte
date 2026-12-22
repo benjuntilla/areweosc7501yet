@@ -139,7 +139,8 @@
 			flex-wrap: wrap;
 			column-gap: var(--change-row-column-gap);
 			align-items: center;
-			padding: var(--change-row-padding-y) 0;
+			padding-block: var(--change-row-padding-y);
+			padding-inline: 0;
 		}
 
 		tbody tr::before {
