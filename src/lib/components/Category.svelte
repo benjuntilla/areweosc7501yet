@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { replaceState } from '$app/navigation';
 	import type { CategoryView } from '#lib/domain/overview.ts';
-	import { tick } from 'svelte';
 	import Chip from './Chip.svelte';
 
 	interface Props {
@@ -13,26 +12,12 @@
 
 	let { category, expanded = $bindable(false), highlight }: Props = $props();
 
-	let toggle: HTMLButtonElement | undefined = $state();
-	let tail: HTMLDivElement | undefined = $state();
-	let folded = $state(false);
-	let foldShift = $state(0);
-
-	// The URL can be shared. Unfolding from the keyboard moves focus to the first revealed chip,
-	// which comes before the toggle in tab order. Otherwise the toggle keeps focus and stays in view.
-	const onclick = async () => {
-		const tailTop = tail?.offsetTop ?? 0;
+	// The URL can be shared.
+	const onclick = () => {
 		expanded = !expanded;
-		folded = !expanded;
 		const url = new URL(location.href);
 		url.hash = expanded ? `${category.id}-all` : '';
 		replaceState(url, {});
-		await tick();
-		// When "+ N more" wraps onto a row of its own, it pushes the folding rows down by that row.
-		// Shift them back, so they fade out where they were.
-		if (!expanded && tail) foldShift = tailTop - tail.offsetTop;
-		if (expanded && toggle?.matches(':focus-visible')) tail?.querySelector('button')?.focus();
-		else toggle?.scrollIntoView({ block: 'nearest' });
 	};
 </script>
 
@@ -45,12 +30,16 @@
 			{/each}
 		</ul>
 		{#if category.more.length > 0}
-			<div
-				bind:this={tail}
-				class={['tail', { open: expanded }]}
-				id="{category.id}-more"
-				style:--fold-shift="{foldShift}px"
+			<button
+				class="more-chip type-small"
+				type="button"
+				aria-expanded={expanded}
+				aria-controls="{category.id}-more"
+				{onclick}
 			>
+				{expanded ? 'Show fewer' : `+ ${category.more.length} more`}
+			</button>
+			<div class={['tail', { open: expanded }]} id="{category.id}-more">
 				<div class="tail-inner">
 					<p class="more-label type-caption">More projects</p>
 					<ul class="list">
@@ -60,16 +49,6 @@
 					</ul>
 				</div>
 			</div>
-			<button
-				bind:this={toggle}
-				class={['more-chip type-small', { open: expanded, folded }]}
-				type="button"
-				aria-expanded={expanded}
-				aria-controls="{category.id}-more"
-				{onclick}
-			>
-				{expanded ? 'Show fewer' : `+ ${category.more.length} more`}
-			</button>
 		{/if}
 	</div>
 </section>
@@ -103,7 +82,6 @@
 		display: grid;
 		flex-basis: 100%;
 		grid-template-rows: 0fr;
-		order: 2;
 		transition:
 			grid-template-rows var(--motion-toc-unfold-duration) var(--motion-ease-fold),
 			visibility 0s var(--motion-toc-unfold-duration);
@@ -118,7 +96,6 @@
 
 	:global(html.js) .tail:not(.open) {
 		visibility: hidden;
-		translate: 0 var(--fold-shift);
 	}
 
 	.tail-inner {
@@ -151,29 +128,12 @@
 	}
 
 	.more-chip {
-		order: 1;
 		padding-block: var(--more-chip-padding-y);
 		padding-inline: var(--more-chip-padding-x);
 		color: var(--chip-label-muted);
 		background: var(--chip-background);
 		border-radius: var(--more-chip-radius);
 		transition: background-color var(--motion-state-duration) var(--motion-ease-state);
-	}
-
-	.more-chip.open {
-		order: 3;
-	}
-
-	/* After "Show fewer", "+ N more" fades back in while the rows fade out. */
-	.more-chip.folded {
-		animation: fade-in var(--motion-state-duration) var(--motion-ease-state)
-			var(--motion-state-duration) backwards;
-	}
-
-	@keyframes fade-in {
-		from {
-			opacity: 0;
-		}
 	}
 
 	.more-chip:hover {
@@ -201,10 +161,6 @@
 		.open .tail-inner > * {
 			translate: 0 0;
 			transition: opacity var(--motion-state-duration) ease-out;
-		}
-
-		.more-chip.folded {
-			animation: none;
 		}
 	}
 </style>
