@@ -1,5 +1,5 @@
 import { cubicOut } from 'svelte/easing';
-import { Effect, Number } from 'effect';
+import { clamp } from './clamp.ts';
 
 export const words = ['error', 'idle', 'working', 'blocked', 'done'] as const;
 export type Word = (typeof words)[number];
@@ -88,7 +88,7 @@ export const dragSpeed = (samples: ReadonlyArray<Sample>, rowHeight: number) => 
 	if (last === undefined || first === undefined || first === last) return 0;
 	const seconds = Math.max((last.time - first.time) / 1000, 0.016);
 	const speed = (first.y - last.y) / rowHeight / seconds;
-	return Number.clamp(speed, { minimum: -maxSpeed, maximum: maxSpeed });
+	return clamp(speed, -maxSpeed, maxSpeed);
 };
 
 /**
@@ -96,21 +96,7 @@ export const dragSpeed = (samples: ReadonlyArray<Sample>, rowHeight: number) => 
  * the one before. A wheel that rested or turned back starts over; otherwise the speed blends in.
  */
 export const wheelSpeed = (before: number, moved: number, gap: number) => {
-	const seconds = Number.clamp(gap, { minimum: 8, maximum: 80 }) / 1000;
-	const speed = Number.clamp(moved / seconds, { minimum: -8, maximum: 8 });
+	const seconds = clamp(gap, 8, 80) / 1000;
+	const speed = clamp(moved / seconds, -8, 8);
 	return gap > 120 || Math.sign(speed) !== Math.sign(before) ? speed : before * 0.55 + speed * 0.45;
 };
-
-export const autoTurn = (options: {
-	readonly interval: number;
-	readonly held: () => boolean;
-	readonly turn: () => void;
-}) =>
-	Effect.forever(
-		Effect.delay(
-			Effect.sync(() => {
-				if (!options.held()) options.turn();
-			}),
-			`${options.interval} millis`
-		)
-	);

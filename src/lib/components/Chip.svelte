@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { hoverIntent, placeUnder } from '#lib/client/popover.ts';
+	import { hoverIntent } from '#lib/client/popover.ts';
 	import type { Chip } from '#lib/domain/overview.ts';
 	import MiddleEllipsis from './MiddleEllipsis.svelte';
 	import StateGlyph from './StateGlyph.svelte';
@@ -13,11 +13,14 @@
 
 	// Hover opens the popover once the pointer rests on the chip. It waits for the pointer to move,
 	// so a chip that scrolls under a still pointer, as on a jump to an entry, leaves it alone.
-	const intent = $derived(popover ? hoverIntent(popover) : undefined);
+	// Without anchor positioning the popover centers in the window, too far to reach before it
+	// closes, so there it opens on click only.
+	const intent = $derived(
+		popover && CSS.supports('position-area: top') ? hoverIntent(popover) : undefined
+	);
 
 	const ontoggle = (event: ToggleEvent) => {
 		open = event.newState === 'open';
-		if (open && popover && button) placeUnder(popover, button);
 	};
 
 	// Keyboard focus opens the popover; Enter or Space moves into it.
@@ -164,7 +167,6 @@
 		inline-size: min(var(--popover-width), 100vi - var(--layout-page-padding-x) * 2);
 		padding-block: var(--popover-padding-y);
 		padding-inline: var(--popover-padding-x);
-		margin: 0;
 		color: var(--popover-body);
 		background: var(--popover-background);
 		border: 0;
@@ -195,8 +197,10 @@
 	}
 
 	/* The popover lines up with an edge of its chip. The margin on its far side keeps it inside the
-	   page padding: where neither edge leaves room, as on phones, it centers on the chip instead. */
-	@supports (anchor-name: --x) {
+	   page padding: where neither edge leaves room, as on phones, it centers on the chip instead.
+	   Browsers without anchor positioning center it in the window. */
+	/* stylelint-disable-next-line plugin/use-baseline -- Chrome 125 to 128 have anchor names but can't position by them. */
+	@supports (position-area: top) {
 		.popover {
 			margin-block: var(--popover-offset);
 			margin-inline: 0 var(--layout-page-padding-x);
