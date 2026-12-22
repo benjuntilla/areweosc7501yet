@@ -1,6 +1,5 @@
 <script lang="ts">
 	import {
-		autoTurn,
 		dragSpeed,
 		type Motion,
 		release,
@@ -12,8 +11,7 @@
 		wheelSpeed,
 		wordAt
 	} from '#lib/client/drum.ts';
-	import { forkScoped, prefersReducedMotion } from '#lib/client/fiber.ts';
-	import { Effect } from 'effect';
+	import { prefersReducedMotion } from '#lib/client/reduced-motion.ts';
 	import { onMount } from 'svelte';
 
 	const rowHeight = 26;
@@ -70,11 +68,11 @@
 	};
 
 	onMount(() => {
-		const stopTurning = forkScoped(
-			autoTurn({ interval: 1500, held, turn: () => play(turn(position, 0.62)) })
-		);
+		const turning = setInterval(() => {
+			if (!held()) play(turn(position, 0.62));
+		}, 1500);
 		return () => {
-			stopTurning();
+			clearInterval(turning);
 			stop();
 		};
 	});
@@ -114,7 +112,7 @@
 
 	let speed = 0;
 	let lastWheel = 0;
-	let cancelSettle = () => {};
+	let settling: ReturnType<typeof setTimeout> | undefined;
 
 	// The wheel turns the drum as far as it would scroll the page, and the drum coasts on once the
 	// wheel stops.
@@ -131,13 +129,8 @@
 		speed = wheelSpeed(speed, pixels / rowHeight, event.timeStamp - lastWheel);
 		lastWheel = event.timeStamp;
 		lastInput = performance.now();
-		cancelSettle();
-		cancelSettle = forkScoped(
-			Effect.delay(
-				Effect.sync(() => settle(speed, glide.wheel)),
-				'55 millis'
-			)
-		);
+		clearTimeout(settling);
+		settling = setTimeout(() => settle(speed, glide.wheel), 55);
 	};
 
 	$effect(() => {

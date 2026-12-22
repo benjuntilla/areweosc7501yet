@@ -1,6 +1,3 @@
-import { Effect } from 'effect';
-import { forkScoped } from './fiber.ts';
-
 const openDelay = 200;
 const closeDelay = 150;
 
@@ -10,10 +7,10 @@ const closeDelay = 150;
  * it at once, with no fade either way.
  */
 export const hoverIntent = (popover: HTMLElement) => {
-	let cancel: (() => void) | undefined;
+	let timer: ReturnType<typeof setTimeout> | undefined;
 	const later = (ms: number, f: () => void) => {
-		cancel?.();
-		cancel = forkScoped(Effect.delay(Effect.sync(f), `${ms} millis`));
+		clearTimeout(timer);
+		timer = setTimeout(f, ms);
 	};
 	return {
 		enter: (event: PointerEvent) => {

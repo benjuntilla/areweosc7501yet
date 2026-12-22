@@ -1,18 +1,17 @@
 <script lang="ts">
 	import { applyTheme, choice, readTheme, type Theme, themes } from '#lib/client/theme.svelte.ts';
-	import { Effect } from 'effect';
 	import { onMount } from 'svelte';
 
 	const buttons: Array<HTMLButtonElement> = [];
 	const labels: Record<Theme, string> = { auto: 'Auto', light: 'Light', dark: 'Dark' };
 
 	onMount(() => {
-		choice.theme = Effect.runSync(readTheme);
+		choice.theme = readTheme();
 	});
 
 	const choose = (theme: Theme, focus = false) => {
 		choice.theme = theme;
-		Effect.runSync(applyTheme(theme));
+		applyTheme(theme);
 		if (focus) buttons[themes.indexOf(theme)]?.focus();
 	};
 

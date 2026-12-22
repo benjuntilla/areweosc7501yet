@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import { prefersReducedMotion } from '#lib/client/fiber.ts';
+	import { clamp } from '#lib/client/clamp.ts';
+	import { prefersReducedMotion } from '#lib/client/reduced-motion.ts';
 	import { loadSearch } from '#lib/client/search.ts';
-	import { Number } from 'effect';
 	import { tick } from 'svelte';
 	import Icon from './Icon.svelte';
 	import StateGlyph from './StateGlyph.svelte';
@@ -88,7 +88,7 @@
 	};
 
 	const move = async (step: number) => {
-		selected = Number.clamp(selected + step, { minimum: 0, maximum: matches.length - 1 });
+		selected = clamp(selected + step, 0, matches.length - 1);
 		await tick();
 		list?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' });
 	};

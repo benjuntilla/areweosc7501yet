@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { afterNavigate } from '$app/navigation';
 	import { page } from '$app/state';
+	import { clamp } from '#lib/client/clamp.ts';
 	import { cover, uncover } from '#lib/client/cover.svelte.ts';
 	import Hero from '#lib/components/Hero.svelte';
 	import Legend from '#lib/components/Legend.svelte';
 	import Role from '#lib/components/Role.svelte';
 	import Verdicts from '#lib/components/Verdicts.svelte';
-	import { Number as Num } from 'effect';
 	import { flushSync, onMount, tick } from 'svelte';
 	import type { PageProps } from './$types';
 
@@ -56,10 +56,7 @@
 		if (content === undefined) return;
 		const edge = content.getBoundingClientRect().top;
 		cover.edge = edge;
-		cover.fade = Num.clamp((edge - stuckTop) / (edge + scrollY - stuckTop), {
-			minimum: 0,
-			maximum: 1
-		});
+		cover.fade = clamp((edge - stuckTop) / (edge + scrollY - stuckTop), 0, 1);
 		for (const side of data.sides) {
 			const verdict = document.querySelector(`#verdict-${side.id}`)?.getBoundingClientRect();
 			cover.covered[side.id] =
