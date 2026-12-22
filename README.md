@@ -25,15 +25,21 @@
 
 ## Development
 
-Run `mise install` with [mise](https://mise.jdx.dev) [activated](https://mise.jdx.dev/getting-started.html#activate-mise) in your shell. It installs the pinned tools, the dependencies, and the git hooks.
+You'll need [mise](https://mise.jdx.dev), [activated](https://mise.jdx.dev/getting-started.html#activate-mise) in your shell. Run `mise install` to get the pinned tools, the dependencies, and the git hooks, then start the site with `pnpm dev`.
 
-A commit formats and lints its staged files. A push runs CI's checks except the cf build. If the push changes `schema/` or `src/styles/tokens.css`, commit the new files and push again. jj doesn't run git hooks, so run `pnpm lefthook run pre-push --force` before `jj git push`.
+When you commit, the hooks format and lint your staged files. When you push, they run almost everything CI does, apart from the `cf` build. The push hook also regenerates `schema/` and `src/styles/tokens.css`. If either one changes, the push stops so you can commit the new files and push again.
 
-Screenshots only match when the browser runs in Playwright's Docker image, as it does in CI, so other runs skip them. When a page changes, run `pnpm screenshots` with Docker running and commit the screenshots that change. Without Docker, take them from the `screenshots` artifact of the failed CI run.
+jj doesn't run git hooks, so if you use it, run `pnpm lefthook run pre-push --force` before `jj git push`.
+
+### Screenshots
+
+The browser tests compare each page with the screenshots in `browser/screenshots`. Pages only render the same way inside Playwright's Docker image, which CI uses, so the comparison is skipped everywhere else.
+
+If you change how a page looks, start Docker, run `pnpm screenshots`, and commit the images that changed. If you don't have Docker, push your change and let CI fail, then download the new images from that run's `screenshots` artifact.
 
 ### Editor
 
-`.zed/settings.json` sets up Zed with oxfmt, oxlint, and Tombi.
+If you use Zed, `.zed/settings.json` already sets it up with oxfmt, oxlint, and Tombi.
 
 ## Acknowledgements
 
