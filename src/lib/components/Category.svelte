@@ -47,8 +47,7 @@
 		{#if category.more.length > 0}
 			<div
 				bind:this={tail}
-				class="tail"
-				class:open={expanded}
+				class={['tail', { open: expanded }]}
 				id="{category.id}-more"
 				style:--fold-shift="{foldShift}px"
 			>
@@ -63,9 +62,7 @@
 			</div>
 			<button
 				bind:this={toggle}
-				class="more-chip type-small"
-				class:open={expanded}
-				class:folded
+				class={['more-chip type-small', { open: expanded, folded }]}
 				type="button"
 				aria-expanded={expanded}
 				aria-controls="{category.id}-more"

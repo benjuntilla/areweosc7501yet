@@ -26,8 +26,7 @@
 
 <header
 	id="top-bar"
-	class="top-bar"
-	class:stays={cover.stays !== undefined}
+	class={['top-bar', { stays: cover.stays !== undefined }]}
 	style:--fade={cover.fade}
 	onfocusin={(event) => uncover(event.currentTarget)}
 >

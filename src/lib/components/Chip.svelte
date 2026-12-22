@@ -54,9 +54,10 @@
 	<button
 		bind:this={button}
 		id={chip.slug}
-		class="chip type-small"
-		class:muted={chip.state === 'idle' || chip.state === 'error'}
-		class:highlight
+		class={[
+			'chip type-small',
+			{ muted: chip.state === 'idle' || chip.state === 'error', highlight }
+		]}
 		type="button"
 		popovertarget="popover-{chip.slug}"
 		aria-haspopup="dialog"

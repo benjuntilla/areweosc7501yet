@@ -37,7 +37,7 @@
 	{@const entries = tocs[path]}
 	{#if entries}
 		<!-- Only the current page's sections unfold; the others fold away and leave the tab order. -->
-		<div class="unfold" class:open={here(path)} inert={!here(path)}>
+		<div class={['unfold', { open: here(path) }]} inert={!here(path)}>
 			<ul class="toc">
 				{#each entries as entry (entry.id)}
 					<li>
