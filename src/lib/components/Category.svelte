@@ -94,10 +94,14 @@
 		gap: var(--heading-category-gap);
 	}
 
-	/* The chips and the toggle flow like words, so the rows can open below the toggle's line. */
+	/*
+	 * The chips and the toggle flow like words, so the rows can open below the toggle's line. The
+	 * zero font size drops the space in the markup between them.
+	 */
 	.chips {
 		margin-block-start: calc(var(--chip-list-row-gap) * -1);
 		margin-inline-end: calc(var(--chip-list-gap) * -1);
+		font-size: 0;
 	}
 
 	.chips > .list,
@@ -117,6 +121,7 @@
 	details::details-content {
 		display: grid;
 		grid-template-rows: 0fr;
+		margin-inline-end: var(--chip-list-gap);
 		transition: grid-template-rows var(--motion-toc-unfold-duration) var(--motion-ease-fold);
 	}
 
