@@ -87,9 +87,6 @@
 			"cloudflare.config.ts",
 			".config/terrazzo.config.ts"
 		],
-		"ignoreDependencies": [
-			"@fontsource-variable/geist-mono"
-		],
 		"ignoreExportsUsedInFile": true,
 		"playwright": [
 			".config/playwright.config.ts"
