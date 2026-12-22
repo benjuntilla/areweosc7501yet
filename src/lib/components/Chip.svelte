@@ -16,7 +16,7 @@
 	// Without anchor positioning the popover centers in the window, too far to reach before it
 	// closes, so there it opens on click only.
 	const intent = $derived(
-		popover && CSS.supports('anchor-name: --x') ? hoverIntent(popover) : undefined
+		popover && CSS.supports('position-area: top') ? hoverIntent(popover) : undefined
 	);
 
 	const ontoggle = (event: ToggleEvent) => {
@@ -199,7 +199,8 @@
 	/* The popover lines up with an edge of its chip. The margin on its far side keeps it inside the
 	   page padding: where neither edge leaves room, as on phones, it centers on the chip instead.
 	   Browsers without anchor positioning center it in the window. */
-	@supports (anchor-name: --x) {
+	/* stylelint-disable-next-line plugin/use-baseline -- Chrome 125 to 128 have anchor names but can't position by them. */
+	@supports (position-area: top) {
 		.popover {
 			margin-block: var(--popover-offset);
 			margin-inline: 0 var(--layout-page-padding-x);
