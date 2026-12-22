@@ -32,11 +32,14 @@
 		)
 			return swap();
 		from.style.viewTransitionName = 'search';
-		await document.startViewTransition(() => {
+		const transition = document.startViewTransition(() => {
 			from.style.viewTransitionName = '';
 			to.style.viewTransitionName = 'search';
 			swap();
-		}).finished;
+		});
+		// A resize skips the animation and rejects ready, but the swap still happens.
+		transition.ready.catch(() => {});
+		await transition.finished;
 		to.style.viewTransitionName = '';
 	};
 
