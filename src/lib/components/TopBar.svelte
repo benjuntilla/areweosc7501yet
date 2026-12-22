@@ -26,8 +26,7 @@
 
 <header
 	id="top-bar"
-	class="top-bar"
-	class:stays={cover.stays !== undefined}
+	class={['top-bar', { stays: cover.stays !== undefined }]}
 	style:--fade={cover.fade}
 	onfocusin={(event) => uncover(event.currentTarget)}
 >
@@ -139,7 +138,8 @@
 		max-inline-size: none;
 		block-size: 100%;
 		max-block-size: none;
-		padding: var(--layout-page-padding-top) var(--layout-page-padding-x) var(--menu-padding-bottom);
+		padding-block: var(--layout-page-padding-top) var(--menu-padding-bottom);
+		padding-inline: var(--layout-page-padding-x);
 		margin: 0;
 		/* stylelint-disable-next-line property-layout-mappings -- overflow-block needs Safari 26 */
 		overflow-y: auto;
@@ -157,7 +157,8 @@
 	}
 
 	.sheet :global(.item) {
-		padding: var(--menu-item-padding-y) var(--menu-item-padding-x);
+		padding-block: var(--menu-item-padding-y);
+		padding-inline: var(--menu-item-padding-x);
 		font-size: var(--type-body-size);
 		line-height: var(--type-body-line-height);
 		border-radius: var(--menu-item-radius);
@@ -174,7 +175,7 @@
 	}
 
 	.sheet :global(.group) {
-		padding: var(--menu-group-padding-top) 0 var(--menu-group-padding-bottom)
-			var(--menu-item-padding-x);
+		padding-block: var(--menu-group-padding-top) var(--menu-group-padding-bottom);
+		padding-inline: var(--menu-item-padding-x) 0;
 	}
 </style>

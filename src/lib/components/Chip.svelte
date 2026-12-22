@@ -54,9 +54,10 @@
 	<button
 		bind:this={button}
 		id={chip.slug}
-		class="chip type-small"
-		class:muted={chip.state === 'idle' || chip.state === 'error'}
-		class:highlight
+		class={[
+			'chip type-small',
+			{ muted: chip.state === 'idle' || chip.state === 'error', highlight }
+		]}
 		type="button"
 		popovertarget="popover-{chip.slug}"
 		aria-haspopup="dialog"
@@ -118,8 +119,8 @@
 		gap: var(--chip-gap);
 		align-items: center;
 		max-inline-size: var(--chip-max-width);
-		padding: var(--chip-padding-y) var(--chip-padding-right) var(--chip-padding-y)
-			var(--chip-padding-left);
+		padding-block: var(--chip-padding-y);
+		padding-inline: var(--chip-padding-left) var(--chip-padding-right);
 		color: var(--chip-label);
 		text-align: start;
 		border-radius: var(--chip-radius);
@@ -161,7 +162,8 @@
 		flex-direction: column;
 		gap: var(--popover-gap);
 		inline-size: min(var(--popover-width), 100vi - var(--layout-page-padding-x) * 2);
-		padding: var(--popover-padding-y) var(--popover-padding-x);
+		padding-block: var(--popover-padding-y);
+		padding-inline: var(--popover-padding-x);
 		margin: 0;
 		color: var(--popover-body);
 		background: var(--popover-background);

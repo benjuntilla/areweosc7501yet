@@ -128,9 +128,9 @@
 	<section aria-labelledby={roles.id}>
 		<h2 class="type-h2" id={roles.id}>{roles.label}</h2>
 		<p>
-			This site uses the terms program and terminal <a href="{spec}#conventions"
-				>as the spec defines them</a
-			>.
+			This site uses the terms program and terminal <a href="{spec}#conventions">
+				as the spec defines them
+			</a>.
 		</p>
 		<p>
 			If a library or engine helps a program send reports, it is under programs. If it helps a
@@ -154,17 +154,19 @@
 			OSC 7501 is at its fourth revision, and more revisions are likely. Each entry MUST record the
 			spec revision of its last check. A new revision MUST NOT change the state of an entry. If a
 			new revision affects an entry, that entry SHOULD get a note. The <a
-				href="{spec}#revision-history">revision history</a
-			> of the spec has the details.
+				href="{spec}#revision-history"
+			>
+				revision history
+			</a> of the spec has the details.
 		</p>
 	</section>
 
 	<section aria-labelledby={checks.id}>
 		<h2 class="type-h2" id={checks.id}>{checks.label}</h2>
 		<p>
-			Each Monday, a <a href="https://github.com/benjuntilla/areweosc7501yet/actions"
-				>GitHub Action</a
-			>
+			Each Monday, a <a href="https://github.com/benjuntilla/areweosc7501yet/actions">
+				GitHub Action
+			</a>
 			finds new PRs and issues that mention OSC 7501. The action also compares each <StateWord
 				state="working"
 			/> entry with the latest release of its project. The action puts all findings into one PR. A person
@@ -182,9 +184,9 @@
 	<section aria-labelledby={sources.id}>
 		<h2 class="type-h2" id={sources.id}>{sources.label}</h2>
 		<p>
-			The first list came from <a href="https://github.com/hyeebeen/awesome-osc7501"
-				>awesome-osc7501</a
-			>
+			The first list came from <a href="https://github.com/hyeebeen/awesome-osc7501">
+				awesome-osc7501
+			</a>
 			by hyeebeen. We checked the featured entries against primary sources. Like that list, our data is
 			CC0. <a href="/data.json" data-sveltekit-reload>/data.json</a> has every entry and its history.
 		</p>

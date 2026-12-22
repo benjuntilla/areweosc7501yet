@@ -4,7 +4,6 @@ repo = "NousResearch/hermes-agent"
 role = "program"
 category = "coding-agents"
 spec_revision = "0.4"
-note = "A maintainer carried it forward in #140837."
 
 [github]
 popular = true
@@ -13,3 +12,14 @@ popular = true
 date = 2026-10-14
 state = "working"
 source = "https://github.com/NousResearch/hermes-agent/pull/138152"
+
+[[history]]
+date = 2026-11-22T00:54:30Z
+state = "working"
+source = "https://github.com/NousResearch/hermes-agent/commit/c7a3fe245d6bf610f73ff555d57e4ed632f8ded8"
+
+[[history]]
+date = 2026-11-24T08:17:06Z
+state = "done"
+source = "https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.4"
+version = "v0.23.4"

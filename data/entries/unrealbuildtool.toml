@@ -6,7 +6,7 @@ is_featured = true
 aliases = ["UBT", "Unreal Engine"]
 spec_revision = "0.4"
 note = "To open the commit, link your GitHub account to Epic Games."
-last_checked_date = 2026-10-29
+last_checked_date = 2026-12-22
 
 [[history]]
 date = 2026-10-28

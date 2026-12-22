@@ -139,34 +139,26 @@ export const sentenceOf = (e: Entry): string =>
 			const began = formatDay(Option.getOrElse(stateStart(e), () => b).date);
 			const since = formatDay(Option.getOrElse(sourceStart(e), () => b).date);
 			return Match.value(b.state).pipe(
-				Match.when('done', () =>
-					b.version === undefined
-						? `In its official docs since ${began}.`
-						: `Shipped in ${b.version} on ${d}.`
-				),
-				Match.when('working', () =>
-					Option.match(Str.match(patterns.pullRequest)(b.source), {
-						onSome: (pr) => `PR #${pr[1] ?? ''} has been open since ${since}.`,
-						onNone: () =>
-							patterns.commit.test(b.source)
-								? `Merged on ${d}, not in a release yet.`
-								: `Announced on ${since}.`
-					})
-				),
-				Match.when(
-					'blocked',
-					() => `The implementation PR was closed on ${began} without merging.`
-				),
-				Match.when('idle', () =>
-					patterns.issue.test(b.source)
-						? `No code yet. The request has been open since ${since}.`
-						: 'No code yet.'
-				),
-				Match.when(
-					'error',
-					() => `The maintainer closed the request on ${began} without adding support.`
-				),
-				Match.exhaustive
+				Match.literalsExhaustive({
+					done: () =>
+						b.version === undefined
+							? `In its official docs since ${began}.`
+							: `Shipped in ${b.version} on ${d}.`,
+					working: () =>
+						Option.match(Str.match(patterns.pullRequest)(b.source), {
+							onSome: (pr) => `PR #${pr[1] ?? ''} has been open since ${since}.`,
+							onNone: () =>
+								patterns.commit.test(b.source)
+									? `Merged on ${d}, not in a release yet.`
+									: `Announced on ${since}.`
+						}),
+					blocked: () => `The implementation PR was closed on ${began} without merging.`,
+					idle: () =>
+						patterns.issue.test(b.source)
+							? `No code yet. The request has been open since ${since}.`
+							: 'No code yet.',
+					error: () => `The maintainer closed the request on ${began} without adding support.`
+				})
 			);
 		}
 	});

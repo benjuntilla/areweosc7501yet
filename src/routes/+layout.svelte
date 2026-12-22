@@ -78,7 +78,8 @@
 		inset-block-start: var(--page-skip-link-top);
 		inset-inline-start: var(--sidebar-inset);
 		z-index: 10;
-		padding: var(--nav-item-padding-y) var(--nav-item-padding-x);
+		padding-block: var(--nav-item-padding-y);
+		padding-inline: var(--nav-item-padding-x);
 		color: var(--content-text-strong);
 		background: var(--card-background);
 		border-radius: var(--nav-item-radius);
@@ -95,7 +96,8 @@
 		flex-direction: column;
 		gap: var(--layout-section-gap);
 		inline-size: var(--page-column-width);
-		padding: var(--layout-page-padding-top) 0 var(--layout-page-padding-bottom);
+		padding-block: var(--layout-page-padding-top) var(--layout-page-padding-bottom);
+		padding-inline: 0;
 		margin-inline-start: max(
 			var(--sidebar-inset-min) + var(--sidebar-width) + var(--sidebar-column-gap),
 			50% - var(--page-column-width) / 2

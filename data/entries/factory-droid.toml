@@ -5,7 +5,7 @@ category = "coding-agents"
 is_featured = true
 spec_revision = "0.4"
 note = "The changelog calls it “Terminal activity status”."
-last_checked_date = 2026-10-28
+last_checked_date = 2026-12-22
 
 [[history]]
 date = 2026-10-08

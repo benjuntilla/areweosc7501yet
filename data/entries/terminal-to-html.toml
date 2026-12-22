@@ -12,3 +12,14 @@ popular = false
 date = 2026-10-21
 state = "working"
 source = "https://github.com/buildkite/terminal-to-html/pull/289"
+
+[[history]]
+date = 2026-12-02T00:47:08Z
+state = "working"
+source = "https://github.com/buildkite/terminal-to-html/commit/55506b608a1dfd6d9c496ff2b77154c3fc2f1e9f"
+
+[[history]]
+date = 2026-12-02T06:09:10Z
+state = "done"
+source = "https://github.com/buildkite/terminal-to-html/releases/tag/v3.18.0"
+version = "v3.18.0"
