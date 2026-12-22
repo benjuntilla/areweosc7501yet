@@ -1,7 +1,7 @@
 <script lang="ts">
 	// Lucide icons (ISC), plus our copy icon and the done glyph's check.
 	interface Props {
-		name: 'program' | 'terminal' | 'search' | 'menu' | 'close' | 'copy' | 'check';
+		name: 'program' | 'terminal' | 'search' | 'menu' | 'close' | 'copy' | 'check' | 'enter';
 		size?: number;
 		class?: string;
 	}
@@ -48,6 +48,9 @@
 		<path
 			d="M9.5 2.5H4.5C3.96957 2.5 3.46086 2.71071 3.08579 3.08579C2.71071 3.46086 2.5 3.96957 2.5 4.5V9.5"
 		/>
+	{:else if name === 'enter'}
+		<path d="M5.25 5.83333L2.33333 8.75L5.25 11.6667" />
+		<path d="M11.6667 2.33333V6.41667C11.6667 7.70533 10.622 8.75 9.33333 8.75H2.33333" />
 	{:else if name === 'check'}
 		<path d="M3.25 7.25L5.75 9.75L10.75 4.25" />
 	{:else}
