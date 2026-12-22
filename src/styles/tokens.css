@@ -157,6 +157,8 @@
 	--footer-link: var(--color-soft);
 	--footer-padding-top: var(--space-22);
 	--footer-text: var(--color-muted);
+	/* Size of the grain's noise tile, as drawn in base.css. */
+	--grain-tile-size: var(--size-200);
 	--gray-64: oklch(93.6% 0.005 258.3);
 	--gray-91: oklch(90.9% 0.008 260.7);
 	--gray-667: oklch(33.3% 0.007 274.8);
@@ -666,6 +668,7 @@
 	--violet-260-a090: oklch(74% 0.174 307.9 / 0.09);
 	--violet-481: oklch(51.9% 0.204 306.4);
 	--violet-481-a090: oklch(51.9% 0.204 306.4 / 0.09);
+	--visually-hidden-size: var(--size-1);
 }
 
 @media (prefers-color-scheme: dark) {

@@ -45,8 +45,6 @@
 </div>
 
 <style>
-	/* stylelint-disable declaration-property-unit-allowed-list, unit-disallowed-list, scale-unlimited/declaration-strict-value
-	   -- the card is drawn larger than any site breakpoint, so its sizes aren't tokens */
 	.card {
 		position: relative;
 		inline-size: 100%;

@@ -61,7 +61,9 @@ export default {
 		'unit-disallowed-list': [['px', 'rem'], { ignoreMediaFeatureNames: { px: ['width'] } }],
 		// Unlike declaration-strict-value, this also sees lengths inside calc(), min() and max().
 		'declaration-property-unit-allowed-list': {
-			'/^(margin|padding)|gap$|radius$|^(font-size|letter-spacing)$/': ['%']
+			// An em margin scales with the text it sits in.
+			'/^margin/': ['%', 'em'],
+			'/^padding|gap$|radius$|^(font-size|letter-spacing)$/': ['%']
 		},
 		// Weights, line heights and opacities are often unitless, so the unit rules can't see them.
 		'scale-unlimited/declaration-strict-value': [
@@ -82,5 +84,16 @@ export default {
 			},
 			{ message: 'Use a semantic or component token, not a primitive one or a literal duration' }
 		]
-	}
+	},
+	overrides: [
+		{
+			// The card is drawn larger than any site breakpoint, so its sizes aren't tokens.
+			files: ['../src/routes/og.png/ShareCard.svelte'],
+			rules: {
+				'unit-disallowed-list': null,
+				'declaration-property-unit-allowed-list': null,
+				'scale-unlimited/declaration-strict-value': null
+			}
+		}
+	]
 } satisfies Config;
