@@ -127,14 +127,14 @@
 		align-items: center;
 	}
 
-	@media (width >= 1100px) {
+	@media (width >= 68.75em) {
 		header {
 			display: none;
 		}
 	}
 
 	/* A link or focus that scrolls up brings the bar back, so what it scrolls to lands below it. */
-	@media (width < 1100px) {
+	@media (width < 68.75em) {
 		:global(:root) {
 			scroll-padding-block-start: calc(var(--layout-page-padding-top) * 2 + var(--top-bar-height));
 		}

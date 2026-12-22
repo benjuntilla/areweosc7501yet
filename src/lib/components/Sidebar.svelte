@@ -120,7 +120,7 @@
 		margin-inline: 0;
 	}
 
-	@media (width < 1100px) {
+	@media (width < 68.75em) {
 		.sidebar {
 			display: none;
 		}

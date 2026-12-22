@@ -116,12 +116,8 @@
 		background: var(--nav-item-background-hover);
 	}
 
-	/*
-	 * Phones, tablets and enlarged text: each row takes two lines, the entry and its date, then the
-	 * change and its source. An em here is the reader's font size setting, usually 16px, so the calc
-	 * is 0 by default and wider than any window from 17px up.
-	 */
-	@media (width < 1100px), (width < calc(10000em - 160000px)) {
+	/* Phones and tablets: each row takes two lines, the entry and its date, then the change and its source. */
+	@media (width < 68.75em) {
 		table,
 		tbody {
 			display: block;

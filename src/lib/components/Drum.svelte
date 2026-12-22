@@ -14,14 +14,15 @@
 	import { prefersReducedMotion } from '#lib/client/reduced-motion.ts';
 	import { onMount } from 'svelte';
 
-	const rowHeight = 26;
-
 	let position = $state(restingPosition);
 	let dragging = $state(false);
 	let hovered = false;
 	let lastInput = 0;
 	let frame = 0;
 	let drum: HTMLDivElement | undefined = $state();
+
+	// In px. It follows the reader's font size setting.
+	const rowHeight = () => drum?.firstElementChild?.clientHeight ?? 26;
 
 	// The drum shows when it is on screen and the content that slides over the top hasn't covered it.
 	const seen = () => {
@@ -94,7 +95,7 @@
 	const onpointermove = (event: PointerEvent) => {
 		const last = samples.at(-1);
 		if (!dragging || last === undefined) return;
-		position += (last.y - event.clientY) / rowHeight;
+		position += (last.y - event.clientY) / rowHeight();
 		samples = [...samples, { time: event.timeStamp, y: event.clientY }].filter(
 			(s) => s.time >= event.timeStamp - 100
 		);
@@ -107,7 +108,7 @@
 		const last = samples.at(-1);
 		const thrown =
 			event.type === 'pointerup' && last !== undefined && event.timeStamp - last.time <= 80;
-		settle(thrown ? dragSpeed(samples, rowHeight) : 0, glide.drag);
+		settle(thrown ? dragSpeed(samples, rowHeight()) : 0, glide.drag);
 	};
 
 	let speed = 0;
@@ -119,14 +120,15 @@
 	const onwheel = (event: WheelEvent) => {
 		event.preventDefault();
 		stop();
+		const height = rowHeight();
 		const pixels =
 			event.deltaMode === WheelEvent.DOM_DELTA_LINE
-				? event.deltaY * rowHeight
+				? event.deltaY * height
 				: event.deltaMode === WheelEvent.DOM_DELTA_PAGE
 					? event.deltaY * innerHeight
 					: event.deltaY;
-		position += pixels / rowHeight;
-		speed = wheelSpeed(speed, pixels / rowHeight, event.timeStamp - lastWheel);
+		position += pixels / height;
+		speed = wheelSpeed(speed, pixels / height, event.timeStamp - lastWheel);
 		lastWheel = event.timeStamp;
 		lastInput = performance.now();
 		clearTimeout(settling);

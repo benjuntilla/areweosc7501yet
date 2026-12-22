@@ -129,7 +129,7 @@
 		);
 	}
 
-	@media (width < 1100px) {
+	@media (width < 68.75em) {
 		.rail {
 			display: none;
 		}

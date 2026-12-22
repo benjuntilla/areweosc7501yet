@@ -110,7 +110,7 @@
 		outline: none;
 	}
 
-	@media (width < 1100px) {
+	@media (width < 68.75em) {
 		.column {
 			inline-size: auto;
 			padding-inline: var(--layout-page-padding-x);

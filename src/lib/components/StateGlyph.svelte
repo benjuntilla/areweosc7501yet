@@ -3,6 +3,7 @@
 
 	interface Props {
 		state: State;
+		/** In px at the default font size. */
 		size?: number;
 		spin?: boolean;
 		class?: string;
@@ -14,8 +15,8 @@
 <svg
 	class={['state-glyph', className, { spin }]}
 	style:--glyph-color="var(--status-{state})"
-	width={size}
-	height={size}
+	width="{size / 16}rem"
+	height="{size / 16}rem"
 	viewBox="0 0 14 14"
 	fill="none"
 	aria-hidden="true"

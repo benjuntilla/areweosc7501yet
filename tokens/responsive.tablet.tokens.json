@@ -423,11 +423,11 @@
 		"drum": {
 			"size": {
 				"$type": "dimension",
-				"$value": "{size.20}"
+				"$value": "{font.size.20}"
 			},
 			"line-height": {
 				"$type": "dimension",
-				"$value": "{size.26}"
+				"$value": "{font.line-height.26}"
 			},
 			"tracking": {
 				"$type": "dimension",

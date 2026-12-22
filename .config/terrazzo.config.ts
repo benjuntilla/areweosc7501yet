@@ -37,9 +37,8 @@ export default defineConfig({
 					return Option.getOrNull(
 						Option.map(Schema.decodeUnknownOption(Oklch)(token.$value), oklch)
 					);
-				// Text follows the reader's font size setting, which is 16 px unless they change it.
-				if (token.$type === 'dimension' && /^font\.(?:size|line-height)\./u.test(token.id))
-					return `${token.$value.value / 16}rem`;
+				// Sizes follow the reader's font size setting, which is 16 px unless they change it.
+				if (token.$type === 'dimension') return `${token.$value.value / 16}rem`;
 				return null;
 			},
 			permutations: [
@@ -54,11 +53,11 @@ export default defineConfig({
 				},
 				{
 					input: { theme: 'light', size: 'tablet' },
-					prepare: changed(':root', '@media (768px <= width < 1100px)')
+					prepare: changed(':root', '@media (48em <= width < 68.75em)')
 				},
 				{
 					input: { theme: 'light', size: 'phone' },
-					prepare: changed(':root', '@media (width < 768px)')
+					prepare: changed(':root', '@media (width < 48em)')
 				}
 			]
 		})

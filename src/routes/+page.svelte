@@ -148,7 +148,7 @@
 		padding-block-end: var(--layout-section-gap);
 	}
 
-	@media (width < 1100px) {
+	@media (width < 68.75em) {
 		.top {
 			--above: calc(
 				var(--layout-page-padding-top) + var(--top-bar-height) + var(--layout-section-gap)

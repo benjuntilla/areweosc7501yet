@@ -70,8 +70,9 @@ export default {
 		// A mask only reads alpha, so black there means opaque, not a color.
 		'color-named': ['never', { ignoreProperties: ['/^mask/'] }],
 		'function-disallowed-list': [/^(rgba?|hsla?|hwb|(ok)?(lab|lch)|color|cubic-bezier)$/u],
-		// Media queries can't read custom properties, so breakpoints stay in px.
-		'unit-disallowed-list': [['px', 'rem'], { ignoreMediaFeatureNames: { px: ['width'] } }],
+		// Media queries can't read custom properties, so breakpoints are in em. Like the tokens, they
+		// follow the reader's font size setting: 68.75em is 1100 px at the default size.
+		'unit-disallowed-list': ['px', 'rem'],
 		// Unlike declaration-strict-value, this also sees lengths inside calc(), min() and max().
 		'declaration-property-unit-allowed-list': {
 			// An em margin scales with the text it sits in.

@@ -21,9 +21,9 @@ export const wordAt = (row: number, position: number): Word => {
 	return words[mod(front + offset, words.length)] ?? 'working';
 };
 
-// The ring's radius, and how far the eye sits from the front row, in px.
-const radius = 58.4;
-const distance = 350;
+// The ring's radius, and how far the eye sits from the front row, in em of the drum's text.
+const radius = 2.92;
+const distance = 17.5;
 
 /**
  * Where perspective puts a row that has turned `turned` rows past the front, as a flat move and
@@ -35,7 +35,7 @@ export const rowTransform = (turned: number) => {
 	const near = distance / (distance + radius * (1 - Math.cos(angle)));
 	const y = -radius * Math.sin(angle) * near;
 	const height = near * (Math.cos(angle) - (radius * near * Math.sin(angle) ** 2) / distance);
-	return `translateY(${y}px) scale(${near}, ${Math.max(height, 0)})`;
+	return `translateY(${y}em) scale(${near}, ${Math.max(height, 0)})`;
 };
 
 /**

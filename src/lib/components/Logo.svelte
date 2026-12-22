@@ -9,7 +9,7 @@
 	class="logo-tile"
 	href="/"
 	aria-label="{siteTitle} home"
-	style:--size="{size}px"
+	style:--size="{size / 16}rem"
 	onclick={onnavigate}
 >
 	<StateGlyph state="working" size={size / 2} spin={false} />

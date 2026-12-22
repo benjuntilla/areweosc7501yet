@@ -142,12 +142,12 @@
 	--font-size-36: 2.25rem;
 	--font-size-96: 6rem;
 	--font-size-240: 15rem;
-	--font-tracking-0: 0px;
-	--font-tracking-minus-0-3: -0.3px;
-	--font-tracking-minus-0-27: -0.27px;
-	--font-tracking-minus-0-56: -0.56px;
-	--font-tracking-minus-0-225: -0.225px;
-	--font-tracking-minus-1-5: -1.5px;
+	--font-tracking-0: 0rem;
+	--font-tracking-minus-0-3: -0.01875rem;
+	--font-tracking-minus-0-27: -0.016875rem;
+	--font-tracking-minus-0-56: -0.035rem;
+	--font-tracking-minus-0-225: -0.0140625rem;
+	--font-tracking-minus-1-5: -0.09375rem;
 	--font-weight-460: 460;
 	--font-weight-medium: 500;
 	--font-weight-regular: 400;
@@ -244,7 +244,7 @@
 	/* Between turns (turn + hold). */
 	--motion-drum-interval: 1500ms;
 	/* Drum lines rise this many px while fading in. */
-	--motion-drum-reveal-distance: 8px;
+	--motion-drum-reveal-distance: 0.5rem;
 	/* Entrance fade/lift of the drum lines. */
 	--motion-drum-reveal-duration: 1000ms;
 	/* Between drum lines on entrance. */
@@ -270,7 +270,7 @@
 	/* One pass of the rail field's waves across a 600 px tile, about 15 px a second. */
 	--motion-rail-drift-duration: 40s;
 	/* Rail label lines rise this many px while fading in (Lift). */
-	--motion-rail-label-distance: 6px;
+	--motion-rail-label-distance: 0.375rem;
 	/* Rail label entrance per line (Lift). */
 	--motion-rail-label-duration: 360ms;
 	/* Rail label exit: all lines together, opacity ease-out, movement ease-in. */
@@ -487,57 +487,57 @@
 	--sidebar-search-margin-top: var(--space-20);
 	--sidebar-theme-toggle-margin-top: var(--space-32);
 	--sidebar-width: var(--size-200);
-	--size-0: 0px;
-	--size-1: 1px;
-	--size-1-2: 1.2px;
-	--size-1-4: 1.4px;
-	--size-1-5: 1.5px;
-	--size-1-17: 1.17px;
-	--size-2: 2px;
-	--size-3: 3px;
-	--size-4: 4px;
-	--size-5: 5px;
-	--size-6: 6px;
-	--size-7: 7px;
-	--size-8: 8px;
-	--size-9: 9px;
-	--size-10: 10px;
-	--size-11: 11px;
-	--size-12: 12px;
-	--size-13: 13px;
-	--size-14: 14px;
-	--size-16: 16px;
-	--size-17: 17px;
-	--size-18: 18px;
-	--size-20: 20px;
-	--size-21: 21px;
-	--size-22: 22px;
-	--size-24: 24px;
-	--size-26: 26px;
-	--size-28: 28px;
-	--size-32: 32px;
-	--size-36: 36px;
-	--size-40: 40px;
-	--size-45: 45px;
-	--size-48: 48px;
-	--size-56: 56px;
-	--size-64: 64px;
-	--size-72: 72px;
-	--size-80: 80px;
-	--size-84: 84px;
-	--size-96: 96px;
-	--size-98: 98px;
-	--size-112: 112px;
-	--size-150: 150px;
-	--size-160: 160px;
-	--size-176: 176px;
-	--size-200: 200px;
-	--size-280: 280px;
-	--size-300: 300px;
-	--size-480: 480px;
-	--size-512: 512px;
-	--size-576: 576px;
-	--size-full: 999px;
+	--size-0: 0rem;
+	--size-1: 0.0625rem;
+	--size-1-2: 0.075rem;
+	--size-1-4: 0.0875rem;
+	--size-1-5: 0.09375rem;
+	--size-1-17: 0.073125rem;
+	--size-2: 0.125rem;
+	--size-3: 0.1875rem;
+	--size-4: 0.25rem;
+	--size-5: 0.3125rem;
+	--size-6: 0.375rem;
+	--size-7: 0.4375rem;
+	--size-8: 0.5rem;
+	--size-9: 0.5625rem;
+	--size-10: 0.625rem;
+	--size-11: 0.6875rem;
+	--size-12: 0.75rem;
+	--size-13: 0.8125rem;
+	--size-14: 0.875rem;
+	--size-16: 1rem;
+	--size-17: 1.0625rem;
+	--size-18: 1.125rem;
+	--size-20: 1.25rem;
+	--size-21: 1.3125rem;
+	--size-22: 1.375rem;
+	--size-24: 1.5rem;
+	--size-26: 1.625rem;
+	--size-28: 1.75rem;
+	--size-32: 2rem;
+	--size-36: 2.25rem;
+	--size-40: 2.5rem;
+	--size-45: 2.8125rem;
+	--size-48: 3rem;
+	--size-56: 3.5rem;
+	--size-64: 4rem;
+	--size-72: 4.5rem;
+	--size-80: 5rem;
+	--size-84: 5.25rem;
+	--size-96: 6rem;
+	--size-98: 6.125rem;
+	--size-112: 7rem;
+	--size-150: 9.375rem;
+	--size-160: 10rem;
+	--size-176: 11rem;
+	--size-200: 12.5rem;
+	--size-280: 17.5rem;
+	--size-300: 18.75rem;
+	--size-480: 30rem;
+	--size-512: 32rem;
+	--size-576: 36rem;
+	--size-full: 62.4375rem;
 	--space-1: var(--size-1);
 	--space-2: var(--size-2);
 	--space-3: var(--size-3);
@@ -630,8 +630,8 @@
 	--type-cover-tracking: var(--font-tracking-minus-1-5);
 	--type-display-size: var(--font-size-240);
 	--type-display-tracking: var(--font-tracking-0);
-	--type-drum-line-height: var(--size-26);
-	--type-drum-size: var(--size-20);
+	--type-drum-line-height: var(--font-line-height-26);
+	--type-drum-size: var(--font-size-20);
 	--type-drum-tracking: var(--font-tracking-0);
 	--type-family-mono: var(--font-family-mono);
 	--type-family-sans: var(--font-family-sans);
@@ -752,7 +752,7 @@
 		var(--lime-579) 77.41%, var(--lime-643) 84.94%, var(--lime-684) 92.47%, var(--lime-699) 100%;
 }
 
-@media (768px <= width < 1100px) {
+@media (48em <= width < 68.75em) {
 	:root {
 		--layout-group-gap: var(--size-48);
 		--layout-head-gap: var(--size-2);
@@ -764,7 +764,7 @@
 	}
 }
 
-@media (width < 768px) {
+@media (width < 48em) {
 	:root {
 		--layout-content-gap: var(--size-32);
 		--layout-group-gap: var(--size-48);
