@@ -9,7 +9,6 @@
 				const theme = localStorage.getItem('theme');
 				if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
 			} catch {}
-			document.documentElement.classList.add('js');
 		</script>
 		%sveltekit.head%
 	</head>

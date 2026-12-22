@@ -52,8 +52,10 @@
 			linear-gradient(var(--search-edge-top), var(--search-edge-bottom)) border-box;
 	}
 
-	:global(html:not(.js)) .search {
-		display: none;
+	@media (scripting: none) {
+		.search {
+			display: none;
+		}
 	}
 
 	.search :global(.icon) {

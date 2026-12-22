@@ -196,8 +196,8 @@
 		opacity: 1;
 	}
 
-	@media (prefers-reduced-motion: no-preference) {
-		:global(html.js) .row {
+	@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+		.row {
 			animation: reveal var(--motion-drum-reveal-duration) var(--motion-ease-reveal) both;
 			animation-delay: calc((var(--offset) + 3) * var(--motion-drum-reveal-stagger));
 		}

@@ -111,10 +111,6 @@
 		flex: 1;
 	}
 
-	:global(html:not(.js)) .search-button {
-		display: none;
-	}
-
 	/* A 36 px circle with a 44 px hit area. */
 	.button {
 		position: relative;
@@ -125,6 +121,12 @@
 		background: var(--top-bar-button-background);
 		border-radius: var(--top-bar-button-radius);
 		box-shadow: var(--top-bar-button-shadow);
+	}
+
+	@media (scripting: none) {
+		.search-button {
+			display: none;
+		}
 	}
 
 	.button::before {

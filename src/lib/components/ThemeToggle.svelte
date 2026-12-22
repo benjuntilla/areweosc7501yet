@@ -56,8 +56,10 @@
 		border-radius: var(--theme-toggle-radius);
 	}
 
-	:global(html:not(.js)) .theme-toggle {
-		display: none;
+	@media (scripting: none) {
+		.theme-toggle {
+			display: none;
+		}
 	}
 
 	button {

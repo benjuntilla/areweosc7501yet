@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
 	import Icon from './Icon.svelte';
 
 	interface Props {
@@ -12,12 +11,7 @@
 
 	let { label, code, html }: Props = $props();
 
-	// The button needs the clipboard API, so it shows only once the page has scripts.
-	let scripted = $state(false);
 	let result: 'copied' | 'failed' | undefined = $state();
-	onMount(() => {
-		scripted = true;
-	});
 
 	// Only the latest click sets and clears the feedback.
 	let clicks = 0;
@@ -41,7 +35,7 @@
 <figure class="card">
 	<figcaption class="head">
 		<span class="label">{label}</span>
-		<button class="copy" type="button" hidden={!scripted} aria-label="Copy code" onclick={copy}>
+		<button class="copy" type="button" aria-label="Copy code" onclick={copy}>
 			<Icon name={result === 'copied' ? 'check' : result === 'failed' ? 'close' : 'copy'} />
 		</button>
 	</figcaption>
@@ -92,8 +86,10 @@
 		transition: color var(--motion-state-duration) var(--motion-ease-state);
 	}
 
-	.copy[hidden] {
-		display: none;
+	@media (scripting: none) {
+		.copy {
+			display: none;
+		}
 	}
 
 	.copy:hover {

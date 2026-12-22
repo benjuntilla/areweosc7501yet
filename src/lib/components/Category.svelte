@@ -90,8 +90,10 @@
 	}
 
 	/* A folded tail still starts a flex line of its own, so take back the row gap above it. */
-	:global(html.js) :has(> .tail:not(.open)) {
-		margin-block-end: calc(var(--chip-list-row-gap) * -1);
+	@media (scripting: enabled) {
+		.chips:has(> .tail:not(.open)) {
+			margin-block-end: calc(var(--chip-list-row-gap) * -1);
+		}
 	}
 
 	.list {
@@ -109,16 +111,17 @@
 			visibility 0s var(--motion-toc-unfold-duration);
 	}
 
-	.tail.open,
-	:global(html:not(.js)) .tail {
+	.tail.open {
 		grid-template-rows: 1fr;
 		transition-delay: 0s;
 		transition-timing-function: var(--motion-ease-unfold);
 	}
 
-	:global(html.js) .tail:not(.open) {
-		visibility: hidden;
-		translate: 0 var(--fold-shift);
+	@media (scripting: enabled) {
+		.tail:not(.open) {
+			visibility: hidden;
+			translate: 0 var(--fold-shift);
+		}
 	}
 
 	.tail-inner {
@@ -185,13 +188,19 @@
 	}
 
 	/* Without JavaScript the tail stays open and the toggle can't work. */
-	:global(html:not(.js)) .tail-inner > * {
-		opacity: 1;
-		translate: 0 0;
-	}
+	@media (scripting: none) {
+		.tail {
+			grid-template-rows: 1fr;
+		}
 
-	:global(html:not(.js)) .more-chip {
-		display: none;
+		.tail-inner > * {
+			opacity: 1;
+			translate: 0 0;
+		}
+
+		.more-chip {
+			display: none;
+		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {
