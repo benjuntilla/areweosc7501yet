@@ -70,7 +70,7 @@
 				{ontoggle}
 				{@attach sync}
 			>
-				<summary class="more-chip type-small" {onclick}>
+				<summary class="more-chip type-caption" {onclick}>
 					<span class="when-folded">+ {category.more.length} more</span>
 					<span class="when-open">Show fewer</span>
 				</summary>
