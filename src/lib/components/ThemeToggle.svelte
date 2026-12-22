@@ -2,47 +2,32 @@
 	import { applyTheme, choice, readTheme, type Theme, themes } from '#lib/client/theme.svelte.ts';
 	import { onMount } from 'svelte';
 
-	const buttons: Array<HTMLButtonElement> = [];
 	const labels: Record<Theme, string> = { auto: 'Auto', light: 'Light', dark: 'Dark' };
+	// The sidebar and the phone menu each have a toggle, and each needs a radio group of its own.
+	const name = $props.id();
 
 	onMount(() => {
 		choice.theme = readTheme();
 	});
 
-	const choose = (theme: Theme, focus = false) => {
+	const choose = (theme: Theme) => {
 		choice.theme = theme;
 		applyTheme(theme);
-		if (focus) buttons[themes.indexOf(theme)]?.focus();
-	};
-
-	// One tab stop; the arrow keys move between the options, as in a native radio group.
-	const onkeydown = (event: KeyboardEvent) => {
-		const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
-		if (step === undefined) return;
-		event.preventDefault();
-		const next = themes[(themes.indexOf(choice.theme) + step + themes.length) % themes.length];
-		if (next !== undefined) choose(next, true);
 	};
 </script>
 
-<div
-	class="theme-toggle type-caption"
-	role="radiogroup"
-	aria-label="Theme"
-	tabindex="-1"
-	{onkeydown}
->
-	{#each themes as theme, i (theme)}
-		<button
-			bind:this={buttons[i]}
-			type="button"
-			role="radio"
-			aria-checked={choice.theme === theme}
-			tabindex={choice.theme === theme ? 0 : -1}
-			onclick={() => choose(theme)}
-		>
+<div class="theme-toggle type-caption" role="radiogroup" aria-label="Theme">
+	{#each themes as theme (theme)}
+		<label>
+			<input
+				type="radio"
+				{name}
+				value={theme}
+				checked={choice.theme === theme}
+				onchange={() => choose(theme)}
+			/>
 			{labels[theme]}
-		</button>
+		</label>
 	{/each}
 </div>
 
@@ -60,7 +45,8 @@
 		display: none;
 	}
 
-	button {
+	label {
+		position: relative;
 		padding-block: var(--theme-toggle-padding);
 		padding-inline: var(--theme-toggle-option-padding-x);
 		color: var(--theme-toggle-label);
@@ -68,13 +54,28 @@
 		transition: var(--transition-state);
 	}
 
-	button:hover {
+	label:hover {
 		color: var(--theme-toggle-label-active);
 	}
 
-	[aria-checked='true'] {
+	label:has(:checked) {
 		color: var(--theme-toggle-label-active);
 		background: var(--theme-toggle-thumb);
 		box-shadow: var(--theme-toggle-thumb-shadow);
+	}
+
+	/* The radio covers its label unseen, and its focus ring shows around the label. */
+	input {
+		position: absolute;
+		inset: 0;
+		margin: 0;
+		appearance: none;
+		cursor: pointer;
+		border-radius: inherit;
+	}
+
+	/* High contrast modes drop the thumb's colors and draw this border instead. */
+	input:checked {
+		border: var(--content-divider-width) solid transparent;
 	}
 </style>
