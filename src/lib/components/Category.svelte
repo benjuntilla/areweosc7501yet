@@ -13,32 +13,22 @@
 
 	let { category, expanded = $bindable(false), highlight }: Props = $props();
 
-	let toggle: HTMLElement | undefined = $state();
-	let tail: HTMLDivElement | undefined = $state();
-	let folded = $state(false);
+	let details: HTMLDetailsElement | undefined = $state();
 	let closing = $state(false);
 	let clicks = 0;
-	let foldShift = $state(0);
 
-	// The URL can be shared. Unfolding from the keyboard moves focus to the first revealed chip,
-	// which comes before the toggle in tab order. Otherwise the toggle keeps focus and stays in view.
+	// The URL can be shared.
 	const onclick = async (event: MouseEvent) => {
 		event.preventDefault();
 		const click = ++clicks;
-		const tailTop = tail?.offsetTop ?? 0;
 		expanded = !expanded;
-		folded = closing = !expanded;
+		closing = !expanded;
 		const url = new URL(location.href);
 		url.hash = expanded ? `${category.id}-all` : '';
 		replaceState(url, {});
 		await tick();
-		// When "+ N more" wraps onto a row of its own, it pushes the folding rows down by that row.
-		// Shift them back, so they fade out where they were.
-		if (!expanded && tail) foldShift = tailTop - tail.offsetTop;
-		if (expanded && toggle?.matches(':focus-visible')) tail?.querySelector('button')?.focus();
-		else toggle?.scrollIntoView({ block: 'nearest' });
 		// Closing hides the rows at once in Safari, so stay open until they have folded.
-		const running = tail?.parentElement?.getAnimations({ subtree: true }) ?? [];
+		const running = details?.getAnimations({ subtree: true }) ?? [];
 		const folds = running.filter((animation) => animation instanceof CSSTransition);
 		await Promise.allSettled(
 			folds.map(async (fold) => {
@@ -50,10 +40,18 @@
 
 	// The browser unfolds the rows itself when find in page has a match there. Safari doesn't scroll
 	// to the match, so bring the top of the rows into view.
-	const ontoggle = (event: Event & { currentTarget: HTMLDetailsElement }) => {
-		if (!event.currentTarget.open || expanded) return;
+	const ontoggle = () => {
+		if (!details?.open || expanded) return;
 		expanded = true;
-		tail?.scrollIntoView();
+		details.querySelector('.tail')?.scrollIntoView();
+	};
+
+	// The reader or the browser can unfold the rows before the page's script runs. Keep them so.
+	const sync = (node: HTMLDetailsElement) => {
+		if (node.open) expanded = true;
+		$effect(() => {
+			node.open = expanded || closing;
+		});
 	};
 </script>
 
@@ -67,16 +65,16 @@
 		</ul>
 		{#if category.more.length > 0}
 			<details
-				class:folded={folded && !expanded}
-				open={expanded || closing}
+				bind:this={details}
+				class={{ closing: closing && !expanded }}
 				{ontoggle}
-				style:--fold-shift="{foldShift}px"
+				{@attach sync}
 			>
-				<summary bind:this={toggle} class="more-chip type-small" {onclick}>
+				<summary class="more-chip type-small" {onclick}>
 					<span class="when-folded">+ {category.more.length} more</span>
 					<span class="when-open">Show fewer</span>
 				</summary>
-				<div bind:this={tail} class="tail">
+				<div class="tail">
 					<p class="more-label type-caption">More projects</p>
 					<ul class="list">
 						{#each category.more as chip (chip.slug)}
@@ -96,57 +94,56 @@
 		gap: var(--heading-category-gap);
 	}
 
+	/* The chips and the toggle flow like words, so the rows can open below the toggle's line. */
 	.chips {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--chip-list-row-gap) var(--chip-list-gap);
-		align-items: center;
-		transition: margin-block-end var(--motion-toc-unfold-duration) var(--motion-ease-fold);
+		margin-block-start: calc(var(--chip-list-row-gap) * -1);
+		margin-inline-end: calc(var(--chip-list-gap) * -1);
 	}
 
-	/* The folded rows still start a flex line of their own, so take back the row gap above it. */
-	.chips:has(> details:is(:not([open]), .folded)) {
-		margin-block-end: calc(var(--chip-list-row-gap) * -1);
-	}
-
-	.list {
-		display: contents;
-	}
-
-	/* The toggle and the rows lay out among the chips. */
+	.chips > .list,
 	details {
-		display: contents;
+		display: inline;
+	}
+
+	.chips > .list > :global(li),
+	.more-chip {
+		display: inline-block;
+		max-inline-size: 100%;
+		margin-block-start: var(--chip-list-row-gap);
+		margin-inline-end: var(--chip-list-gap);
+		vertical-align: middle;
 	}
 
 	details::details-content {
 		display: grid;
-		flex-basis: 100%;
 		grid-template-rows: 0fr;
-		order: 2;
-		translate: 0 var(--fold-shift);
 		transition: grid-template-rows var(--motion-toc-unfold-duration) var(--motion-ease-fold);
 	}
 
-	details[open]:not(.folded)::details-content {
+	details[open]:not(.closing)::details-content {
 		grid-template-rows: 1fr;
-		translate: 0 0;
 		transition-timing-function: var(--motion-ease-unfold);
 	}
 
 	/* Safari's find skips text in a clipped box with no height, so the clip goes once it's folded. */
 	.tail {
+		min-block-size: 0;
+		padding-inline: var(--focus-ring-stroke-width);
+		margin-inline: calc(var(--focus-ring-stroke-width) * -1);
+		overflow: visible;
+	}
+
+	[open] > .tail {
+		overflow: clip;
+	}
+
+	.tail > .list {
 		display: flex;
 		flex-wrap: wrap;
 		gap: var(--chip-list-row-gap) var(--chip-list-gap);
 		align-items: center;
-		min-block-size: 0;
-		padding: var(--focus-ring-stroke-width);
-		margin: calc(var(--focus-ring-stroke-width) * -1);
-		overflow: visible;
-	}
-
-	[open] .tail {
-		overflow: clip;
+		padding-block-end: var(--focus-ring-stroke-width);
+		margin-block-end: calc(var(--focus-ring-stroke-width) * -1);
 	}
 
 	.tail > * {
@@ -155,21 +152,19 @@
 		transition: var(--transition-lift-out);
 	}
 
-	[open]:not(.folded) .tail > * {
+	[open]:not(.closing) > .tail > * {
 		opacity: 1;
 		translate: 0 0;
 		transition: var(--transition-lift-in);
 	}
 
 	.more-label {
-		flex-basis: 100%;
-		padding-block-start: var(--chip-list-label-gap);
+		padding-block: calc(var(--chip-list-row-gap) + var(--chip-list-label-gap))
+			var(--chip-list-row-gap);
 		color: var(--content-text-muted);
 	}
 
 	.more-chip {
-		display: block;
-		order: 1;
 		padding-block: var(--more-chip-padding-y);
 		padding-inline: var(--more-chip-padding-x);
 		color: var(--chip-label-muted);
@@ -179,25 +174,9 @@
 		transition: background-color var(--motion-state-duration) var(--motion-ease-state);
 	}
 
-	:where([open]:not(.folded)) > .more-chip {
-		order: 3;
-	}
-
-	[open]:not(.folded) .when-folded,
-	details:is(:not([open]), .folded) .when-open {
+	[open]:not(.closing) .when-folded,
+	details:is(:not([open]), .closing) .when-open {
 		display: none;
-	}
-
-	/* After "Show fewer", "+ N more" fades back in while the rows fade out. */
-	.folded > .more-chip {
-		animation: fade-in var(--motion-state-duration) var(--motion-ease-state)
-			var(--motion-state-duration) backwards;
-	}
-
-	@keyframes fade-in {
-		from {
-			opacity: 0;
-		}
 	}
 
 	.more-chip:hover {
@@ -209,21 +188,14 @@
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.chips,
-		.tail,
 		details::details-content {
-			translate: 0 0;
 			transition: none;
 		}
 
 		.tail > *,
-		[open]:not(.folded) .tail > * {
+		[open]:not(.closing) > .tail > * {
 			translate: 0 0;
 			transition: opacity var(--motion-state-duration) ease-out;
-		}
-
-		.folded > .more-chip {
-			animation: none;
 		}
 	}
 </style>

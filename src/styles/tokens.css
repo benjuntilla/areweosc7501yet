@@ -678,19 +678,6 @@
 
 @media (prefers-color-scheme: dark) {
 	:root:not([data-theme='light']) {
-		--browser-dark-strip: var(--gray-752);
-		--browser-dark-tab: var(--gray-667);
-		--browser-dark-title: var(--gray-64);
-		--browser-light-strip: var(--gray-91);
-		--browser-light-tab: var(--neutral-0);
-		--browser-light-title: var(--gray-761);
-		--canvas-annotation: var(--indigo-438);
-		--canvas-background: var(--neutral-0);
-		--canvas-frame-stroke: var(--neutral-1000-a100);
-		--code-comment: var(--color-muted);
-		--code-function: var(--color-accent-strong);
-		--code-string: var(--color-focus);
-		--color-accent: var(--orange-245);
 		--color-accent-strong: var(--orange-245);
 		--color-accent-wash: var(--orange-245-a080);
 		--color-edge-bottom: var(--neutral-57-a060);
@@ -699,11 +686,9 @@
 		--color-faint: var(--neutral-592);
 		--color-focus: var(--violet-260);
 		--color-focus-wash: var(--violet-260-a090);
-		--color-hover-lighten: var(--neutral-0);
 		--color-ink: var(--neutral-57);
 		--color-mark: var(--orange-245-a220);
 		--color-muted: var(--neutral-378);
-		--color-on-accent: var(--neutral-0);
 		--color-paper: var(--neutral-821);
 		--color-press: var(--neutral-57-a220);
 		--color-rule: var(--neutral-57-a141);
@@ -722,41 +707,15 @@
 			0px 2px 2px -1px var(--neutral-1000-a302), 0px 4px 4px -2px var(--neutral-1000-a302),
 			0px 8px 8px -4px var(--neutral-1000-a302), 0px 16px 16px -8px var(--neutral-1000-a302),
 			0px 32px 32px -16px var(--neutral-1000-a302), 0px 48px 64px -24px var(--neutral-1000-a400);
-		--effect-shadow-icon:
-			0px 2px 2px -1px var(--effect-shadow), 0px 1px 1px -0.5px var(--effect-shadow),
-			0px 0px 0px 0.5px var(--effect-ring);
-		--effect-shadow-surface:
-			0px 4px 6px -3px var(--effect-shadow), 0px 2px 2px -1px var(--effect-shadow),
-			0px 1px 1px var(--effect-shadow), 0px 0px 0px 1px var(--effect-ring);
 		--field-end: var(--lime-699);
-		/* Lavender, coral, lime, and pale lime (dark: olive and deep green), blended in OKLab. The stops follow smoothstep, so each color holds a little longer before it blends into the next. */
 		--field-ramp:
 			var(--lavender-171) 0%, var(--lavender-178) 8.59%, var(--pink-196) 17.18%,
 			var(--orange-224) 25.77%, var(--orange-340) 42.98%, var(--amber-469) 60.2%,
 			var(--lime-579) 77.41%, var(--lime-643) 84.94%, var(--lime-684) 92.47%, var(--lime-699) 100%;
-		--field-start: var(--lavender-171);
-		--state-blocked: var(--color-focus);
-		--state-done: var(--color-success);
-		--state-error: var(--color-error);
-		--state-idle: var(--color-muted);
-		--state-working: var(--color-accent-strong);
 	}
 }
 
 :root[data-theme='dark'] {
-	--browser-dark-strip: var(--gray-752);
-	--browser-dark-tab: var(--gray-667);
-	--browser-dark-title: var(--gray-64);
-	--browser-light-strip: var(--gray-91);
-	--browser-light-tab: var(--neutral-0);
-	--browser-light-title: var(--gray-761);
-	--canvas-annotation: var(--indigo-438);
-	--canvas-background: var(--neutral-0);
-	--canvas-frame-stroke: var(--neutral-1000-a100);
-	--code-comment: var(--color-muted);
-	--code-function: var(--color-accent-strong);
-	--code-string: var(--color-focus);
-	--color-accent: var(--orange-245);
 	--color-accent-strong: var(--orange-245);
 	--color-accent-wash: var(--orange-245-a080);
 	--color-edge-bottom: var(--neutral-57-a060);
@@ -765,11 +724,9 @@
 	--color-faint: var(--neutral-592);
 	--color-focus: var(--violet-260);
 	--color-focus-wash: var(--violet-260-a090);
-	--color-hover-lighten: var(--neutral-0);
 	--color-ink: var(--neutral-57);
 	--color-mark: var(--orange-245-a220);
 	--color-muted: var(--neutral-378);
-	--color-on-accent: var(--neutral-0);
 	--color-paper: var(--neutral-821);
 	--color-press: var(--neutral-57-a220);
 	--color-rule: var(--neutral-57-a141);
@@ -788,155 +745,27 @@
 		0px 2px 2px -1px var(--neutral-1000-a302), 0px 4px 4px -2px var(--neutral-1000-a302),
 		0px 8px 8px -4px var(--neutral-1000-a302), 0px 16px 16px -8px var(--neutral-1000-a302),
 		0px 32px 32px -16px var(--neutral-1000-a302), 0px 48px 64px -24px var(--neutral-1000-a400);
-	--effect-shadow-icon:
-		0px 2px 2px -1px var(--effect-shadow), 0px 1px 1px -0.5px var(--effect-shadow),
-		0px 0px 0px 0.5px var(--effect-ring);
-	--effect-shadow-surface:
-		0px 4px 6px -3px var(--effect-shadow), 0px 2px 2px -1px var(--effect-shadow),
-		0px 1px 1px var(--effect-shadow), 0px 0px 0px 1px var(--effect-ring);
 	--field-end: var(--lime-699);
-	/* Lavender, coral, lime, and pale lime (dark: olive and deep green), blended in OKLab. The stops follow smoothstep, so each color holds a little longer before it blends into the next. */
 	--field-ramp:
 		var(--lavender-171) 0%, var(--lavender-178) 8.59%, var(--pink-196) 17.18%,
 		var(--orange-224) 25.77%, var(--orange-340) 42.98%, var(--amber-469) 60.2%,
 		var(--lime-579) 77.41%, var(--lime-643) 84.94%, var(--lime-684) 92.47%, var(--lime-699) 100%;
-	--field-start: var(--lavender-171);
-	--state-blocked: var(--color-focus);
-	--state-done: var(--color-success);
-	--state-error: var(--color-error);
-	--state-idle: var(--color-muted);
-	--state-working: var(--color-accent-strong);
 }
 
 @media (768px <= width < 1100px) {
 	:root {
-		--icon-size-lg: var(--size-18);
-		--icon-size-md: var(--size-16);
-		--icon-size-sm: var(--size-14);
-		--icon-size-xs: var(--size-12);
-		--layout-content-gap: var(--size-36);
 		--layout-group-gap: var(--size-48);
 		--layout-head-gap: var(--size-2);
 		--layout-hero-gap: var(--size-12);
-		--layout-page-gap: var(--size-40);
 		--layout-page-padding-bottom: var(--size-64);
 		--layout-page-padding-top: var(--size-16);
 		--layout-page-padding-x: var(--size-48);
 		--layout-section-gap: var(--size-96);
-		--layout-title-gap: var(--size-24);
-		--layout-week-gap: var(--size-12);
-		--opacity-dim: var(--opacity-85);
-		--opacity-ghost: var(--opacity-32);
-		--opacity-hidden: var(--opacity-0);
-		--opacity-hover: var(--opacity-20);
-		--opacity-subtle: var(--opacity-28);
-		--radius-2: var(--size-2);
-		--radius-4: var(--size-4);
-		--radius-5: var(--size-5);
-		--radius-6: var(--size-6);
-		--radius-8: var(--size-8);
-		--radius-9: var(--size-9);
-		--radius-10: var(--size-10);
-		--radius-12: var(--size-12);
-		--radius-14: var(--size-14);
-		--radius-16: var(--size-16);
-		--radius-18: var(--size-18);
-		--radius-24: var(--size-24);
-		--radius-45: var(--size-45);
-		--radius-full: var(--size-full);
-		--space-1: var(--size-1);
-		--space-2: var(--size-2);
-		--space-3: var(--size-3);
-		--space-4: var(--size-4);
-		--space-5: var(--size-5);
-		--space-6: var(--size-6);
-		--space-7: var(--size-7);
-		--space-8: var(--size-8);
-		--space-9: var(--size-9);
-		--space-10: var(--size-10);
-		--space-11: var(--size-11);
-		--space-12: var(--size-12);
-		--space-14: var(--size-14);
-		--space-16: var(--size-16);
-		--space-18: var(--size-18);
-		--space-20: var(--size-20);
-		--space-21: var(--size-21);
-		--space-22: var(--size-22);
-		--space-24: var(--size-24);
-		--space-26: var(--size-26);
-		--space-28: var(--size-28);
-		--space-32: var(--size-32);
-		--space-36: var(--size-36);
-		--space-40: var(--size-40);
-		--space-48: var(--size-48);
-		--space-56: var(--size-56);
-		--space-72: var(--size-72);
-		--space-80: var(--size-80);
-		--space-112: var(--size-112);
-		--stroke-1: var(--size-1);
-		--stroke-1-2: var(--size-1-2);
-		--stroke-1-4: var(--size-1-4);
-		--stroke-1-5: var(--size-1-5);
-		--stroke-1-17: var(--size-1-17);
-		--stroke-2: var(--size-2);
-		--type-annotation-line-height: var(--font-line-height-18);
-		--type-annotation-size: var(--font-size-12);
-		--type-annotation-tracking: var(--font-tracking-0);
-		--type-body-line-height: var(--font-line-height-22-5);
-		--type-body-size: var(--font-size-15);
-		--type-body-tracking: var(--font-tracking-0);
-		--type-caption-line-height: var(--font-line-height-16);
-		--type-caption-size: var(--font-size-12);
-		--type-caption-tracking: var(--font-tracking-0);
-		--type-code-line-height: var(--font-line-height-22-5);
-		--type-code-size: var(--font-size-14);
-		--type-code-tracking: var(--font-tracking-0);
-		--type-code-weight: var(--font-weight-460);
-		--type-cover-line-height: var(--font-line-height-104);
-		--type-cover-size: var(--font-size-96);
-		--type-cover-tracking: var(--font-tracking-minus-1-5);
-		--type-display-size: var(--font-size-240);
-		--type-display-tracking: var(--font-tracking-0);
-		--type-drum-line-height: var(--font-line-height-26);
-		--type-drum-size: var(--font-size-20);
-		--type-drum-tracking: var(--font-tracking-0);
-		--type-family-mono: var(--font-family-mono);
-		--type-family-sans: var(--font-family-sans);
-		--type-h1-line-height: var(--font-line-height-42);
-		--type-h1-size: var(--font-size-36);
-		--type-h1-tracking: var(--font-tracking-minus-0-56);
-		--type-h2-line-height: var(--font-line-height-23-4);
-		--type-h2-size: var(--font-size-18);
-		--type-h2-tracking: var(--font-tracking-minus-0-27);
-		--type-h3-line-height: var(--font-line-height-19-5);
-		--type-h3-size: var(--font-size-15);
-		--type-h3-tracking: var(--font-tracking-minus-0-225);
-		--type-lead-line-height: var(--font-line-height-26);
-		--type-lead-size: var(--font-size-20);
-		--type-lead-tracking: var(--font-tracking-minus-0-3);
-		--type-nav-line-height: var(--font-line-height-16-8);
-		--type-nav-size: var(--font-size-14);
-		--type-nav-tracking: var(--font-tracking-0);
-		--type-section-line-height: var(--font-line-height-34);
-		--type-section-size: var(--font-size-28);
-		--type-section-tracking: var(--font-tracking-minus-0-27);
-		--type-small-line-height: var(--font-line-height-20-3);
-		--type-small-size: var(--font-size-14);
-		--type-small-tracking: var(--font-tracking-0);
-		--type-verdict-line-height: var(--font-line-height-32-2);
-		--type-verdict-size: var(--font-size-28);
-		--type-verdict-tracking: var(--font-tracking-minus-0-56);
-		--type-weight-medium: var(--font-weight-medium);
-		--type-weight-regular: var(--font-weight-regular);
 	}
 }
 
 @media (width < 768px) {
 	:root {
-		--icon-size-lg: var(--size-18);
-		--icon-size-md: var(--size-16);
-		--icon-size-sm: var(--size-14);
-		--icon-size-xs: var(--size-12);
 		--layout-content-gap: var(--size-32);
 		--layout-group-gap: var(--size-48);
 		--layout-head-gap: var(--size-2);
@@ -948,108 +777,7 @@
 		--layout-section-gap: var(--size-80);
 		--layout-title-gap: var(--size-20);
 		--layout-week-gap: var(--size-8);
-		--opacity-dim: var(--opacity-85);
-		--opacity-ghost: var(--opacity-32);
-		--opacity-hidden: var(--opacity-0);
-		--opacity-hover: var(--opacity-20);
-		--opacity-subtle: var(--opacity-28);
-		--radius-2: var(--size-2);
-		--radius-4: var(--size-4);
-		--radius-5: var(--size-5);
-		--radius-6: var(--size-6);
-		--radius-8: var(--size-8);
-		--radius-9: var(--size-9);
-		--radius-10: var(--size-10);
-		--radius-12: var(--size-12);
-		--radius-14: var(--size-14);
-		--radius-16: var(--size-16);
-		--radius-18: var(--size-18);
-		--radius-24: var(--size-24);
-		--radius-45: var(--size-45);
-		--radius-full: var(--size-full);
-		--space-1: var(--size-1);
-		--space-2: var(--size-2);
-		--space-3: var(--size-3);
-		--space-4: var(--size-4);
-		--space-5: var(--size-5);
-		--space-6: var(--size-6);
-		--space-7: var(--size-7);
-		--space-8: var(--size-8);
-		--space-9: var(--size-9);
-		--space-10: var(--size-10);
-		--space-11: var(--size-11);
-		--space-12: var(--size-12);
-		--space-14: var(--size-14);
-		--space-16: var(--size-16);
-		--space-18: var(--size-18);
-		--space-20: var(--size-20);
-		--space-21: var(--size-21);
-		--space-22: var(--size-22);
-		--space-24: var(--size-24);
-		--space-26: var(--size-26);
-		--space-28: var(--size-28);
-		--space-32: var(--size-32);
-		--space-36: var(--size-36);
-		--space-40: var(--size-40);
-		--space-48: var(--size-48);
-		--space-56: var(--size-56);
-		--space-72: var(--size-72);
-		--space-80: var(--size-80);
-		--space-112: var(--size-112);
-		--stroke-1: var(--size-1);
-		--stroke-1-2: var(--size-1-2);
-		--stroke-1-4: var(--size-1-4);
-		--stroke-1-5: var(--size-1-5);
-		--stroke-1-17: var(--size-1-17);
-		--stroke-2: var(--size-2);
-		--type-annotation-line-height: var(--font-line-height-18);
-		--type-annotation-size: var(--font-size-12);
-		--type-annotation-tracking: var(--font-tracking-0);
-		--type-body-line-height: var(--font-line-height-22-5);
-		--type-body-size: var(--font-size-15);
-		--type-body-tracking: var(--font-tracking-0);
-		--type-caption-line-height: var(--font-line-height-16);
-		--type-caption-size: var(--font-size-12);
-		--type-caption-tracking: var(--font-tracking-0);
-		--type-code-line-height: var(--font-line-height-22-5);
-		--type-code-size: var(--font-size-14);
-		--type-code-tracking: var(--font-tracking-0);
-		--type-code-weight: var(--font-weight-460);
-		--type-cover-line-height: var(--font-line-height-104);
-		--type-cover-size: var(--font-size-96);
-		--type-cover-tracking: var(--font-tracking-minus-1-5);
-		--type-display-size: var(--font-size-240);
-		--type-display-tracking: var(--font-tracking-0);
-		--type-drum-line-height: var(--font-line-height-26);
-		--type-drum-size: var(--font-size-20);
-		--type-drum-tracking: var(--font-tracking-0);
-		--type-family-mono: var(--font-family-mono);
-		--type-family-sans: var(--font-family-sans);
 		--type-h1-line-height: var(--font-line-height-38);
 		--type-h1-size: var(--font-size-32);
-		--type-h1-tracking: var(--font-tracking-minus-0-56);
-		--type-h2-line-height: var(--font-line-height-23-4);
-		--type-h2-size: var(--font-size-18);
-		--type-h2-tracking: var(--font-tracking-minus-0-27);
-		--type-h3-line-height: var(--font-line-height-19-5);
-		--type-h3-size: var(--font-size-15);
-		--type-h3-tracking: var(--font-tracking-minus-0-225);
-		--type-lead-line-height: var(--font-line-height-26);
-		--type-lead-size: var(--font-size-20);
-		--type-lead-tracking: var(--font-tracking-minus-0-3);
-		--type-nav-line-height: var(--font-line-height-16-8);
-		--type-nav-size: var(--font-size-14);
-		--type-nav-tracking: var(--font-tracking-0);
-		--type-section-line-height: var(--font-line-height-34);
-		--type-section-size: var(--font-size-28);
-		--type-section-tracking: var(--font-tracking-minus-0-27);
-		--type-small-line-height: var(--font-line-height-20-3);
-		--type-small-size: var(--font-size-14);
-		--type-small-tracking: var(--font-tracking-0);
-		--type-verdict-line-height: var(--font-line-height-32-2);
-		--type-verdict-size: var(--font-size-28);
-		--type-verdict-tracking: var(--font-tracking-minus-0-56);
-		--type-weight-medium: var(--font-weight-medium);
-		--type-weight-regular: var(--font-weight-regular);
 	}
 }

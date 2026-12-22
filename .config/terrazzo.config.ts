@@ -3,34 +3,21 @@ import css from '@terrazzo/plugin-css';
 import { Option, Schema } from 'effect';
 import { Oklch } from '../src/styles/oklch.ts';
 
-// Mode blocks carry only the collection that has the mode, so devtools shows each alias chain once.
-const semantic = [
-	'color.**',
-	'effect.**',
-	'state.**',
-	'code.**',
-	'field.**',
-	'canvas.**',
-	'browser.**'
-];
-const responsive = [
-	'space.**',
-	'radius.**',
-	'stroke.**',
-	'layout.**',
-	'type.**',
-	'opacity.hidden',
-	'opacity.hover',
-	'opacity.subtle',
-	'opacity.ghost',
-	'opacity.dim',
-	'icon.**'
-];
-
 const block = (selector: string, media?: string) => (decls: string) =>
 	media === undefined
 		? `${selector} {\n${decls}\n}`
 		: `${media} {\n\t${selector} {\n${decls}\n\t}\n}`;
+
+// Light desktop prints first and in full. The other modes print only the lines that differ from it.
+const base = new Set<string>();
+const all = (decls: string) => {
+	for (const line of decls.split('\n')) base.add(line.trim());
+	return block(':root')(decls);
+};
+const changed = (selector: string, media?: string) => (decls: string) => {
+	const lines = decls.split('\n').filter((line) => !base.has(line.trim()));
+	return block(selector, media)(lines.join('\n'));
+};
 
 const fmt = (n: number) => String(Number(n.toFixed(4)));
 
@@ -49,26 +36,22 @@ export default defineConfig({
 					? Option.getOrNull(Option.map(Schema.decodeUnknownOption(Oklch)(token.$value), oklch))
 					: null,
 			permutations: [
-				{ input: { theme: 'light', size: 'desktop' }, prepare: block(':root') },
+				{ input: { theme: 'light', size: 'desktop' }, prepare: all },
 				{
 					input: { theme: 'dark', size: 'desktop' },
-					include: semantic,
-					prepare: block(':root:not([data-theme="light"])', '@media (prefers-color-scheme: dark)')
+					prepare: changed(':root:not([data-theme="light"])', '@media (prefers-color-scheme: dark)')
 				},
 				{
 					input: { theme: 'dark', size: 'desktop' },
-					include: semantic,
-					prepare: block(':root[data-theme="dark"]')
+					prepare: changed(':root[data-theme="dark"]')
 				},
 				{
 					input: { theme: 'light', size: 'tablet' },
-					include: responsive,
-					prepare: block(':root', '@media (768px <= width < 1100px)')
+					prepare: changed(':root', '@media (768px <= width < 1100px)')
 				},
 				{
 					input: { theme: 'light', size: 'phone' },
-					include: responsive,
-					prepare: block(':root', '@media (width < 768px)')
+					prepare: changed(':root', '@media (width < 768px)')
 				}
 			]
 		})
