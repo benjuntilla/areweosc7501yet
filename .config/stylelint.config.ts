@@ -1,21 +1,5 @@
-import { atRule, type Parser, root } from 'postcss';
+import { parse } from 'postcss';
 import type { Config } from 'stylelint';
-import { type AST, parse } from 'svelte/compiler';
-
-const isStyleDirective = (node: unknown): node is AST.StyleDirective =>
-	typeof node === 'object' && node !== null && 'type' in node && node.type === 'StyleDirective';
-
-/** Reads a component as the custom properties it sets with style:--name, each as an @property. */
-const parseStyleDirectives: Parser = (source) => {
-	const properties = root();
-	JSON.stringify(parse(source.toString(), { modern: true }).fragment, (_key, node: unknown) => {
-		if (isStyleDirective(node)) {
-			properties.append(atRule({ name: 'property', params: node.name }));
-		}
-		return node;
-	});
-	return properties;
-};
 
 // Primitives and the steps that alias them are named by value, like --neutral-57-a080 or --space-2.
 const primitiveToken = /var\(\s*--(?:font-[\w-]+|[\w-]+-(?:a?\d+|full))\s*[,)]/u;
@@ -37,7 +21,18 @@ export default {
 	// Where no-unknown-custom-properties finds the names, besides the file it checks.
 	referenceFiles: [
 		'../src/styles/{tokens,base}.css',
-		{ files: '../src/**/*.svelte', customSyntax: { parse: parseStyleDirectives } }
+		{
+			files: '../src/**/*.svelte',
+			// Svelte's style:--name directives, as declarations.
+			customSyntax: {
+				parse: (source) =>
+					parse(
+						[...source.toString().matchAll(/style:(--[\w-]+)/gu)]
+							.map(([, name]) => `@property ${name};`)
+							.join('')
+					)
+			}
+		}
 	],
 	// The site is English only, so the layout rules can map physical properties and fix them.
 	languageOptions: { directionality: { block: 'top-to-bottom', inline: 'left-to-right' } },
