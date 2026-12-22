@@ -25,21 +25,15 @@
 
 ## Development
 
-You'll need [mise](https://mise.jdx.dev), [activated](https://mise.jdx.dev/getting-started.html#activate-mise) in your shell. Run `mise install` to get the pinned tools, the dependencies, and the git hooks, then start the site with `pnpm dev`.
+With [mise](https://mise.jdx.dev) [activated](https://mise.jdx.dev/getting-started.html#activate-mise) in your shell, run `mise install` to get the pinned tools, dependencies, and git hooks. Then start the site with `pnpm dev`.
 
-When you commit, the hooks format and lint your staged files. When you push, they run almost everything CI does, apart from the `cf` build. The push hook also regenerates `schema/` and `src/styles/tokens.css`. If either one changes, the push stops so you can commit the new files and push again.
+Committing formats and lints your staged files. Pushing runs CI's checks, except the `cf` build. If a push changes `schema/` or `src/styles/tokens.css`, commit the new files and push again. jj skips git hooks, so run `pnpm lefthook run pre-push --force` before `jj git push`.
 
-jj doesn't run git hooks, so if you use it, run `pnpm lefthook run pre-push --force` before `jj git push`.
-
-### Screenshots
-
-The browser tests compare each page with the screenshots in `browser/screenshots`. Pages only render the same way inside Playwright's Docker image, which CI uses, so the comparison is skipped everywhere else.
-
-If you change how a page looks, start Docker, run `pnpm screenshots`, and commit the images that changed. If you don't have Docker, push your change and let CI fail, then download the new images from that run's `screenshots` artifact.
+If you change how a page looks, run `pnpm screenshots` with Docker running and commit the new images. Without Docker, get them from the `screenshots` artifact of the failed CI run.
 
 ### Editor
 
-If you use Zed, `.zed/settings.json` already sets it up with oxfmt, oxlint, and Tombi.
+`.zed/settings.json` sets up Zed with oxfmt, oxlint, and Tombi.
 
 ## Acknowledgements
 
