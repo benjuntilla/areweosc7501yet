@@ -63,7 +63,7 @@
 		{#if category.more.length > 0}
 			<div
 				bind:this={tail}
-				class={['tail', { open: expanded, found }]}
+				class={['tail', { open: expanded, folded, found }]}
 				hidden={findable && !expanded ? 'until-found' : undefined}
 				{onbeforematch}
 				id="{category.id}-more"
@@ -124,7 +124,6 @@
 		order: 2;
 		transition:
 			grid-template-rows var(--motion-toc-unfold-duration) var(--motion-ease-fold),
-			content-visibility var(--motion-toc-unfold-duration) allow-discrete,
 			visibility 0s var(--motion-toc-unfold-duration);
 	}
 
@@ -141,6 +140,16 @@
 
 	:global(html.js) .tail:not(.open, [hidden]) {
 		visibility: hidden;
+	}
+
+	/* Only after "Show fewer", so that the rows can't take focus while the page loads. Browsers
+	   without allow-discrete skip this and keep the transition above. */
+	@media (prefers-reduced-motion: no-preference) {
+		.tail.folded[hidden] {
+			transition:
+				grid-template-rows var(--motion-toc-unfold-duration) var(--motion-ease-fold),
+				content-visibility var(--motion-toc-unfold-duration) allow-discrete;
+		}
 	}
 
 	.tail-inner {
