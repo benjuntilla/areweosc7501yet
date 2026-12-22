@@ -25,7 +25,7 @@
 		findable = false;
 		await tick();
 		const moving = tail?.getAnimations() ?? [];
-		await Promise.allSettled(moving.map(async (animation) => animation.finished));
+		await Promise.allSettled(moving.map((animation) => animation.finished));
 		findable = 'onbeforematch' in document;
 	};
 	onMount(allowFind);
