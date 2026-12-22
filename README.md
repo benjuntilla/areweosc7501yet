@@ -27,7 +27,7 @@
 
 With [mise](https://mise.jdx.dev) [activated](https://mise.jdx.dev/getting-started.html#activate-mise) in your shell, run `mise install` to get the pinned tools, dependencies, and git hooks. Then start the site with `pnpm dev`.
 
-Committing formats and lints your staged files. Pushing runs CI's checks, except the `cf` build. If a push changes `schema/` or `src/styles/tokens.css`, commit the new files and push again. jj skips git hooks, so run `pnpm lefthook run pre-push --force` before `jj git push`.
+Committing formats and lints your staged files. Pushing runs CI's checks, except the `cf` build. If a push changes `schema/` or `src/styles/tokens.css`, commit the new files and push again.
 
 If you change how a page looks, run `pnpm screenshots` with Docker running and commit the new images. Without Docker, get them from the `screenshots` artifact of the failed CI run.
 
