@@ -47,9 +47,9 @@
 							<td class="change">{row.change}</td>
 							<td class="source">
 								<!-- A short commit hash stays whole at the end. The link is named with the full label, because the shown label can be cut. -->
-								<a href={row.source} title={row.sourceLabel} aria-label={row.sourceLabel}
-									><MiddleEllipsis text={row.sourceLabel} tail={7} /></a
-								>
+								<a href={row.source} title={row.sourceLabel} aria-label={row.sourceLabel}>
+									<MiddleEllipsis text={row.sourceLabel} tail={7} />
+								</a>
 							</td>
 						</tr>
 					{/each}
@@ -74,12 +74,12 @@
 	}
 
 	.date {
-		inline-size: 72px;
+		inline-size: var(--change-row-date-width);
 		color: var(--content-text-muted);
 	}
 
 	.entry {
-		inline-size: 176px;
+		inline-size: var(--change-row-entry-width);
 	}
 
 	tbody .entry {
@@ -95,12 +95,12 @@
 
 	.glyph {
 		flex-shrink: 0;
-		inline-size: 14px;
-		block-size: 14px;
+		inline-size: var(--icon-size-sm);
+		block-size: var(--icon-size-sm);
 	}
 
 	.source {
-		inline-size: 150px;
+		inline-size: var(--change-row-source-width);
 	}
 
 	.source a {
@@ -128,8 +128,8 @@
 		/* Hidden from view only, so screen readers keep the column headers. */
 		thead {
 			position: absolute;
-			inline-size: 1px;
-			block-size: 1px;
+			inline-size: var(--visually-hidden-size);
+			block-size: var(--visually-hidden-size);
 			overflow: hidden;
 			clip-path: inset(50%);
 		}
@@ -139,7 +139,8 @@
 			flex-wrap: wrap;
 			column-gap: var(--change-row-column-gap);
 			align-items: center;
-			padding: var(--change-row-padding-y) 0;
+			padding-block: var(--change-row-padding-y);
+			padding-inline: 0;
 		}
 
 		tbody tr::before {

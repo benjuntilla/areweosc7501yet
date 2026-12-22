@@ -1,7 +1,7 @@
 <!-- Decorative: 4, the idle ring and 4 fall into a pile with a few state glyphs on top.
      Shapes, resting angles and timings come from the design's 404 card. -->
 <div class="card grain" aria-hidden="true">
-	<p class="caption">state=error:app=404</p>
+	<p class="caption type-code">state=error:app=404</p>
 	<svg viewBox="0 0 576 360" fill="none">
 		<g
 			class="piece"
@@ -173,12 +173,8 @@
 
 	.caption {
 		position: absolute;
-		inset-block-start: 20px;
-		inset-inline-start: 24px;
-		font-family: var(--type-family-mono), ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-		font-size: var(--type-code-size);
-		line-height: var(--type-code-line-height);
-		letter-spacing: var(--type-code-tracking);
+		inset-block-start: var(--error-card-caption-top);
+		inset-inline-start: var(--error-card-caption-left);
 		opacity: calc(var(--error-card-code-opacity) / 100);
 	}
 
@@ -193,12 +189,13 @@
 		.piece {
 			transform-box: view-box;
 			animation:
-				fall var(--fall) cubic-bezier(0.42, 0, 1, 1) var(--delay) backwards,
-				spin var(--fall) cubic-bezier(0, 0, 0.58, 1) var(--delay) backwards;
+				fall var(--fall) ease-in var(--delay) backwards,
+				spin var(--fall) ease-out var(--delay) backwards;
 		}
 
 		.bounce {
-			animation: bounce 280ms linear calc(var(--delay) + var(--fall));
+			animation: bounce var(--motion-error-card-bounce-duration) linear
+				calc(var(--delay) + var(--fall));
 		}
 	}
 
@@ -217,11 +214,11 @@
 	@keyframes bounce {
 		50% {
 			translate: 0 var(--bounce);
-			animation-timing-function: cubic-bezier(0.42, 0, 1, 1);
+			animation-timing-function: ease-in;
 		}
 
 		0% {
-			animation-timing-function: cubic-bezier(0, 0, 0.58, 1);
+			animation-timing-function: ease-out;
 		}
 	}
 </style>

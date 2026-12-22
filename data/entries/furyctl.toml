@@ -17,3 +17,9 @@ source = "https://github.com/sighupio/furyctl/pull/812"
 date = 2026-10-27T09:29:55Z
 state = "working"
 source = "https://github.com/sighupio/furyctl/commit/d199fa552ad8418119f22bbf57b28e18472c8154"
+
+[[history]]
+date = 2026-11-26T14:21:41Z
+state = "done"
+source = "https://github.com/sighupio/furyctl/releases/tag/v0.36.2"
+version = "v0.36.2"

@@ -27,3 +27,9 @@ for (const { name, path } of pages) {
 		});
 	}
 }
+
+test('share image', async ({ request }, { project }) => {
+	test.skip(project.name !== 'desktop', 'The image is the same on every device.');
+	const response = await request.get('/og.png');
+	expect(await response.body()).toMatchSnapshot('og.png');
+});

@@ -31,10 +31,11 @@ const sourceLabel = (r: ChangeRow): string => {
 		Match.when({ version: Match.string }, ({ version }) => version),
 		Match.when({ item: Match.defined }, ({ item: [, , , kind, , id] }) =>
 			Match.value(kind).pipe(
-				Match.when('pull', () => `PR #${id}`),
-				Match.when('issues', () => `#${id}`),
-				Match.when('commit', () => id.slice(0, 7)),
-				Match.exhaustive
+				Match.literalsExhaustive({
+					pull: () => `PR #${id}`,
+					issues: () => `#${id}`,
+					commit: () => id.slice(0, 7)
+				})
 			)
 		),
 		Match.when({ host: Match.is('x.com', 'twitter.com') }, () => 'post on X'),

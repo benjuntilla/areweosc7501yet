@@ -49,8 +49,7 @@
 </script>
 
 <aside
-	class="rail"
-	class:drawn={image !== undefined}
+	class={['rail', { drawn: image !== undefined }]}
 	aria-label="Adoption"
 	style:--warp-reach="{warp / 2}px"
 	style:--tile="{tile}px"
@@ -95,17 +94,16 @@
 			style:--working="{pct(side, side.working)}%"
 		>
 			<span
-				class="label type-caption"
-				class:shown={!overview || cover.covered[side.id] === true}
+				class={['label type-caption', { shown: !overview || cover.covered[side.id] === true }]}
 				aria-hidden="true"
 			>
 				<span class="line name" style:--i="0"><Icon name={side.role} size={12} />{side.name}</span>
-				<span class="line" style:--i="1"
-					><StateGlyph state="done" size={12} />{side.done} of {side.featured} done</span
-				>
-				<span class="line" style:--i="2"
-					><StateGlyph state="working" size={12} />{side.working} working</span
-				>
+				<span class="line" style:--i="1">
+					<StateGlyph state="done" size={12} />{side.done} of {side.featured} done
+				</span>
+				<span class="line" style:--i="2">
+					<StateGlyph state="working" size={12} />{side.working} working
+				</span>
 			</span>
 			<span class="bar">
 				<span class="fill grain"><span class="field" {@attach warpOnce}></span></span>
@@ -115,13 +113,19 @@
 </aside>
 
 <style>
+	/* The rail takes the room right of the column, less a gap, between a smallest and a largest width. */
 	.rail {
 		position: fixed;
-		inset: 12px 12px 12px auto;
+		inset-block: var(--rail-inset);
+		inset-inline: auto var(--rail-inset);
 		display: flex;
 		flex-direction: column;
 		gap: var(--rail-gap);
-		inline-size: clamp(80px, 50% - 460px, 480px);
+		inline-size: clamp(
+			var(--rail-min-width),
+			50% - var(--page-column-width) / 2 - var(--rail-content-gap) - var(--rail-inset),
+			var(--rail-max-width)
+		);
 	}
 
 	@media (width < 1100px) {
@@ -253,7 +257,7 @@
 	.label {
 		position: absolute;
 		inset-block-start: 0;
-		inset-inline-end: calc(100% + 12px);
+		inset-inline-end: calc(100% + var(--rail-label-offset));
 		display: flex;
 		flex-direction: column;
 		white-space: nowrap;

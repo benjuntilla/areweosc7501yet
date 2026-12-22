@@ -4,7 +4,6 @@ repo = "yogesh-dhande/spaces"
 role = "terminal"
 category = "multiplexers"
 spec_revision = "0.4"
-note = "Only a pre-release has it"
 
 [github]
 popular = false
@@ -18,3 +17,9 @@ source = "https://github.com/yogesh-dhande/spaces/pull/921"
 date = 2026-10-13T20:58:11Z
 state = "working"
 source = "https://github.com/yogesh-dhande/spaces/commit/0c1727a7077b16e38efeb600ecb211b7ae96d7a6"
+
+[[history]]
+date = 2026-10-18T22:14:30Z
+state = "done"
+source = "https://github.com/yogesh-dhande/spaces/releases/tag/v0.24.0"
+version = "v0.24.0"

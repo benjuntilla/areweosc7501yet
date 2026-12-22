@@ -1,6 +1,5 @@
 <script lang="ts">
 	import {
-		autoTurn,
 		dragSpeed,
 		type Motion,
 		release,
@@ -12,8 +11,7 @@
 		wheelSpeed,
 		wordAt
 	} from '#lib/client/drum.ts';
-	import { forkScoped, prefersReducedMotion } from '#lib/client/fiber.ts';
-	import { Effect } from 'effect';
+	import { prefersReducedMotion } from '#lib/client/reduced-motion.ts';
 	import { onMount } from 'svelte';
 
 	const rowHeight = 26;
@@ -70,11 +68,11 @@
 	};
 
 	onMount(() => {
-		const stopTurning = forkScoped(
-			autoTurn({ interval: 1500, held, turn: () => play(turn(position, 0.62)) })
-		);
+		const turning = setInterval(() => {
+			if (!held()) play(turn(position, 0.62));
+		}, 1500);
 		return () => {
-			stopTurning();
+			clearInterval(turning);
 			stop();
 		};
 	});
@@ -114,7 +112,7 @@
 
 	let speed = 0;
 	let lastWheel = 0;
-	let cancelSettle = () => {};
+	let settling: ReturnType<typeof setTimeout> | undefined;
 
 	// The wheel turns the drum as far as it would scroll the page, and the drum coasts on once the
 	// wheel stops.
@@ -131,13 +129,8 @@
 		speed = wheelSpeed(speed, pixels / rowHeight, event.timeStamp - lastWheel);
 		lastWheel = event.timeStamp;
 		lastInput = performance.now();
-		cancelSettle();
-		cancelSettle = forkScoped(
-			Effect.delay(
-				Effect.sync(() => settle(speed, glide.wheel)),
-				'55 millis'
-			)
-		);
+		clearTimeout(settling);
+		settling = setTimeout(() => settle(speed, glide.wheel), 55);
 	};
 
 	$effect(() => {
@@ -148,8 +141,7 @@
 </script>
 
 <div
-	class="drum"
-	class:dragging
+	class={['drum', { dragging }]}
 	bind:this={drum}
 	aria-hidden="true"
 	onpointerenter={() => (hovered = true)}
@@ -163,20 +155,21 @@
 		{@const offset = ((((row - Math.round(position)) % rows) + rows + rows / 2) % rows) - rows / 2}
 		{@const word = wordAt(row, position)}
 		<span
-			class="row"
-			class:front={offset === 0}
+			class={['row', { front: offset === 0 }]}
 			style:transform={rowTransform(position - row)}
 			style:--offset={offset}
-			style:--word-color="var(--status-{word})">{word}.</span
+			style:--word-color="var(--status-{word})"
 		>
+			{word}.
+		</span>
 	{/each}
 </div>
 
 <style>
 	.drum {
 		position: relative;
-		inline-size: 84px;
-		block-size: 98px;
+		inline-size: var(--hero-drum-width);
+		block-size: var(--hero-drum-height);
 		font-size: var(--type-drum-size);
 		line-height: var(--type-drum-line-height);
 		touch-action: none;
@@ -195,7 +188,7 @@
 		inset-inline: 0;
 		color: var(--content-text-muted);
 		white-space: nowrap;
-		opacity: 0.55;
+		opacity: calc(var(--hero-drum-row-opacity) / 100);
 	}
 
 	.front {
@@ -213,7 +206,7 @@
 	@keyframes reveal {
 		from {
 			opacity: 0;
-			translate: 0 8px;
+			translate: 0 var(--motion-drum-reveal-distance);
 		}
 	}
 </style>

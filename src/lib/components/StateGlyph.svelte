@@ -12,8 +12,7 @@
 </script>
 
 <svg
-	class="state-glyph {className}"
-	class:spin
+	class={['state-glyph', className, { spin }]}
 	style:--glyph-color="var(--status-{state})"
 	width={size}
 	height={size}
@@ -108,8 +107,10 @@
 
 	@media (prefers-reduced-motion: no-preference) {
 		.spin .dot {
-			animation: spin 1200ms ease-in-out infinite;
-			animation-delay: calc(var(--i) * 200ms - 1200ms);
+			animation: spin var(--motion-working-spin-duration) ease-in-out infinite;
+			animation-delay: calc(
+				var(--i) * var(--motion-working-spin-stagger) - var(--motion-working-spin-duration)
+			);
 		}
 	}
 

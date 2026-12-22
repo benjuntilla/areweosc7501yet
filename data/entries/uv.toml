@@ -1,0 +1,12 @@
+name = "uv"
+url = "https://github.com/astral-sh/uv"
+repo = "astral-sh/uv"
+role = "program"
+category = "clis"
+spec_revision = "0.4"
+note = "No OSC 7501 work upstream as of the last check."
+last_checked_date = 2026-12-22
+history = []
+
+[github]
+popular = true

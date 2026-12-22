@@ -26,8 +26,7 @@
 
 <header
 	id="top-bar"
-	class="top-bar"
-	class:stays={cover.stays !== undefined}
+	class={['top-bar', { stays: cover.stays !== undefined }]}
 	style:--fade={cover.fade}
 	onfocusin={(event) => uncover(event.currentTarget)}
 >
@@ -125,15 +124,12 @@
 		color: var(--top-bar-icon-strong);
 		background: var(--top-bar-button-background);
 		border-radius: var(--top-bar-button-radius);
-		box-shadow:
-			0 2px 2px -1px var(--top-bar-button-shadow),
-			0 1px 1px -0.5px var(--top-bar-button-shadow),
-			0 0 0 0.5px var(--top-bar-button-ring);
+		box-shadow: var(--top-bar-button-shadow);
 	}
 
 	.button::before {
 		position: absolute;
-		inset: -4px;
+		inset: calc(var(--top-bar-button-hit-outset) * -1);
 		content: '';
 	}
 
@@ -142,11 +138,10 @@
 		max-inline-size: none;
 		block-size: 100%;
 		max-block-size: none;
-		padding: var(--layout-page-padding-top) var(--layout-page-padding-x) var(--menu-padding-bottom);
+		padding-block: var(--layout-page-padding-top) var(--menu-padding-bottom);
+		padding-inline: var(--layout-page-padding-x);
 		margin: 0;
-		/* stylelint-disable-next-line property-layout-mappings -- overflow-block needs Safari 26 */
 		overflow-y: auto;
-		/* stylelint-disable-next-line plugin/use-baseline -- where it is missing, the page behind scrolls along with the menu */
 		overscroll-behavior: contain;
 		color: inherit;
 		background: var(--page-background);
@@ -160,7 +155,8 @@
 	}
 
 	.sheet :global(.item) {
-		padding: var(--menu-item-padding-y) var(--menu-item-padding-x);
+		padding-block: var(--menu-item-padding-y);
+		padding-inline: var(--menu-item-padding-x);
 		font-size: var(--type-body-size);
 		line-height: var(--type-body-line-height);
 		border-radius: var(--menu-item-radius);
@@ -177,7 +173,7 @@
 	}
 
 	.sheet :global(.group) {
-		padding: var(--menu-group-padding-top) 0 var(--menu-group-padding-bottom)
-			var(--menu-item-padding-x);
+		padding-block: var(--menu-group-padding-top) var(--menu-group-padding-bottom);
+		padding-inline: var(--menu-item-padding-x) 0;
 	}
 </style>

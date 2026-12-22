@@ -1,0 +1,14 @@
+name = "Cargo"
+url = "https://github.com/rust-lang/cargo"
+repo = "rust-lang/cargo"
+role = "program"
+category = "clis"
+spec_revision = "0.4"
+
+[github]
+popular = true
+
+[[history]]
+date = 2026-10-07T11:27:12Z
+state = "idle"
+source = "https://github.com/rust-lang/cargo/issues/17559"

@@ -4,8 +4,12 @@ repo = "xtermjs/xterm.js"
 role = "terminal"
 category = "engines"
 spec_revision = "0.4"
-last_checked_date = 2026-10-24
-history = []
+note = "The add-on needs the xterm.js 6.1 beta."
 
 [github]
 popular = true
+
+[[history]]
+date = 2026-10-27T09:09:33Z
+state = "working"
+source = "https://github.com/xtermjs/xterm.js/commit/d8a8247dbc110ee6a963359439a5324cb36ecf47"

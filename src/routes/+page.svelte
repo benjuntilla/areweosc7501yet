@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { afterNavigate } from '$app/navigation';
 	import { page } from '$app/state';
+	import { clamp } from '#lib/client/clamp.ts';
 	import { cover, uncover } from '#lib/client/cover.svelte.ts';
 	import Hero from '#lib/components/Hero.svelte';
 	import Legend from '#lib/components/Legend.svelte';
 	import Role from '#lib/components/Role.svelte';
 	import Verdicts from '#lib/components/Verdicts.svelte';
-	import { Number as Num } from 'effect';
 	import { flushSync, onMount, tick } from 'svelte';
 	import type { PageProps } from './$types';
 
@@ -56,10 +56,7 @@
 		if (content === undefined) return;
 		const edge = content.getBoundingClientRect().top;
 		cover.edge = edge;
-		cover.fade = Num.clamp((edge - stuckTop) / (edge + scrollY - stuckTop), {
-			minimum: 0,
-			maximum: 1
-		});
+		cover.fade = clamp((edge - stuckTop) / (edge + scrollY - stuckTop), 0, 1);
 		for (const side of data.sides) {
 			const verdict = document.querySelector(`#verdict-${side.id}`)?.getBoundingClientRect();
 			cover.covered[side.id] =
@@ -129,16 +126,16 @@
 	{/each}
 
 	<p class="cta">
-		Missing a project, or see a state that’s out of date? <a href="/contribute"
-			>Add or fix an entry</a
-		>.
+		Missing a project, or see a state that’s out of date? <a href="/contribute">
+			Add or fix an entry
+		</a>.
 	</p>
 </section>
 
 <style>
 	/* The top fills the rest of the first screen, and the hero sits at its foot, one section gap
-	   above the fold. Above the top are the page padding and, below 1,100 px, the 36 px top bar and
-	   a section gap. On a short window the top still keeps a section gap above the tracker. */
+	   above the fold. Above the top are the page padding and, below 1,100 px, the top bar and a
+	   section gap. On a short window the top still keeps a section gap above the tracker. */
 	.top {
 		--above: var(--layout-page-padding-top);
 
@@ -151,7 +148,9 @@
 
 	@media (width < 1100px) {
 		.top {
-			--above: calc(var(--layout-page-padding-top) + 36px + var(--layout-section-gap));
+			--above: calc(
+				var(--layout-page-padding-top) + var(--top-bar-height) + var(--layout-section-gap)
+			);
 		}
 	}
 

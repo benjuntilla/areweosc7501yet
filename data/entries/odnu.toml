@@ -1,0 +1,15 @@
+name = "Odnu"
+url = "https://odnu.dev"
+repo = "odnudev/odnu"
+role = "terminal"
+category = "multiplexers"
+spec_revision = "0.4"
+
+[github]
+popular = false
+
+[[history]]
+date = 2026-12-02T20:11:17Z
+state = "done"
+source = "https://github.com/odnudev/odnu/releases/tag/v0.12.0"
+version = "v0.12.0"

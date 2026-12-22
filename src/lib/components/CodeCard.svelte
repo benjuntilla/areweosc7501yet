@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { Effect } from 'effect';
 	import { onMount } from 'svelte';
 	import Icon from './Icon.svelte';
 
@@ -20,26 +19,26 @@
 		scripted = true;
 	});
 
-	// Each click interrupts the previous click's feedback, so only the latest one sets and clears it.
-	let interruptPrevious: (() => void) | undefined;
-	const copy = () => {
-		interruptPrevious?.();
+	// Only the latest click sets and clears the feedback.
+	let clicks = 0;
+	let timer: ReturnType<typeof setTimeout> | undefined;
+	const copy = async () => {
+		clicks += 1;
+		const click = clicks;
+		clearTimeout(timer);
 		// The status empties first, so screen readers announce a repeated result again.
 		result = undefined;
-		interruptPrevious = Effect.runCallback(
-			Effect.gen(function* () {
-				result = yield* Effect.tryPromise(() => navigator.clipboard.writeText(code)).pipe(
-					Effect.as('copied' as const),
-					Effect.orElseSucceed(() => 'failed' as const)
-				);
-				yield* Effect.sleep('1500 millis');
-				result = undefined;
-			})
+		const copied = await navigator.clipboard?.writeText(code).then(
+			() => true,
+			() => false
 		);
+		if (click !== clicks) return;
+		result = copied ? 'copied' : 'failed';
+		timer = setTimeout(() => (result = undefined), 1500);
 	};
 </script>
 
-<figure class="card">
+<figure class="card type-code">
 	<figcaption class="head">
 		<span class="label">{label}</span>
 		<button class="copy" type="button" hidden={!scripted} aria-label="Copy code" onclick={copy}>
@@ -57,24 +56,16 @@
 		overflow: hidden;
 		background: var(--card-background);
 		border-radius: var(--card-radius);
-		box-shadow: var(--card-elevation);
+		box-shadow: var(--card-shadow);
 	}
 
 	.head {
 		display: flex;
 		gap: var(--code-block-head-gap);
 		align-items: center;
-		padding: var(--code-block-head-padding-y) var(--code-block-head-padding-right)
-			var(--code-block-head-padding-y) var(--code-block-padding-x);
-		border-block-end: 1px solid var(--content-divider);
-	}
-
-	.label,
-	.card :global(pre) {
-		font-family: var(--type-family-mono), ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-		font-size: var(--type-code-size);
-		line-height: var(--type-code-line-height);
-		letter-spacing: var(--type-code-tracking);
+		padding-block: var(--code-block-head-padding-y);
+		padding-inline: var(--code-block-padding-x) var(--code-block-head-padding-right);
+		border-block-end: var(--content-divider-width) solid var(--content-divider);
 	}
 
 	.label {
@@ -103,11 +94,16 @@
 
 	/* Code never wraps: long lines scroll sideways inside the card. */
 	.card :global(pre) {
-		padding: var(--code-block-padding-top) var(--code-block-padding-x)
-			var(--code-block-padding-bottom);
+		padding-block: var(--code-block-padding-top) var(--code-block-padding-bottom);
+		padding-inline: var(--code-block-padding-x);
 		margin: 0;
-		/* stylelint-disable-next-line property-layout-mappings -- overflow-inline needs Safari 26 */
 		overflow-x: auto;
+		font: inherit;
 		white-space: pre;
+	}
+
+	/* Browsers give code their own monospace font, so the code takes the card's font instead. */
+	.card :global(code) {
+		font: inherit;
 	}
 </style>

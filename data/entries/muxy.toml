@@ -12,3 +12,14 @@ popular = true
 date = 2026-10-15
 state = "idle"
 source = "https://github.com/muxy-app/muxy/issues/1201"
+
+[[history]]
+date = 2026-10-30T18:45:29Z
+state = "working"
+source = "https://github.com/muxy-app/muxy/commit/6253b56117e3683fd75505c00a86aa0e1462e9f7"
+
+[[history]]
+date = 2026-10-31T11:16:28Z
+state = "done"
+source = "https://github.com/muxy-app/muxy/releases/tag/v2.3.0"
+version = "v2.3.0"
