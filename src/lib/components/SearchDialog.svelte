@@ -116,7 +116,10 @@
 		void close();
 	}}
 	onclose={showTrigger}
-	closedby="any"
+	onmousedown={(event) => {
+		// Not on click, which also fires when a text selection ends outside the dialog.
+		if (event.target === dialog) void close();
+	}}
 >
 	<div class="field">
 		<Icon name="search" class="icon" />
