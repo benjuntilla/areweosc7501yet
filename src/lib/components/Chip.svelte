@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { hoverIntent, placeUnder } from '#lib/client/popover.ts';
+	import { hoverIntent } from '#lib/client/popover.ts';
 	import type { Chip } from '#lib/domain/overview.ts';
 	import MiddleEllipsis from './MiddleEllipsis.svelte';
 	import StateGlyph from './StateGlyph.svelte';
@@ -17,7 +17,6 @@
 
 	const ontoggle = (event: ToggleEvent) => {
 		open = event.newState === 'open';
-		if (open && popover && button) placeUnder(popover, button);
 	};
 
 	// Keyboard focus opens the popover; Enter or Space moves into it.
@@ -164,7 +163,6 @@
 		inline-size: min(var(--popover-width), 100vi - var(--layout-page-padding-x) * 2);
 		padding-block: var(--popover-padding-y);
 		padding-inline: var(--popover-padding-x);
-		margin: 0;
 		color: var(--popover-body);
 		background: var(--popover-background);
 		border: 0;
@@ -195,7 +193,8 @@
 	}
 
 	/* The popover lines up with an edge of its chip. The margin on its far side keeps it inside the
-	   page padding: where neither edge leaves room, as on phones, it centers on the chip instead. */
+	   page padding: where neither edge leaves room, as on phones, it centers on the chip instead.
+	   Browsers without anchor positioning center it in the window. */
 	@supports (anchor-name: --x) {
 		.popover {
 			margin-block: var(--popover-offset);
