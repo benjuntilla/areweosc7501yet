@@ -116,8 +116,11 @@
 		background: var(--nav-item-background-hover);
 	}
 
-	/* Phones and tablets: each row takes two lines, the entry and its date, then the change and its source. */
-	@media (width < 1100px) {
+	/*
+	 * Phones, tablets and enlarged text: each row takes two lines, the entry and its date, then the
+	 * change and its source. An em follows the reader's font size setting: 68.75em is usually 1100px.
+	 */
+	@media (width < 1100px), (width < 68.75em) {
 		table,
 		tbody {
 			display: block;
