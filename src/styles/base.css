@@ -40,9 +40,7 @@
 		background-color var(--motion-state-duration) var(--motion-ease-state);
 
 	font-family: var(--type-family-sans), system-ui, sans-serif;
-	font-size: var(--type-body-size);
 	font-weight: var(--type-weight-regular);
-	line-height: var(--type-body-line-height);
 	color: var(--content-text);
 	color-scheme: light dark;
 	background: var(--page-background);
@@ -68,6 +66,12 @@
 *::before,
 *::after {
 	box-sizing: border-box;
+}
+
+/* Not on :root, whose size is the reader's font size setting. */
+body {
+	font-size: var(--type-body-size);
+	line-height: var(--type-body-line-height);
 }
 
 body,
@@ -170,6 +174,7 @@ tbody tr {
 	line-height: var(--type-h1-line-height);
 	color: var(--heading-text);
 	letter-spacing: var(--type-h1-tracking);
+	overflow-wrap: break-word;
 }
 
 .type-section {

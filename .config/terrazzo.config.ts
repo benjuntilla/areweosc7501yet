@@ -44,10 +44,17 @@ export default defineConfig({
 		css({
 			filename: 'tokens.css',
 			// Primitives print as plain oklch(), with no wide-gamut copies.
-			transform: (token) =>
-				token.$type === 'color' && token.aliasOf === undefined
-					? Option.getOrNull(Option.map(Schema.decodeUnknownOption(Oklch)(token.$value), oklch))
-					: null,
+			transform: (token) => {
+				if (token.aliasOf !== undefined) return null;
+				if (token.$type === 'color')
+					return Option.getOrNull(
+						Option.map(Schema.decodeUnknownOption(Oklch)(token.$value), oklch)
+					);
+				// Text follows the reader's font size setting, which is 16 px unless they change it.
+				if (token.$type === 'dimension' && /^font\.(?:size|line-height)\./u.test(token.id))
+					return `${token.$value.value / 16}rem`;
+				return null;
+			},
 			permutations: [
 				{ input: { theme: 'light', size: 'desktop' }, prepare: block(':root') },
 				{
