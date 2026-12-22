@@ -9,7 +9,7 @@ spec_revision = "0.4"
 popular = true
 
 [[history]]
-date = 2026-11-06T20:37:19Z
+date = 2026-11-06T01:47:00Z
 state = "done"
-source = "https://github.com/github/copilot-cli/releases/tag/v1.0.107"
-version = "v1.0.107"
+source = "https://github.com/github/copilot-cli/releases/tag/v1.0.106"
+version = "v1.0.106"
