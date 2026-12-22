@@ -126,8 +126,8 @@ importers:
         specifier: 2.0.0
         version: 2.0.0(postcss-html@2.0.0(postcss@8.5.35))(stylelint@17.16.0(supports-color@10.2.2))
       stylelint-config-recess-order:
-        specifier: 7.9.0
-        version: 7.9.0(stylelint-order@9.0.0(stylelint@17.16.0(supports-color@10.2.2)))(stylelint@17.16.0(supports-color@10.2.2))
+        specifier: 7.10.2
+        version: 7.10.2(stylelint-order@9.0.0(stylelint@17.16.0(supports-color@10.2.2)))(stylelint@17.16.0(supports-color@10.2.2))
       stylelint-config-standard:
         specifier: 40.0.0
         version: 40.0.0(stylelint@17.16.0(supports-color@10.2.2))
@@ -3586,11 +3586,11 @@ packages:
       postcss-html: ^2.0.0
       stylelint: '>=16.0.0'
 
-  stylelint-config-recess-order@7.9.0:
-    resolution: {integrity: sha512-Pu3zhefjou7PYNkEtx4uLnsCSmXpiNIx8ALd20r+PGO1LApcf2Gowh2pKEaY9h8gdR8Wp6rUGqhqEIAhdyoHxg==}
+  stylelint-config-recess-order@7.10.2:
+    resolution: {integrity: sha512-KZZTagoOcnqljXAeNeyFR7p+gs5axByiCbMdjx3KY2erCgSg79yZf/zL2DwVTfZwi6qS8t/mhlpxF+zo4Ru19A==}
     peerDependencies:
-      stylelint: ^16.18.0 || ^17.0.0
-      stylelint-order: ^7.0.0 || ^8.0.0
+      stylelint: ^16.18.0 || ^17.0.0 || ^18.0.0
+      stylelint-order: ^7.0.0 || ^8.0.0 || ^9.0.0
 
   stylelint-config-recommended@18.0.0:
     resolution: {integrity: sha512-mxgT2XY6YZ3HWWe3Di8umG6aBmWmHTblTgu/f10rqFXnyWxjKWwNdjSWkgkwCtxIKnqjSJzvFmPT5yabVIRxZg==}
@@ -7448,7 +7448,7 @@ snapshots:
       postcss-html: 2.0.0(postcss@8.5.35)
       stylelint: 17.16.0(supports-color@10.2.2)
 
-  stylelint-config-recess-order@7.9.0(stylelint-order@9.0.0(stylelint@17.16.0(supports-color@10.2.2)))(stylelint@17.16.0(supports-color@10.2.2)):
+  stylelint-config-recess-order@7.10.2(stylelint-order@9.0.0(stylelint@17.16.0(supports-color@10.2.2)))(stylelint@17.16.0(supports-color@10.2.2)):
     dependencies:
       stylelint: 17.16.0(supports-color@10.2.2)
       stylelint-order: 9.0.0(stylelint@17.16.0(supports-color@10.2.2))
