@@ -54,7 +54,6 @@
 		max-block-size: calc(100svb - var(--layout-page-padding-top) - var(--ring-room));
 		padding: var(--ring-room);
 		margin: calc(var(--ring-room) * -1);
-		/* stylelint-disable-next-line property-layout-mappings -- overflow-block needs Safari 26 */
 		overflow-y: auto;
 
 		/* Focus scrolls clear of the fades below. */

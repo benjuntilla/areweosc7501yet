@@ -98,7 +98,6 @@
 		padding-block: var(--code-block-padding-top) var(--code-block-padding-bottom);
 		padding-inline: var(--code-block-padding-x);
 		margin: 0;
-		/* stylelint-disable-next-line property-layout-mappings -- overflow-inline needs Safari 26 */
 		overflow-x: auto;
 		font: inherit;
 		white-space: pre;
