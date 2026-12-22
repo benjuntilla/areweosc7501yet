@@ -14,7 +14,7 @@
 </script>
 
 <Head
-	description="Look up OSC 7501 (Program Status Protocol) support in Ghostty, kitty, tmux, Claude Code, Codex CLI and other terminals, coding agents and CLI tools."
+	description="Look up OSC 7501 (Program Status Protocol) support in Ghostty, kitty, tmux, Claude Code, Codex CLI, and other terminals, coding agents, and CLI tools."
 />
 
 <section class="question" aria-labelledby="title" bind:this={element}>
