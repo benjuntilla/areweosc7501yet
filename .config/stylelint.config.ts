@@ -17,6 +17,11 @@ const parseStyleDirectives: Parser = (source) => {
 	return properties;
 };
 
+// Primitives and the steps that alias them are named by value, like --neutral-57-a080 or --space-2.
+const primitiveToken = /var\(\s*--(?:font-[\w-]+|[\w-]+-(?:a?\d+|full))\s*[,)]/u;
+// 0s is fine, as in a delay.
+const literalDuration = /\b(?!0m?s\b)[\d.]+m?s\b/u;
+
 export default {
 	extends: [
 		'stylelint-config-standard',
@@ -69,19 +74,7 @@ export default {
 		'color-no-hex': true,
 		// A mask only reads alpha, so black there means opaque, not a color.
 		'color-named': ['never', { ignoreProperties: ['/^mask/'] }],
-		'function-disallowed-list': [
-			'rgb',
-			'rgba',
-			'hsl',
-			'hsla',
-			'hwb',
-			'lab',
-			'lch',
-			'oklab',
-			'oklch',
-			'color',
-			'cubic-bezier'
-		],
+		'function-disallowed-list': [/^(rgba?|hsla?|hwb|(ok)?(lab|lch)|color|cubic-bezier)$/u],
 		// Media queries can't read custom properties, so breakpoints stay in px.
 		'unit-disallowed-list': [['px', 'rem'], { ignoreMediaFeatureNames: { px: ['width'] } }],
 		// Unlike declaration-strict-value, this also sees lengths inside calc(), min() and max().
@@ -98,15 +91,8 @@ export default {
 				ignoreAtRules: ['@font-face']
 			}
 		],
-		// No primitives and no literal durations. The space, radius and stroke steps are named by value
-		// and alias one size each in every mode, so they count as primitives too. A 0s delay is fine.
 		'declaration-property-value-disallowed-list': [
-			{
-				'/.*/': [
-					/var\(\s*--(?:(?:neutral|amber|gray|green|indigo|lavender|lime|mix|orange|pink|red|violet|size|font|space|radius|stroke)-|opacity-\d)/u,
-					/(?<![\w.-])-?(?=[\d.]*[1-9])\d*\.?\d+m?s\b/u
-				]
-			},
+			{ '/.*/': [primitiveToken, literalDuration] },
 			{ message: 'Use a semantic or component token, not a primitive one or a literal duration' }
 		]
 	},
