@@ -13,14 +13,15 @@
 
 	let { category, expanded = $bindable(false), highlight }: Props = $props();
 
-	let toggle: HTMLButtonElement | undefined = $state();
+	let toggle: HTMLElement | undefined = $state();
 	let tail: HTMLDivElement | undefined = $state();
 	let folded = $state(false);
 	let foldShift = $state(0);
 
 	// The URL can be shared. Unfolding from the keyboard moves focus to the first revealed chip,
 	// which comes before the toggle in tab order. Otherwise the toggle keeps focus and stays in view.
-	const onclick = async () => {
+	const onclick = async (event: MouseEvent) => {
+		event.preventDefault();
 		const tailTop = tail?.offsetTop ?? 0;
 		expanded = !expanded;
 		folded = !expanded;
@@ -45,13 +46,12 @@
 			{/each}
 		</ul>
 		{#if category.more.length > 0}
-			<div
-				bind:this={tail}
-				class={['tail', { open: expanded }]}
-				id="{category.id}-more"
-				style:--fold-shift="{foldShift}px"
-			>
-				<div class="tail-inner">
+			<details class:folded bind:open={expanded} style:--fold-shift="{foldShift}px">
+				<summary bind:this={toggle} class="more-chip type-small" {onclick}>
+					<span class="when-folded">+ {category.more.length} more</span>
+					<span class="when-open">Show fewer</span>
+				</summary>
+				<div bind:this={tail} class="tail">
 					<p class="more-label type-caption">More projects</p>
 					<ul class="list">
 						{#each category.more as chip (chip.slug)}
@@ -59,17 +59,7 @@
 						{/each}
 					</ul>
 				</div>
-			</div>
-			<button
-				bind:this={toggle}
-				class={['more-chip type-small', { open: expanded, folded }]}
-				type="button"
-				aria-expanded={expanded}
-				aria-controls="{category.id}-more"
-				{onclick}
-			>
-				{expanded ? 'Show fewer' : `+ ${category.more.length} more`}
-			</button>
+			</details>
 		{/if}
 	</div>
 </section>
@@ -89,8 +79,8 @@
 		transition: margin-block-end var(--motion-toc-unfold-duration) var(--motion-ease-fold);
 	}
 
-	/* A folded tail still starts a flex line of its own, so take back the row gap above it. */
-	:global(html.js) :has(> .tail:not(.open)) {
+	/* The folded rows still start a flex line of their own, so take back the row gap above it. */
+	.chips:has(> details:not([open])) {
 		margin-block-end: calc(var(--chip-list-row-gap) * -1);
 	}
 
@@ -98,30 +88,31 @@
 		display: contents;
 	}
 
-	/* Folding hides the tail only once it has closed, so its rows can fade out first. */
-	.tail {
+	/* The toggle and the rows lay out among the chips. */
+	details {
+		display: contents;
+	}
+
+	/* Folding hides the rows only once they have closed, so they can fade out first. */
+	details::details-content {
 		display: grid;
 		flex-basis: 100%;
 		grid-template-rows: 0fr;
 		order: 2;
+		translate: 0 var(--fold-shift);
 		transition:
 			grid-template-rows var(--motion-toc-unfold-duration) var(--motion-ease-fold),
-			visibility 0s var(--motion-toc-unfold-duration);
+			content-visibility var(--motion-toc-unfold-duration) allow-discrete;
 	}
 
-	.tail.open,
-	:global(html:not(.js)) .tail {
+	details[open]::details-content {
 		grid-template-rows: 1fr;
-		transition-delay: 0s;
+		translate: 0 0;
 		transition-timing-function: var(--motion-ease-unfold);
 	}
 
-	:global(html.js) .tail:not(.open) {
-		visibility: hidden;
-		translate: 0 var(--fold-shift);
-	}
-
-	.tail-inner {
+	/* Safari's find skips text in a clipped box with no height, so the clip goes once it's folded. */
+	.tail {
 		display: flex;
 		flex-wrap: wrap;
 		gap: var(--chip-list-row-gap) var(--chip-list-gap);
@@ -129,16 +120,22 @@
 		min-block-size: 0;
 		padding: var(--focus-ring-stroke-width);
 		margin: calc(var(--focus-ring-stroke-width) * -1);
-		overflow: hidden;
+		overflow: visible;
+		transition: overflow 0s var(--motion-toc-unfold-duration) allow-discrete;
 	}
 
-	.tail-inner > * {
+	[open] .tail {
+		overflow: clip;
+		transition-delay: 0s;
+	}
+
+	.tail > * {
 		opacity: 0;
 		translate: 0 var(--motion-rail-label-distance);
 		transition: var(--transition-lift-out);
 	}
 
-	.open .tail-inner > * {
+	[open] .tail > * {
 		opacity: 1;
 		translate: 0 0;
 		transition: var(--transition-lift-in);
@@ -151,21 +148,28 @@
 	}
 
 	.more-chip {
+		display: block;
 		order: 1;
 		padding-block: var(--more-chip-padding-y);
 		padding-inline: var(--more-chip-padding-x);
 		color: var(--chip-label-muted);
+		cursor: pointer;
 		background: var(--chip-background);
 		border-radius: var(--more-chip-radius);
 		transition: background-color var(--motion-state-duration) var(--motion-ease-state);
 	}
 
-	.more-chip.open {
+	[open] > .more-chip {
 		order: 3;
 	}
 
+	[open] .when-folded,
+	details:not([open]) .when-open {
+		display: none;
+	}
+
 	/* After "Show fewer", "+ N more" fades back in while the rows fade out. */
-	.more-chip.folded {
+	.folded > .more-chip {
 		animation: fade-in var(--motion-state-duration) var(--motion-ease-state)
 			var(--motion-state-duration) backwards;
 	}
@@ -184,26 +188,21 @@
 		background: var(--more-chip-background-pressed);
 	}
 
-	/* Without JavaScript the tail stays open and the toggle can't work. */
-	:global(html:not(.js)) .tail-inner > * {
-		opacity: 1;
-		translate: 0 0;
-	}
-
-	:global(html:not(.js)) .more-chip {
-		display: none;
-	}
-
 	@media (prefers-reduced-motion: reduce) {
 		.chips,
 		.tail,
-		.tail-inner > *,
-		.open .tail-inner > * {
+		details::details-content {
+			translate: 0 0;
+			transition: none;
+		}
+
+		.tail > *,
+		[open] .tail > * {
 			translate: 0 0;
 			transition: opacity var(--motion-state-duration) ease-out;
 		}
 
-		.more-chip.folded {
+		.folded > .more-chip {
 			animation: none;
 		}
 	}
