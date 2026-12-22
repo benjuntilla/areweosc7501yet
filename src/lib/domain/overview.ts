@@ -1,6 +1,4 @@
-import { Array, Option, Order, String as Str } from 'effect';
-import { formatDay } from './derive.ts';
-import { githubRepoOf } from './formats.ts';
+import { Array, Option, Order } from 'effect';
 import { categoriesByRole, type Category, type Role, roles, states, type State } from './schema.ts';
 import type { Site } from './site.ts';
 
@@ -22,21 +20,6 @@ export const categoryNavNames: Record<Category, string> = {
 	multiplexers: 'Multiplexers & inboxes'
 };
 
-/** A short name for a source link: owner/name@sha, owner/name#123, owner/name v1.2 or the bare URL. */
-export const sourceLabel = (url: string): string =>
-	Option.match(githubRepoOf(url), {
-		onNone: () => Str.replace(/^https:\/\/(www\.)?/u, '')(url),
-		onSome: (repo) => {
-			const pr = /\/(?:pull|issues)\/(\d+)/u.exec(url);
-			if (pr) return `${repo}#${pr[1] ?? ''}`;
-			const sha = /\/commit\/([0-9a-f]{7})/u.exec(url);
-			if (sha) return `${repo}@${sha[1] ?? ''}`;
-			const tag = /\/releases\/tag\/([^/?#]+)/u.exec(url);
-			if (tag) return `${repo} ${tag[1] ?? ''}`;
-			return Str.replace(/^https:\/\/github\.com\//u, '')(url);
-		}
-	});
-
 export interface Chip {
 	readonly slug: string;
 	readonly name: string;
@@ -45,9 +28,6 @@ export interface Chip {
 	readonly sentence: string;
 	readonly note: string | undefined;
 	readonly source: string | undefined;
-	readonly sourceLabel: string | undefined;
-	readonly specRevision: string;
-	readonly checked: string;
 }
 
 export interface CategoryView {
@@ -71,21 +51,15 @@ const chipOrder = Order.combine(
 	Order.mapInput(Order.String, (c: Chip) => c.name.toLowerCase())
 );
 
-const toChip = (e: SiteEntry): Chip => {
-	const source = Option.getOrUndefined(Option.map(Array.last(e.history), (b) => b.source));
-	return {
-		slug: e.slug,
-		name: e.name,
-		url: e.url,
-		state: e.state,
-		sentence: e.sentence,
-		note: e.note,
-		source,
-		sourceLabel: source === undefined ? undefined : sourceLabel(source),
-		specRevision: e.spec_revision,
-		checked: formatDay(e.last_checked_date)
-	};
-};
+const toChip = (e: SiteEntry): Chip => ({
+	slug: e.slug,
+	name: e.name,
+	url: e.url,
+	state: e.state,
+	sentence: e.sentence,
+	note: e.note,
+	source: Option.getOrUndefined(Option.map(Array.last(e.history), (b) => b.source))
+});
 
 export const overview = (site: Site): ReadonlyArray<RoleView> =>
 	Array.map(roles, (role) => ({

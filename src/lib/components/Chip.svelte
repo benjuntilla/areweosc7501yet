@@ -8,7 +8,6 @@
 
 	let button: HTMLButtonElement | undefined = $state();
 	let popover: HTMLDivElement | undefined = $state();
-	let link: HTMLAnchorElement | undefined = $state();
 	let open = $state(false);
 
 	// Hover opens the popover once the pointer rests on the chip. It waits for the pointer to move,
@@ -32,7 +31,7 @@
 		if (event.key !== 'Enter' && event.key !== ' ') return;
 		event.preventDefault();
 		popover?.showPopover();
-		link?.focus();
+		popover?.querySelector('a')?.focus();
 	};
 
 	// A mouse click on an open popover keeps it open; touch toggles it natively. The pointer type
@@ -85,33 +84,24 @@
 		popover="auto"
 		role="dialog"
 		tabindex="-1"
-		aria-labelledby="popover-{chip.slug}-name"
+		aria-label={chip.name}
 		onpointerenter={(e) => intent?.enter(e)}
 		onpointerleave={(e) => intent?.leave(e)}
 		{ontoggle}
 		{onfocusout}
 	>
-		<div class="head">
-			<StateGlyph state={chip.state} />
-			<p class="title type-small" id="popover-{chip.slug}-name">
-				<a bind:this={link} href={chip.url}>{chip.name}</a>
-			</p>
-			<p
-				class="state type-caption"
-				style:--state-color="var(--status-{chip.state === 'working' ? 'working-text' : chip.state})"
-			>
-				{chip.state}
-			</p>
-		</div>
-		<p class="body type-small">{chip.sentence}</p>
-		{#if chip.note}
-			<p class="body type-small">Note: {chip.note}</p>
-		{/if}
-		<div class="meta type-caption">
+		<p class="status type-caption">
 			{#if chip.source}
-				<a href={chip.source}>{chip.sourceLabel}</a>
+				<a href={chip.source}>{chip.sentence}</a>
+			{:else}
+				{chip.sentence}
 			{/if}
-			<p>spec {chip.specRevision} · checked {chip.checked}</p>
+		</p>
+		{#if chip.note}
+			<p class="note type-caption">Note: {chip.note}</p>
+		{/if}
+		<div class="links type-caption">
+			<a href={chip.url}>{new URL(chip.url).host === 'github.com' ? 'GitHub' : 'Website'}</a>
 		</div>
 	</div>
 </li>
@@ -224,39 +214,33 @@
 		position-area: block-start span-all;
 	}
 
-	.head {
+	.status,
+	.note {
+		text-wrap: balance;
+	}
+
+	.status {
+		color: var(--popover-status);
+	}
+
+	.links {
 		display: flex;
-		gap: var(--popover-gap);
-		align-items: center;
+		justify-content: space-between;
+		padding-block-start: var(--popover-links-gap);
+		margin-block-start: var(--popover-links-margin);
+		color: var(--popover-links);
+		border-block-start: var(--content-divider-width) solid var(--content-divider);
 	}
 
-	.title {
-		flex: 1;
-		color: var(--popover-title);
-	}
-
-	.state {
-		color: var(--state-color);
-	}
-
-	.meta {
-		display: flex;
-		flex-direction: column;
-		gap: var(--popover-meta-gap);
-		color: var(--popover-meta);
-	}
-
-	.title a,
-	.meta a {
+	.popover a {
 		color: inherit;
 	}
 
-	.title a:hover,
-	.meta a:hover {
+	.popover a:hover {
 		color: var(--link-text-hover);
 	}
 
-	.title a:active {
+	.popover a:active {
 		color: var(--link-text-pressed);
 	}
 </style>

@@ -86,7 +86,6 @@ const texts = [
 	'--content-text-strong',
 	'--content-text-muted',
 	'--status-done',
-	'--status-working-text',
 	'--status-blocked',
 	'--status-idle',
 	'--status-error'

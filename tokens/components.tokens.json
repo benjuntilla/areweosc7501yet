@@ -216,10 +216,6 @@
 			"$type": "color",
 			"$value": "{state.working}"
 		},
-		"working-text": {
-			"$type": "color",
-			"$value": "{color.accent-strong}"
-		},
 		"blocked": {
 			"$type": "color",
 			"$value": "{state.blocked}"
@@ -314,7 +310,7 @@
 			"$type": "shadow",
 			"$value": "{effect.shadow-surface}"
 		},
-		"title": {
+		"status": {
 			"$type": "color",
 			"$value": "{color.ink}"
 		},
@@ -322,7 +318,7 @@
 			"$type": "color",
 			"$value": "{color.soft}"
 		},
-		"meta": {
+		"links": {
 			"$type": "color",
 			"$value": "{color.muted}"
 		},
@@ -350,7 +346,11 @@
 			"$type": "dimension",
 			"$value": "{space.8}"
 		},
-		"meta-gap": {
+		"links-gap": {
+			"$type": "dimension",
+			"$value": "{space.8}"
+		},
+		"links-margin": {
 			"$type": "dimension",
 			"$value": "{space.2}"
 		}
