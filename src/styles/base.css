@@ -229,19 +229,16 @@ tbody tr {
 	letter-spacing: var(--type-caption-tracking);
 }
 
-/* stylelint-disable unit-disallowed-list -- screen readers skip an element with no size */
 .visually-hidden:not(:focus-within, :active) {
 	position: absolute;
-	inline-size: 1px;
-	block-size: 1px;
+	inline-size: var(--visually-hidden-size);
+	block-size: var(--visually-hidden-size);
 	overflow: hidden;
 	white-space: nowrap;
 	clip-path: inset(50%);
 }
-/* stylelint-enable unit-disallowed-list */
 
-/* State names in running text get their glyph in front. */
-/* stylelint-disable declaration-property-unit-allowed-list -- spaced in em to scale with the text around it */
+/* State names in running text get their glyph in front, spaced in em to scale with the text. */
 .state-inline {
 	margin-inline-start: 0.2em;
 	white-space: nowrap;
@@ -254,7 +251,6 @@ tbody tr {
 	margin-inline-end: 0.15em;
 	vertical-align: -0.075em;
 }
-/* stylelint-enable declaration-property-unit-allowed-list */
 
 .page {
 	display: flex;
@@ -299,7 +295,6 @@ tbody tr {
 /* One grain dot per screen pixel. */
 @media (resolution >= 2x) {
 	.grain::after {
-		/* stylelint-disable-next-line unit-disallowed-list -- half the noise tile's 200 px */
-		background-size: 100px;
+		background-size: calc(var(--grain-tile-size) / 2);
 	}
 }
