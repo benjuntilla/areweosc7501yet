@@ -93,8 +93,9 @@
 		list?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' });
 	};
 
-	// A text selection that ends outside the dialog also clicks there, so the press must start there too.
-	let pressedOutside = false;
+	// A drag across the dialog's edge, as when selecting text, also ends in a click on the dialog
+	// itself. Only a press that starts and ends outside closes it.
+	let outside = false;
 
 	const onkeydown = (event: KeyboardEvent) => {
 		// Enter also confirms a word in Japanese and other input methods. Safari reports that press as
@@ -120,10 +121,13 @@
 	}}
 	onclose={showTrigger}
 	onpointerdown={(event) => {
-		pressedOutside = event.target === dialog;
+		outside = event.target === dialog;
+	}}
+	onpointerup={(event) => {
+		outside &&= event.target === dialog;
 	}}
 	onclick={(event) => {
-		if (pressedOutside && event.target === dialog) void close();
+		if (outside && event.target === dialog) void close();
 	}}
 >
 	<div class="field">
