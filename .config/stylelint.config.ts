@@ -1,3 +1,4 @@
+import { parse } from 'postcss';
 import type { Config } from 'stylelint';
 
 // Primitives and the steps that alias them are named by value, like --neutral-57-a080 or --space-2.
@@ -17,6 +18,22 @@ export default {
 		'stylelint-plugin-use-baseline'
 	],
 	ignoreFiles: ['../src/styles/tokens.css'],
+	// These define our CSS variables. Using a name that none of them defines is an error.
+	referenceFiles: [
+		'../src/styles/{tokens,base}.css',
+		{
+			files: '../src/**/*.svelte',
+			// Components also define variables with style:--name, which stylelint can't read itself.
+			customSyntax: {
+				parse: (source) =>
+					parse(
+						[...source.toString().matchAll(/style:(--[\w-]+)/gu)]
+							.map(([, name]) => `@property ${name};`)
+							.join('')
+					)
+			}
+		}
+	],
 	// The site is English only, so the layout rules can map physical properties and fix them.
 	languageOptions: { directionality: { block: 'top-to-bottom', inline: 'left-to-right' } },
 	reportDescriptionlessDisables: true,
@@ -44,6 +61,9 @@ export default {
 				}
 			}
 		],
+
+		// A misspelled token would otherwise fail silently.
+		'no-unknown-custom-properties': true,
 
 		// Colors, lengths, durations, easings, opacities and type come from tokens.
 		'color-no-hex': true,

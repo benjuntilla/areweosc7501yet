@@ -1,5 +1,6 @@
 <script lang="ts">
 	import '../styles/tokens.css';
+	import '@fontsource-variable/geist-mono/index.css';
 	import '../styles/base.css';
 	import inter from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 	import { afterNavigate, beforeNavigate } from '$app/navigation';
