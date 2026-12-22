@@ -11,6 +11,16 @@ for (const key of ['Meta+K', 'Control+K', '/']) {
 	});
 }
 
+test('choosing a search result opens its popover on the overview', async ({ page }) => {
+	await page.goto('/methodology', { waitUntil: 'networkidle' });
+	await page.keyboard.press('/');
+	await page.getByRole('combobox', { name: 'Find a program' }).fill('kitty');
+	await page.getByRole('option', { name: /^kitty/u }).click();
+	await expect(page).toHaveURL('/#kitty');
+	await expect(page.getByRole('dialog', { name: 'Search' })).toBeHidden();
+	await expect(page.getByRole('dialog', { name: 'kitty' })).toBeVisible();
+});
+
 test('a deep link unfolds the tail and opens the chip’s popover', async ({ page }) => {
 	await page.goto('/#cherry');
 	await expect(page.getByRole('button', { name: /^cherry,/u })).toBeInViewport();
