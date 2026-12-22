@@ -62,7 +62,8 @@
 	}
 
 	button {
-		padding: var(--theme-toggle-padding) var(--theme-toggle-option-padding-x);
+		padding-block: var(--theme-toggle-padding);
+		padding-inline: var(--theme-toggle-option-padding-x);
 		color: var(--theme-toggle-label);
 		border-radius: var(--theme-toggle-option-radius);
 		transition: var(--transition-state);

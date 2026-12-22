@@ -148,8 +148,7 @@
 </script>
 
 <div
-	class="drum"
-	class:dragging
+	class={['drum', { dragging }]}
 	bind:this={drum}
 	aria-hidden="true"
 	onpointerenter={() => (hovered = true)}
@@ -163,8 +162,7 @@
 		{@const offset = ((((row - Math.round(position)) % rows) + rows + rows / 2) % rows) - rows / 2}
 		{@const word = wordAt(row, position)}
 		<span
-			class="row"
-			class:front={offset === 0}
+			class={['row', { front: offset === 0 }]}
 			style:transform={rowTransform(position - row)}
 			style:--offset={offset}
 			style:--word-color="var(--status-{word})"

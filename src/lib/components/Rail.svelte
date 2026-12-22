@@ -49,8 +49,7 @@
 </script>
 
 <aside
-	class="rail"
-	class:drawn={image !== undefined}
+	class={['rail', { drawn: image !== undefined }]}
 	aria-label="Adoption"
 	style:--warp-reach="{warp / 2}px"
 	style:--tile="{tile}px"
@@ -95,8 +94,7 @@
 			style:--working="{pct(side, side.working)}%"
 		>
 			<span
-				class="label type-caption"
-				class:shown={!overview || cover.covered[side.id] === true}
+				class={['label type-caption', { shown: !overview || cover.covered[side.id] === true }]}
 				aria-hidden="true"
 			>
 				<span class="line name" style:--i="0"><Icon name={side.role} size={12} />{side.name}</span>
@@ -117,7 +115,8 @@
 <style>
 	.rail {
 		position: fixed;
-		inset: 12px 12px 12px auto;
+		inset-block: 12px;
+		inset-inline: auto 12px;
 		display: flex;
 		flex-direction: column;
 		gap: var(--rail-gap);

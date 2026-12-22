@@ -112,11 +112,13 @@
 	}
 
 	.sidebar > :global(.search) {
-		margin: var(--sidebar-search-margin-top) 0 var(--sidebar-search-margin-bottom);
+		margin-block: var(--sidebar-search-margin-top) var(--sidebar-search-margin-bottom);
+		margin-inline: 0;
 	}
 
 	.sidebar > :global(.theme-toggle) {
-		margin: var(--sidebar-theme-toggle-margin-top) 0 var(--layout-page-padding-top);
+		margin-block: var(--sidebar-theme-toggle-margin-top) var(--layout-page-padding-top);
+		margin-inline: 0;
 	}
 
 	@media (width < 1100px) {

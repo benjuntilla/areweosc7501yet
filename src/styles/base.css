@@ -147,7 +147,8 @@ table {
 
 th,
 td {
-	padding: var(--table-cell-padding-y) var(--table-cell-padding-x);
+	padding-block: var(--table-cell-padding-y);
+	padding-inline: var(--table-cell-padding-x);
 	font-weight: inherit;
 	text-align: start;
 }

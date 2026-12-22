@@ -30,7 +30,8 @@
 		gap: var(--search-gap);
 		align-items: center;
 		inline-size: 100%;
-		padding: var(--search-padding-y) var(--search-padding-x);
+		padding-block: var(--search-padding-y);
+		padding-inline: var(--search-padding-x);
 		color: var(--search-placeholder);
 		background:
 			linear-gradient(var(--search-background), var(--search-background)) padding-box,
