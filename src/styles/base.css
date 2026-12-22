@@ -175,9 +175,10 @@ tbody tr {
 	border-block-start: var(--content-divider-width) solid var(--content-divider);
 }
 
+/* Enlarged text on a phone stops growing where "Methodology" still fits on one line. */
 .type-h1 {
-	font-size: var(--type-h1-size);
-	line-height: var(--type-h1-line-height);
+	font-size: min(var(--type-h1-size), 13vi);
+	line-height: min(var(--type-h1-line-height), 15.5vi);
 	color: var(--heading-text);
 	letter-spacing: var(--type-h1-tracking);
 	overflow-wrap: anywhere;

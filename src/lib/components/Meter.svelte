@@ -58,7 +58,8 @@
 
 	.counts {
 		display: flex;
-		gap: var(--meter-count-gap);
+		flex-wrap: wrap;
+		gap: var(--meter-count-item-gap) var(--meter-count-gap);
 		color: var(--meter-count);
 	}
 

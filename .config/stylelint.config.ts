@@ -77,7 +77,9 @@ export default {
 		'declaration-property-unit-allowed-list': {
 			// An em margin scales with the text it sits in.
 			'/^margin/': ['%', 'em'],
-			'/^padding|gap$|radius$|^(font-size|letter-spacing)$/': ['%']
+			'/^padding|gap$|radius$|^letter-spacing$/': ['%'],
+			// vi can cap enlarged text at the window's width.
+			'font-size': ['%', 'vi']
 		},
 		// Weights, line heights and opacities are often unitless, so the unit rules can't see them.
 		'scale-unlimited/declaration-strict-value': [

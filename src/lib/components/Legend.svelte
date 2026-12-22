@@ -40,16 +40,22 @@
 		gap: var(--legend-item-gap) var(--legend-gap);
 	}
 
+	/* A meaning that doesn't fit beside its state goes below it, in line with the state's name. */
 	dl div {
+		--indent: calc(var(--icon-size-sm) + var(--legend-item-gap));
+
 		display: flex;
-		gap: var(--legend-item-gap);
+		flex-wrap: wrap;
+		column-gap: var(--legend-item-gap);
 		align-items: center;
+		padding-inline-start: var(--indent);
 	}
 
 	dt {
 		display: flex;
 		gap: var(--legend-item-gap);
 		align-items: center;
+		margin-inline-start: calc(var(--indent) * -1);
 		color: var(--legend-state-name);
 	}
 
