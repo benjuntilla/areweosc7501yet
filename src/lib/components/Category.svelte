@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { replaceState } from '$app/navigation';
 	import type { CategoryView } from '#lib/domain/overview.ts';
-	import { tick } from 'svelte';
+	import { flushSync, onMount, tick } from 'svelte';
 	import Chip from './Chip.svelte';
 
 	interface Props {
@@ -17,11 +17,27 @@
 	let tail: HTMLDivElement | undefined = $state();
 	let folded = $state(false);
 	let foldShift = $state(0);
+	let findable = $state(false);
+	let found = $state(false);
+
+	// Other browsers keep the folded rows hidden from find in page. Without scripts they all show.
+	onMount(() => {
+		findable = 'onbeforematch' in document;
+	});
+
+	// Find in page scrolls to the match right after this, so the rows must open at once.
+	const onbeforematch = () => {
+		flushSync(() => {
+			found = true;
+			expanded = true;
+		});
+	};
 
 	// The URL can be shared. Unfolding from the keyboard moves focus to the first revealed chip,
 	// which comes before the toggle in tab order. Otherwise the toggle keeps focus and stays in view.
 	const onclick = async () => {
 		const tailTop = tail?.offsetTop ?? 0;
+		found = false;
 		expanded = !expanded;
 		folded = !expanded;
 		const url = new URL(location.href);
@@ -47,7 +63,9 @@
 		{#if category.more.length > 0}
 			<div
 				bind:this={tail}
-				class={['tail', { open: expanded }]}
+				class={['tail', { open: expanded, found }]}
+				hidden={findable && !expanded ? 'until-found' : undefined}
+				{onbeforematch}
 				id="{category.id}-more"
 				style:--fold-shift="{foldShift}px"
 			>
@@ -106,6 +124,7 @@
 		order: 2;
 		transition:
 			grid-template-rows var(--motion-toc-unfold-duration) var(--motion-ease-fold),
+			content-visibility var(--motion-toc-unfold-duration) allow-discrete,
 			visibility 0s var(--motion-toc-unfold-duration);
 	}
 
@@ -117,8 +136,11 @@
 	}
 
 	:global(html.js) .tail:not(.open) {
-		visibility: hidden;
 		translate: 0 var(--fold-shift);
+	}
+
+	:global(html.js) .tail:not(.open, [hidden]) {
+		visibility: hidden;
 	}
 
 	.tail-inner {
@@ -142,6 +164,11 @@
 		opacity: 1;
 		translate: 0 0;
 		transition: var(--transition-lift-in);
+	}
+
+	.found,
+	.found .tail-inner > * {
+		transition: none;
 	}
 
 	.more-label {
