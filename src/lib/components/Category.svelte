@@ -31,7 +31,7 @@
 		</ul>
 		{#if category.more.length > 0}
 			<button
-				class="more-chip type-small"
+				class="more-chip type-caption"
 				type="button"
 				aria-expanded={expanded}
 				aria-controls="{category.id}-more"
