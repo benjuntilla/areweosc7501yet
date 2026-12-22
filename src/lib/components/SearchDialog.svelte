@@ -93,6 +93,9 @@
 		list?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' });
 	};
 
+	// A text selection that ends outside the dialog also clicks there, so the press must start there too.
+	let pressedOutside = false;
+
 	const onkeydown = (event: KeyboardEvent) => {
 		// Enter also confirms a word in Japanese and other input methods. Safari reports that press as
 		// key code 229 after the word is done.
@@ -116,9 +119,11 @@
 		void close();
 	}}
 	onclose={showTrigger}
-	onmousedown={(event) => {
-		// Not on click, which also fires when a text selection ends outside the dialog.
-		if (event.target === dialog) void close();
+	onpointerdown={(event) => {
+		pressedOutside = event.target === dialog;
+	}}
+	onclick={(event) => {
+		if (pressedOutside && event.target === dialog) void close();
 	}}
 >
 	<div class="field">
