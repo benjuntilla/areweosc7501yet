@@ -673,7 +673,6 @@
 
 @media (prefers-color-scheme: dark) {
 	:root:not([data-theme='light']) {
-		--color-accent: var(--orange-245);
 		--color-accent-strong: var(--orange-245);
 		--color-accent-wash: var(--orange-245-a080);
 		--color-edge-bottom: var(--neutral-57-a060);
@@ -682,11 +681,9 @@
 		--color-faint: var(--neutral-592);
 		--color-focus: var(--violet-260);
 		--color-focus-wash: var(--violet-260-a090);
-		--color-hover-lighten: var(--neutral-0);
 		--color-ink: var(--neutral-57);
 		--color-mark: var(--orange-245-a220);
 		--color-muted: var(--neutral-378);
-		--color-on-accent: var(--neutral-0);
 		--color-paper: var(--neutral-821);
 		--color-press: var(--neutral-57-a220);
 		--color-rule: var(--neutral-57-a141);
@@ -705,24 +702,15 @@
 			0px 2px 2px -1px var(--neutral-1000-a302), 0px 4px 4px -2px var(--neutral-1000-a302),
 			0px 8px 8px -4px var(--neutral-1000-a302), 0px 16px 16px -8px var(--neutral-1000-a302),
 			0px 32px 32px -16px var(--neutral-1000-a302), 0px 48px 64px -24px var(--neutral-1000-a400);
-		--effect-shadow-icon:
-			0px 2px 2px -1px var(--effect-shadow), 0px 1px 1px -0.5px var(--effect-shadow),
-			0px 0px 0px 0.5px var(--effect-ring);
-		--effect-shadow-surface:
-			0px 4px 6px -3px var(--effect-shadow), 0px 2px 2px -1px var(--effect-shadow),
-			0px 1px 1px var(--effect-shadow), 0px 0px 0px 1px var(--effect-ring);
 		--field-end: var(--lime-699);
-		/* Lavender, coral, lime, and pale lime (dark: olive and deep green), blended in OKLab. The stops follow smoothstep, so each color holds a little longer before it blends into the next. */
 		--field-ramp:
 			var(--lavender-171) 0%, var(--lavender-178) 8.59%, var(--pink-196) 17.18%,
 			var(--orange-224) 25.77%, var(--orange-340) 42.98%, var(--amber-469) 60.2%,
 			var(--lime-579) 77.41%, var(--lime-643) 84.94%, var(--lime-684) 92.47%, var(--lime-699) 100%;
-		--field-start: var(--lavender-171);
 	}
 }
 
 :root[data-theme='dark'] {
-	--color-accent: var(--orange-245);
 	--color-accent-strong: var(--orange-245);
 	--color-accent-wash: var(--orange-245-a080);
 	--color-edge-bottom: var(--neutral-57-a060);
@@ -731,11 +719,9 @@
 	--color-faint: var(--neutral-592);
 	--color-focus: var(--violet-260);
 	--color-focus-wash: var(--violet-260-a090);
-	--color-hover-lighten: var(--neutral-0);
 	--color-ink: var(--neutral-57);
 	--color-mark: var(--orange-245-a220);
 	--color-muted: var(--neutral-378);
-	--color-on-accent: var(--neutral-0);
 	--color-paper: var(--neutral-821);
 	--color-press: var(--neutral-57-a220);
 	--color-rule: var(--neutral-57-a141);
@@ -754,34 +740,22 @@
 		0px 2px 2px -1px var(--neutral-1000-a302), 0px 4px 4px -2px var(--neutral-1000-a302),
 		0px 8px 8px -4px var(--neutral-1000-a302), 0px 16px 16px -8px var(--neutral-1000-a302),
 		0px 32px 32px -16px var(--neutral-1000-a302), 0px 48px 64px -24px var(--neutral-1000-a400);
-	--effect-shadow-icon:
-		0px 2px 2px -1px var(--effect-shadow), 0px 1px 1px -0.5px var(--effect-shadow),
-		0px 0px 0px 0.5px var(--effect-ring);
-	--effect-shadow-surface:
-		0px 4px 6px -3px var(--effect-shadow), 0px 2px 2px -1px var(--effect-shadow),
-		0px 1px 1px var(--effect-shadow), 0px 0px 0px 1px var(--effect-ring);
 	--field-end: var(--lime-699);
-	/* Lavender, coral, lime, and pale lime (dark: olive and deep green), blended in OKLab. The stops follow smoothstep, so each color holds a little longer before it blends into the next. */
 	--field-ramp:
 		var(--lavender-171) 0%, var(--lavender-178) 8.59%, var(--pink-196) 17.18%,
 		var(--orange-224) 25.77%, var(--orange-340) 42.98%, var(--amber-469) 60.2%,
 		var(--lime-579) 77.41%, var(--lime-643) 84.94%, var(--lime-684) 92.47%, var(--lime-699) 100%;
-	--field-start: var(--lavender-171);
 }
 
 @media (768px <= width < 1100px) {
 	:root {
-		--layout-content-gap: var(--size-36);
 		--layout-group-gap: var(--size-48);
 		--layout-head-gap: var(--size-2);
 		--layout-hero-gap: var(--size-12);
-		--layout-page-gap: var(--size-40);
 		--layout-page-padding-bottom: var(--size-64);
 		--layout-page-padding-top: var(--size-16);
 		--layout-page-padding-x: var(--size-48);
 		--layout-section-gap: var(--size-96);
-		--layout-title-gap: var(--size-24);
-		--layout-week-gap: var(--size-12);
 	}
 }
 
@@ -800,6 +774,5 @@
 		--layout-week-gap: var(--size-8);
 		--type-h1-line-height: var(--font-line-height-38);
 		--type-h1-size: var(--font-size-32);
-		--type-h1-tracking: var(--font-tracking-minus-0-56);
 	}
 }
