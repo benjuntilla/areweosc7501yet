@@ -94,6 +94,9 @@
 	};
 
 	const onkeydown = (event: KeyboardEvent) => {
+		// Enter also confirms a word in Japanese and other input methods. Safari reports that press as
+		// key code 229 after the word is done.
+		if (event.isComposing || event.keyCode === 229) return;
 		const key = event.ctrlKey ? `Control+${event.key}` : event.key;
 		if (key === 'ArrowDown' || key === 'Control+n') void move(1);
 		else if (key === 'ArrowUp' || key === 'Control+p') void move(-1);
@@ -113,9 +116,7 @@
 		void close();
 	}}
 	onclose={showTrigger}
-	onclick={(event) => {
-		if (event.target === dialog) void close();
-	}}
+	closedby="any"
 >
 	<div class="field">
 		<Icon name="search" class="icon" />
