@@ -77,7 +77,6 @@
 	},
 	"jscpd": {
 		"ignore": [
-			".claude/skills/**",
 			".github/logo.svg",
 			"browser/screenshot-data/**",
 			"pnpm-lock.yaml",
