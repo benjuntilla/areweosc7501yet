@@ -8,7 +8,7 @@
 
 <Head
 	title="Test your terminal"
-	description="Check whether your terminal answers the OSC 7501 query."
+	description="Paste one command to test whether your terminal supports OSC 7501, the Program Status Protocol."
 />
 
 <article class="page-head">

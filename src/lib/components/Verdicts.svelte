@@ -13,7 +13,9 @@
 	let { sides, element = $bindable() }: Props = $props();
 </script>
 
-<Head description="Which programs and terminals support OSC 7501, the Program Status Protocol." />
+<Head
+	description="Look up OSC 7501 (Program Status Protocol) support in Ghostty, kitty, tmux, Claude Code, Codex CLI and other terminals, coding agents and CLI tools."
+/>
 
 <section class="question" aria-labelledby="title" bind:this={element}>
 	<h1 class="type-h1" id="title">{siteTitle}</h1>

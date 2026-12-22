@@ -11,7 +11,10 @@
 	const repo = 'https://github.com/benjuntilla/areweosc7501yet';
 </script>
 
-<Head title="Contribute" description="Report a change or edit the data behind {siteTitle}" />
+<Head
+	title="Contribute"
+	description="Report a program or terminal that added OSC 7501 support, or edit the open data behind {siteTitle}"
+/>
 
 <article class="page">
 	<h1 class="type-h1">Contribute</h1>
