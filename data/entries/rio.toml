@@ -4,7 +4,8 @@ repo = "raphamorim/rio"
 role = "terminal"
 category = "emulators"
 spec_revision = "0.4"
-last_checked_date = 2026-10-24
+note = "librio parses reports, but the app drops them."
+last_checked_date = 2026-12-22
 history = []
 
 [github]
