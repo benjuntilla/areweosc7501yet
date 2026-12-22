@@ -1,6 +1,6 @@
 <script lang="ts">
+	import Search from '@lucide/svelte/icons/search';
 	import { loadSearch, searchKeys } from '#lib/client/search.ts';
-	import Icon from './Icon.svelte';
 
 	interface Props {
 		onsearch: (trigger: HTMLElement) => void;
@@ -18,7 +18,7 @@
 	onfocus={loadSearch}
 	onclick={(event) => onsearch(event.currentTarget)}
 >
-	<Icon name="search" class="icon" />
+	<Search class="icon" />
 	<span class="label type-nav">Find a program</span>
 	<span class="hint type-caption" aria-hidden="true">⌘K</span>
 </button>

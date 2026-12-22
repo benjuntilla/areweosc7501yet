@@ -2,7 +2,7 @@
 	import type { Side } from '#lib/domain/overview.ts';
 	import { siteTitle } from '#lib/meta.ts';
 	import Head from './Head.svelte';
-	import Icon from './Icon.svelte';
+	import { roleIcons } from './role-icons.ts';
 	import Meter from './Meter.svelte';
 
 	interface Props {
@@ -19,8 +19,9 @@
 	<h1 class="type-h1" id="title">{siteTitle}</h1>
 	<dl class="verdicts">
 		{#each sides as side (side.id)}
+			{@const RoleIcon = roleIcons[side.role]}
 			<div class="verdict" id="verdict-{side.id}">
-				<dt class="type-lead"><Icon name={side.role} size={18} />{side.name}:</dt>
+				<dt class="type-lead"><RoleIcon />{side.name}:</dt>
 				<dd class="type-verdict">{side.verdict}</dd>
 				<dd><Meter {side} /></dd>
 			</div>
@@ -54,6 +55,8 @@
 	}
 
 	dt :global(svg) {
+		inline-size: var(--icon-size-lg);
+		block-size: var(--icon-size-lg);
 		color: var(--content-icon);
 	}
 
