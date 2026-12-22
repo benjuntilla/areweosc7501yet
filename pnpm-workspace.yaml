@@ -10,6 +10,9 @@ overrides:
   # deprecated methods and are ESM only. momentic is ESM and imports only Faker, en and faker,
   # which 10.x still exports. Momentic steps here must use the 10.x API.
   '@faker-js/faker': 10.6.0
+  # momentic and wait-on use 1.20.0, which has GHSA-6746-99mh-37fc and GHSA-32c9-gh73-v4mq. 1.21.0
+  # fixes both.
+  axios@1: 1.21.1
   # get-uri, under @lhci/cli and lighthouse, still allows only 5.x, which has GHSA-c475-qrg2-pj4r.
   # 6.x has the fix, and its one breaking change doesn't affect get-uri.
   basic-ftp: 6.2.6
