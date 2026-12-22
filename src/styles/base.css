@@ -229,6 +229,15 @@ tbody tr {
 	letter-spacing: var(--type-caption-tracking);
 }
 
+.type-code,
+.page code {
+	font-family: var(--type-family-mono), ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+	font-size: var(--type-code-size);
+	font-weight: var(--type-code-weight);
+	line-height: var(--type-code-line-height);
+	letter-spacing: var(--type-code-tracking);
+}
+
 .visually-hidden:not(:focus-within, :active) {
 	position: absolute;
 	inline-size: var(--visually-hidden-size);
@@ -275,10 +284,7 @@ tbody tr {
 
 /* Inline code is only as tall as its text, so it never makes its line taller. */
 .page code {
-	font-family: var(--type-family-mono), ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-	font-size: var(--type-code-size);
 	line-height: var(--type-code-size);
-	letter-spacing: var(--type-code-tracking);
 }
 
 /* Grain: white noise, blended overlay, so it lightens and darkens without shifting hue. The element

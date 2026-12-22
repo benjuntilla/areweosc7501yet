@@ -1211,6 +1211,10 @@
 			}
 		},
 		"weight": {
+			"460": {
+				"$type": "fontWeight",
+				"$value": 460
+			},
 			"regular": {
 				"$type": "fontWeight",
 				"$value": 400
@@ -1227,7 +1231,7 @@
 			},
 			"mono": {
 				"$type": "fontFamily",
-				"$value": "Geist Mono"
+				"$value": "Geist Mono Variable"
 			}
 		}
 	},
