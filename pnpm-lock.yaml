@@ -148,6 +148,9 @@ importers:
       stylelint-plugin-use-baseline:
         specifier: 1.5.0
         version: 1.5.0(stylelint@18.2.0)
+      super-sitemap:
+        specifier: 2.0.6
+        version: 2.0.6
       svelte:
         specifier: 5.61.1
         version: 5.61.1
@@ -3577,6 +3580,9 @@ packages:
     resolution: {integrity: sha512-QTXlfi4m+jnei3ZgWOk4NqtLdCXEGNaM8MYAu9mCx+f+WrXJXL6qZiM9mA/GU8ZFZLZry/8vxFwPJTBVcy5MfQ==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
     hasBin: true
+
+  super-sitemap@2.0.6:
+    resolution: {integrity: sha512-SnwRkm5X9+Jq2HDPbFemZwxGya1+r4nJQw30UTu/2jdW1J6HfEz5hrXhy2ktbW/esmv+wOr5xN7s/kojYtAXkg==}
 
   supports-color@10.2.2:
     resolution: {integrity: sha512-SS+jx45GF1QjgEXQx4NJZV9ImqmO2NPz5FNsIHrsDjh2YsHnawpan7SNQ1o8NuhrbHZy9AZhIoCUiCeaW/C80g==}
@@ -7163,6 +7169,8 @@ snapshots:
       postcss-value-parser: 4.2.0
       tinyglobby: 0.2.17
       write-file-atomic: 8.0.0
+
+  super-sitemap@2.0.6: {}
 
   supports-color@10.2.2: {}
 
