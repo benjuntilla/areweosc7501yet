@@ -1,0 +1,17 @@
+name = "Octofriend"
+url = "https://github.com/synthetic-lab/octofriend"
+repo = "synthetic-lab/octofriend"
+role = "program"
+category = "coding-agents"
+aliases = ["Octo"]
+spec_revision = "0.4"
+
+[[history]]
+date = 2026-12-18T22:38:12Z
+state = "working"
+source = "https://github.com/synthetic-lab/octofriend/pull/431"
+
+[[history]]
+date = 2026-12-19T01:13:30Z
+state = "working"
+source = "https://github.com/synthetic-lab/octofriend/commit/a77112c4408d5ad7251e4ecb926f0cdf8a83be30"

@@ -1,0 +1,25 @@
+name = "omher"
+url = "https://omher.app/"
+repo = "rlaope/oh-my-hermes"
+release_prefix = "omher-v"
+role = "terminal"
+category = "multiplexers"
+aliases = ["Oh My Hermes desktop"]
+spec_revision = "0.4"
+note = "The desktop app from oh-my-hermes, which has its own entry."
+
+[[history]]
+date = 2026-12-03T08:31:59Z
+state = "working"
+source = "https://github.com/rlaope/oh-my-hermes/pull/3360"
+
+[[history]]
+date = 2026-12-03T14:19:37Z
+state = "working"
+source = "https://github.com/rlaope/oh-my-hermes/commit/f7724394d93923dd6cfc2d988f12e6c24fba732a"
+
+[[history]]
+date = 2026-12-04T07:39:53Z
+state = "done"
+source = "https://github.com/rlaope/oh-my-hermes/releases/tag/omher-v1.2.7"
+version = "omher-v1.2.7"

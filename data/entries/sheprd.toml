@@ -1,0 +1,24 @@
+name = "Sheprd"
+url = "https://sheprd.org"
+repo = "sheprd-labs/sheprd"
+role = "terminal"
+category = "multiplexers"
+aliases = ["Shepherd", "Herdr UI"]
+spec_revision = "0.4"
+note = "Only in Herdr 2 (herdr-core) and tmux terminals. Choose one in Settings → Tabs → Terminal backend."
+
+[[history]]
+date = 2026-10-30T04:25:02Z
+state = "working"
+source = "https://github.com/sheprd-labs/sheprd/pull/907"
+
+[[history]]
+date = 2026-10-30T21:17:51Z
+state = "working"
+source = "https://github.com/sheprd-labs/sheprd/commit/259a88c95bfa168965e464f835032c12b8128394"
+
+[[history]]
+date = 2026-11-02T09:10:07Z
+state = "done"
+source = "https://github.com/sheprd-labs/sheprd/releases/tag/v20261102.2"
+version = "v20261102.2"

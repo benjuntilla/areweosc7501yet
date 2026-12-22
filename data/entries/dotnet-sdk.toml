@@ -1,0 +1,18 @@
+name = ".NET SDK"
+url = "https://dot.net/core"
+repo = "dotnet/sdk"
+role = "program"
+category = "clis"
+aliases = ["dotnet CLI"]
+spec_revision = "0.4"
+note = "Covers dotnet test with Microsoft.Testing.Platform only. MSBuild has its own entry."
+
+[[history]]
+date = 2026-12-10T12:26:02Z
+state = "working"
+source = "https://github.com/dotnet/sdk/pull/57504"
+
+[[history]]
+date = 2026-12-15T18:53:04Z
+state = "working"
+source = "https://github.com/dotnet/sdk/commit/d181215f5ae7f9d8569dcd8b5bc34e7ae86c921a"

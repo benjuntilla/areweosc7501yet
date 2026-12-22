@@ -1,0 +1,17 @@
+name = "nono"
+url = "https://nono.sh"
+repo = "nolabs-ai/nono"
+role = "program"
+category = "clis"
+spec_revision = "0.4"
+note = "The PR covers approval prompts only."
+
+[[history]]
+date = 2026-12-12T20:50:38Z
+state = "idle"
+source = "https://github.com/nolabs-ai/nono/issues/2450"
+
+[[history]]
+date = 2026-12-14T19:59:55Z
+state = "working"
+source = "https://github.com/nolabs-ai/nono/pull/2459"

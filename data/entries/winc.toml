@@ -1,0 +1,27 @@
+name = "Winc"
+url = "https://winc.si"
+repo = "DEEIX-AI/Winc"
+role = "terminal"
+category = "emulators"
+spec_revision = "0.4"
+
+[[history]]
+date = 2026-12-06T15:14:16Z
+state = "idle"
+source = "https://github.com/DEEIX-AI/Winc/issues/1234"
+
+[[history]]
+date = 2026-12-07T03:13:50Z
+state = "working"
+source = "https://github.com/DEEIX-AI/Winc/pull/1246"
+
+[[history]]
+date = 2026-12-07T03:28:03Z
+state = "working"
+source = "https://github.com/DEEIX-AI/Winc/commit/8814de6fbc5af01a38693cd74f9367a4273edd5d"
+
+[[history]]
+date = 2026-12-07T09:35:46Z
+state = "done"
+source = "https://github.com/DEEIX-AI/Winc/releases/tag/v0.2.719"
+version = "v0.2.719"

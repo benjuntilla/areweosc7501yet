@@ -1,0 +1,23 @@
+name = "pitchfork"
+url = "https://pitchfork.jdx.dev"
+repo = "jdx/pitchfork"
+role = "terminal"
+category = "multiplexers"
+spec_revision = "0.4"
+note = "Ignores reports that have an id."
+
+[[history]]
+date = 2026-11-10T18:52:28Z
+state = "working"
+source = "https://github.com/jdx/pitchfork/pull/1125"
+
+[[history]]
+date = 2026-11-10T21:29:11Z
+state = "working"
+source = "https://github.com/jdx/pitchfork/commit/b318e192a97d165f6a02d12b30cb108344982e92"
+
+[[history]]
+date = 2026-11-16T20:14:55Z
+state = "done"
+source = "https://github.com/jdx/pitchfork/releases/tag/v2.35.0"
+version = "v2.35.0"

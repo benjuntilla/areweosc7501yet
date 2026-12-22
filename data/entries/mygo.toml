@@ -1,0 +1,28 @@
+name = "MyGo"
+url = "https://mygo.run"
+repo = "egoist/mygo"
+role = "terminal"
+category = "engines"
+spec_revision = "0.4"
+note = "In the terminal plugin. Set Options.OnProgramStatus to turn it on."
+
+[[history]]
+date = 2026-12-09T17:44:21Z
+state = "idle"
+source = "https://github.com/egoist/mygo/issues/3258"
+
+[[history]]
+date = 2026-12-17T09:51:07Z
+state = "working"
+source = "https://github.com/egoist/mygo/pull/3952"
+
+[[history]]
+date = 2026-12-17T10:38:13Z
+state = "working"
+source = "https://github.com/egoist/mygo/commit/fb38ae58e5d10e45fb7bccf53aa8e6fe4564f518"
+
+[[history]]
+date = 2026-12-17T19:24:32Z
+state = "done"
+source = "https://github.com/egoist/mygo/releases/tag/v1.0.0-beta.14"
+version = "v1.0.0-beta.14"

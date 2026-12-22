@@ -30,21 +30,3 @@ export const hoverIntent = (popover: HTMLElement) => {
 		}
 	};
 };
-
-/**
- * Places a popover under its chip where CSS anchor positioning isn't supported: left-aligned to
- * the chip, kept inside 16 px gutters, and above the chip when there's no room below.
- */
-export const placeUnder = (popover: HTMLElement, chip: HTMLElement) => {
-	if (CSS.supports('anchor-name: --x')) return;
-	const gutter = 16;
-	const gap = 8;
-	const c = chip.getBoundingClientRect();
-	const p = popover.getBoundingClientRect();
-	const left = Math.min(Math.max(c.left, gutter), innerWidth - gutter - p.width);
-	const below = c.bottom + gap;
-	const top =
-		below + p.height > innerHeight && c.top - gap - p.height > 0 ? c.top - gap - p.height : below;
-	popover.style.left = `${Math.max(left, gutter)}px`;
-	popover.style.top = `${top}px`;
-};

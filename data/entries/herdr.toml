@@ -4,6 +4,7 @@ repo = "herdrdev/herdr"
 role = "terminal"
 category = "multiplexers"
 spec_revision = "0.4"
+note = "The TUI. The Herdr app has its own entry."
 
 [github]
 popular = true
@@ -12,3 +13,8 @@ popular = true
 date = 2026-10-11
 state = "working"
 source = "https://github.com/herdrdev/herdr/pull/5172"
+
+[[history]]
+date = 2026-12-05T16:05:05Z
+state = "working"
+source = "https://github.com/herdrdev/herdr/commit/3e31b84e2a057b574f0a5fa95f36c33d65941123"
