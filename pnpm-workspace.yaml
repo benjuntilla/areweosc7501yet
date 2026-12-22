@@ -26,7 +26,8 @@ overrides:
   # editorconfig, under momentic's js-beautify, pins 9.0.1, which has GHSA-g3hv-75wg-m249. 11.0.1
   # has the fix. 10 needs Node 20, and 11 removes makeRe() and the regexp fields. editorconfig
   # only builds a Minimatch and calls match().
-  minimatch@9: 11.0.9
+  # 11.0.6 to 11.0.9 have GHSA-3924-r96c-gp9w.
+  minimatch@9: 11.0.20
   # momentic, dotenvx and tinyglobby 0.2.16 ask for 4.0.4. GHSA-fc5q-39xc-vjpf has no fixed
   # release, so this only keeps them on the 4.0.7 copy that vite and knip already use.
   picomatch@4: 4.0.7
