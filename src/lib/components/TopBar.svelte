@@ -1,8 +1,10 @@
 <script lang="ts">
+	import Menu from '@lucide/svelte/icons/menu';
+	import Search from '@lucide/svelte/icons/search';
+	import X from '@lucide/svelte/icons/x';
 	import { cover } from '#lib/client/cover.svelte.ts';
 	import { loadSearch, searchKeys } from '#lib/client/search.ts';
 	import type { Side } from '#lib/domain/overview.ts';
-	import Icon from './Icon.svelte';
 	import Logo from './Logo.svelte';
 	import Nav from './Nav.svelte';
 	import ThemeToggle from './ThemeToggle.svelte';
@@ -76,7 +78,7 @@
 			onfocus={loadSearch}
 			onclick={(event) => onsearch(event.currentTarget)}
 		>
-			<Icon name="search" />
+			<Search />
 		</button>
 		<button
 			class="button menu-button"
@@ -88,7 +90,7 @@
 			command="show-modal"
 			onclick={openMenu}
 		>
-			<Icon name="menu" />
+			<Menu />
 		</button>
 	</div>
 </header>
@@ -111,7 +113,7 @@
 			command="close"
 			onclick={closeMenu}
 		>
-			<Icon name="close" />
+			<X />
 		</button>
 	</div>
 	<Nav {sides} {current} autofocus onnavigate={closeMenu} />

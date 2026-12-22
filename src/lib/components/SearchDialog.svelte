@@ -1,10 +1,11 @@
 <script lang="ts">
+	import CornerDownLeft from '@lucide/svelte/icons/corner-down-left';
+	import Search from '@lucide/svelte/icons/search';
 	import { goto } from '$app/navigation';
 	import { clamp } from '#lib/client/clamp.ts';
 	import { prefersReducedMotion } from '#lib/client/reduced-motion.ts';
 	import { loadSearch } from '#lib/client/search.ts';
 	import { tick } from 'svelte';
-	import Icon from './Icon.svelte';
 	import StateGlyph from './StateGlyph.svelte';
 
 	let dialog: HTMLDialogElement | undefined = $state();
@@ -118,7 +119,7 @@
 	}}
 >
 	<div class="field">
-		<Icon name="search" class="icon" />
+		<Search class="icon" />
 		<input
 			bind:value={query}
 			oninput={() => (selected = 0)}
@@ -161,7 +162,7 @@
 										</mark>{:else}{part}{/if}{/each}
 							</span>
 							<span class="state">{match.state}</span>
-							<span class="enter"><Icon name="enter" size={12} /></span>
+							<span class="enter"><CornerDownLeft /></span>
 						</div>
 					{/each}
 				</div>
@@ -311,6 +312,11 @@
 		display: flex;
 		visibility: hidden;
 		color: var(--search-dialog-meta);
+	}
+
+	.enter :global(svg) {
+		inline-size: var(--icon-size-xs);
+		block-size: var(--icon-size-xs);
 	}
 
 	.option[aria-selected='true'] .enter {

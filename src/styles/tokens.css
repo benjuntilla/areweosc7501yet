@@ -179,7 +179,10 @@
 	--hero-drum-margin-bottom: var(--space-18);
 	--hero-drum-row-opacity: var(--opacity-55);
 	--hero-drum-width: var(--size-84);
+	--icon-size-lg: var(--size-18);
+	--icon-size-md: var(--size-16);
 	--icon-size-sm: var(--size-14);
+	--icon-size-xs: var(--size-12);
 	--indigo-438: oklch(56.2% 0.25 282.5);
 	--lavender-171: oklch(82.9% 0.113 303.7);
 	--lavender-178: oklch(82.2% 0.099 316.3);
@@ -807,7 +810,10 @@
 
 @media (768px <= width < 1100px) {
 	:root {
+		--icon-size-lg: var(--size-18);
+		--icon-size-md: var(--size-16);
 		--icon-size-sm: var(--size-14);
+		--icon-size-xs: var(--size-12);
 		--layout-content-gap: var(--size-36);
 		--layout-group-gap: var(--size-48);
 		--layout-head-gap: var(--size-2);
@@ -927,7 +933,10 @@
 
 @media (width < 768px) {
 	:root {
+		--icon-size-lg: var(--size-18);
+		--icon-size-md: var(--size-16);
 		--icon-size-sm: var(--size-14);
+		--icon-size-xs: var(--size-12);
 		--layout-content-gap: var(--size-32);
 		--layout-group-gap: var(--size-48);
 		--layout-head-gap: var(--size-2);
