@@ -5,7 +5,6 @@ role = "terminal"
 category = "multiplexers"
 is_featured = false
 spec_revision = "0.4"
-last_checked_date = 2026-10-27
 
 [github]
 popular = true
@@ -13,4 +12,9 @@ popular = true
 [[history]]
 date = 2026-10-15T03:51:44Z
 state = "working"
+source = "https://github.com/getpaseo/paseo/pull/6962"
+
+[[history]]
+date = 2026-12-01T01:26:19Z
+state = "blocked"
 source = "https://github.com/getpaseo/paseo/pull/6962"

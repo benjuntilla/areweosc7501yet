@@ -4,7 +4,6 @@ repo = "composer/composer"
 role = "program"
 category = "clis"
 spec_revision = "0.4"
-note = "Only in the 2.11.0-RC1 pre-release so far."
 
 [github]
 popular = true

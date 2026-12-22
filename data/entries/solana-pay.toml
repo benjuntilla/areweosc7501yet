@@ -6,7 +6,6 @@ role = "program"
 category = "clis"
 is_featured = false
 spec_revision = "0.4"
-note = "pay-v0.29.0 doesn’t include it"
 
 [github]
 popular = true

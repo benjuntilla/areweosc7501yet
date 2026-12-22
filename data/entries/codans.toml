@@ -4,7 +4,6 @@ repo = "wanggang316/codans"
 role = "terminal"
 category = "multiplexers"
 spec_revision = "0.4"
-note = "Only the rolling tip tag has it"
 
 [github]
 popular = false

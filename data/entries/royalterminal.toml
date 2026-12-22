@@ -4,7 +4,6 @@ repo = "royalapplications/RoyalTerminal"
 role = "terminal"
 category = "engines"
 spec_revision = "0.4"
-note = "The v0.7.0-preview.2 prerelease was built from the open PR"
 
 [github]
 popular = false
