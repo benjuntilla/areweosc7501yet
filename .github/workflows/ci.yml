@@ -71,7 +71,7 @@ jobs:
         run: pnpm cf build
       - name: Build Output exists
         run: |
-          test -f .cloudflare/output/v0/config.json
-          test -f .cloudflare/output/v0/workers/default/worker.config.json
-          test -f .cloudflare/output/v0/workers/default/assets/index.html
-          test -f .cloudflare/output/v0/workers/default/assets/data.json
+          test -f .cloudflare/output/v1/config.json
+          test -f .cloudflare/output/v1/workers/default/worker.config.json
+          test -f .cloudflare/output/v1/workers/default/assets/index.html
+          test -f .cloudflare/output/v1/workers/default/assets/data.json
