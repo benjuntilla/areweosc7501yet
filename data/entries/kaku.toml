@@ -1,0 +1,17 @@
+name = "Kaku"
+url = "https://kaku.fun"
+repo = "tw93/Kaku"
+role = "terminal"
+category = "emulators"
+spec_revision = "0.4"
+
+[[history]]
+date = 2026-10-17T14:35:56Z
+state = "working"
+source = "https://github.com/tw93/Kaku/commit/5b458c09f49f873869b182c5b51c49556e857207"
+
+[[history]]
+date = 2026-10-18T14:29:30Z
+state = "done"
+source = "https://github.com/tw93/Kaku/releases/tag/V0.25.0"
+version = "V0.25.0"

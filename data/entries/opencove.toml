@@ -1,0 +1,23 @@
+name = "OpenCove"
+url = "https://github.com/DeadWaveWave/opencove"
+repo = "DeadWaveWave/opencove"
+role = "terminal"
+category = "multiplexers"
+spec_revision = "0.4"
+note = "Only reads reports from Antigravity CLI."
+
+[[history]]
+date = 2026-12-16T19:41:39Z
+state = "working"
+source = "https://github.com/DeadWaveWave/opencove/pull/954"
+
+[[history]]
+date = 2026-12-16T21:24:00Z
+state = "working"
+source = "https://github.com/DeadWaveWave/opencove/commit/a63f2ed55cfab9d1fe3412a8dbdb7f702cb4dd13"
+
+[[history]]
+date = 2026-12-19T16:45:20Z
+state = "done"
+source = "https://github.com/DeadWaveWave/opencove/releases/tag/v0.7.0"
+version = "v0.7.0"

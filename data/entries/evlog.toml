@@ -1,0 +1,23 @@
+name = "evlog"
+url = "https://evlog.dev"
+repo = "evloghq/evlog"
+release_prefix = "@evlog/cli@"
+role = "program"
+category = "clis"
+spec_revision = "0.4"
+
+[[history]]
+date = 2026-12-17T19:07:48Z
+state = "working"
+source = "https://github.com/evloghq/evlog/pull/1384"
+
+[[history]]
+date = 2026-12-17T21:15:49Z
+state = "working"
+source = "https://github.com/evloghq/evlog/commit/cd54a0037f0f31b24d89e64f9677e81a363edaa2"
+
+[[history]]
+date = 2026-12-18T17:15:28Z
+state = "done"
+source = "https://github.com/evloghq/evlog/releases/tag/%40evlog/cli%400.14.0"
+version = "@evlog/cli@0.14.0"

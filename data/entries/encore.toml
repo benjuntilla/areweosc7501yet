@@ -1,0 +1,11 @@
+name = "Encore"
+url = "https://encore.dev"
+repo = "encoredev/encore"
+role = "program"
+category = "clis"
+spec_revision = "0.4"
+
+[[history]]
+date = 2026-12-18T13:31:57Z
+state = "working"
+source = "https://github.com/encoredev/encore/pull/2895"

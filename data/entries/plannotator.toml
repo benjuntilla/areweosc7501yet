@@ -1,0 +1,23 @@
+name = "Plannotator"
+url = "https://plannotator.ai"
+repo = "backnotprop/plannotator"
+role = "terminal"
+category = "multiplexers"
+spec_revision = "0.4"
+note = "Its Inbox shows the status of agents that run in Rex, which reads the reports."
+
+[[history]]
+date = 2026-11-17T22:33:51Z
+state = "working"
+source = "https://github.com/backnotprop/plannotator/pull/3606"
+
+[[history]]
+date = 2026-11-18T18:06:27Z
+state = "working"
+source = "https://github.com/backnotprop/plannotator/commit/745d616adbd8212409c041db157eeeda694269aa"
+
+[[history]]
+date = 2026-11-19T20:08:26Z
+state = "done"
+source = "https://github.com/backnotprop/plannotator/releases/tag/v0.29.1"
+version = "v0.29.1"

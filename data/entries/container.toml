@@ -1,0 +1,17 @@
+name = "Apple container"
+url = "https://apple.github.io/container/documentation/"
+repo = "apple/container"
+role = "program"
+category = "clis"
+spec_revision = "0.4"
+note = "The PR covers image pull and push only."
+
+[[history]]
+date = 2026-11-14T01:16:06Z
+state = "idle"
+source = "https://github.com/apple/container/issues/2521"
+
+[[history]]
+date = 2026-12-15T21:42:54Z
+state = "working"
+source = "https://github.com/apple/container/pull/2654"

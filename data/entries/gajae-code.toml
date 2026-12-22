@@ -1,0 +1,24 @@
+name = "Gajae Code"
+url = "https://gajae-code.com"
+repo = "Yeachan-Heo/gajae-code"
+role = "program"
+category = "coding-agents"
+aliases = ["gjc"]
+spec_revision = "0.4"
+note = "Only sends in the Herdr app."
+
+[[history]]
+date = 2026-11-03T03:44:46Z
+state = "working"
+source = "https://github.com/Yeachan-Heo/gajae-code/pull/7525"
+
+[[history]]
+date = 2026-11-03T04:55:58Z
+state = "working"
+source = "https://github.com/Yeachan-Heo/gajae-code/commit/a016f46834186a86715d94fda54226c44edf1209"
+
+[[history]]
+date = 2026-11-03T09:49:17Z
+state = "done"
+source = "https://github.com/Yeachan-Heo/gajae-code/releases/tag/v0.19.3"
+version = "v0.19.3"

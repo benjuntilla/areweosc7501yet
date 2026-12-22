@@ -1,0 +1,14 @@
+name = "herdr-core"
+url = "https://herdr.dev/core"
+repo = "herdrdev/herdr-core"
+role = "terminal"
+category = "multiplexers"
+aliases = ["hc"]
+spec_revision = "0.4"
+note = "Runs the terminals of the Herdr app."
+
+[[history]]
+date = 2026-10-23T16:15:24Z
+state = "done"
+source = "https://github.com/herdrdev/herdr-core/releases/tag/v0.1.10"
+version = "v0.1.10"

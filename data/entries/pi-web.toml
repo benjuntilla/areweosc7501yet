@@ -1,0 +1,9 @@
+name = "Pi Web"
+url = "https://agegr.github.io/pi-web/"
+repo = "agegr/pi-web"
+role = "terminal"
+category = "multiplexers"
+spec_revision = "0.4"
+note = "Its terminal panel doesn’t read reports. Its @agegr/pi-ask-user extension only sets pi’s own blocked status."
+last_checked_date = 2026-12-22
+history = []

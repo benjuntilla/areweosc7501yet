@@ -1,0 +1,25 @@
+name = "oh-my-hermes"
+url = "https://github.com/rlaope/oh-my-hermes"
+repo = "rlaope/oh-my-hermes"
+release_prefix = "v"
+role = "program"
+category = "coding-agents"
+aliases = ["OMH"]
+spec_revision = "0.4"
+note = "On by default only in the Herdr app. Set OMH_TUI_PROGRAM_STATUS=1 to turn it on in other terminals."
+
+[[history]]
+date = 2026-12-10T05:58:12Z
+state = "working"
+source = "https://github.com/rlaope/oh-my-hermes/pull/3515"
+
+[[history]]
+date = 2026-12-10T07:42:10Z
+state = "working"
+source = "https://github.com/rlaope/oh-my-hermes/commit/774feb400d90de7a895b4c05a74fdee3412348fb"
+
+[[history]]
+date = 2026-12-11T03:06:37Z
+state = "done"
+source = "https://github.com/rlaope/oh-my-hermes/releases/tag/v5.0.5"
+version = "v5.0.5"

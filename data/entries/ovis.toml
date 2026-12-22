@@ -1,0 +1,24 @@
+name = "Ovis"
+url = "https://ovis.sh"
+repo = "ovis-sh/ovis"
+release_prefix = "v"
+role = "terminal"
+category = "multiplexers"
+spec_revision = "0.4"
+note = "Only for terminals that run on herdr-core, not the Herdr TUI."
+
+[[history]]
+date = 2026-10-30T16:13:31Z
+state = "working"
+source = "https://github.com/ovis-sh/ovis/pull/2442"
+
+[[history]]
+date = 2026-10-30T17:29:12Z
+state = "working"
+source = "https://github.com/ovis-sh/ovis/commit/96da06fe07d60be8030124a2ec2372d6a3cbf239"
+
+[[history]]
+date = 2026-11-02T04:40:43Z
+state = "done"
+source = "https://github.com/ovis-sh/ovis/releases/tag/v0.4.22"
+version = "v0.4.22"

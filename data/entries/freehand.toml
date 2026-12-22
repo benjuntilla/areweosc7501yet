@@ -1,0 +1,17 @@
+name = "Freehand"
+url = "https://microsoft.github.io/FreeHand/"
+repo = "microsoft/FreeHand"
+role = "program"
+category = "coding-agents"
+spec_revision = "0.4"
+note = "Several PRs that add it are open."
+
+[[history]]
+date = 2026-12-03T09:04:35Z
+state = "working"
+source = "https://github.com/microsoft/FreeHand/pull/38"
+
+[[history]]
+date = 2026-12-20T22:02:35Z
+state = "working"
+source = "https://github.com/microsoft/FreeHand/pull/874"
