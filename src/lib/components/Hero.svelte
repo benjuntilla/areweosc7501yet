@@ -9,16 +9,18 @@
 	<div class="drum-line">
 		<p class="type-lead">
 			Programs can finally tell your terminal:<span class="visually-hidden">
-				error, idle, working, blocked or done.</span
-			>
+				error, idle, working, blocked or done.
+			</span>
 		</p>
 		<div class="drum-slot"><Drum /></div>
 	</div>
 	<p>
 		OSC 7501, the Program Status Protocol, is a new standard to let programs communicate status to
 		your terminal, whether they’re working, waiting on you, done, or failed. Learn more from <a
-			href="https://mitchellh.com/writing/program-status-osc7501">Mitchell’s announcement</a
+			href="https://mitchellh.com/writing/program-status-osc7501"
 		>
+			Mitchell’s announcement
+		</a>
 		and <a href="https://www.superlogical.com/rex/docs/build/program-status">the spec</a>.
 	</p>
 </section>

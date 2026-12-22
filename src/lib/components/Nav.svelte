@@ -37,7 +37,7 @@
 	{@const entries = tocs[path]}
 	{#if entries}
 		<!-- Only the current page's sections unfold; the others fold away and leave the tab order. -->
-		<div class="unfold" class:open={here(path)} inert={!here(path)}>
+		<div class={['unfold', { open: here(path) }]} inert={!here(path)}>
 			<ul class="toc">
 				{#each entries as entry (entry.id)}
 					<li>
@@ -60,8 +60,9 @@
 	<ul>
 		<li>
 			<!-- svelte-ignore a11y_autofocus -->
-			<a class="item" href="/" aria-current={here('/')} {autofocus} onclick={onnavigate}>Overview</a
-			>
+			<a class="item" href="/" aria-current={here('/')} {autofocus} onclick={onnavigate}>
+				Overview
+			</a>
 			<ul class="toc">
 				{#each sides as side (side.id)}
 					<li>
@@ -80,8 +81,10 @@
 										class="toc-link"
 										href="/#{category.id}"
 										aria-current={at('/', category.id)}
-										onclick={onnavigate}>{category.name}</a
+										onclick={onnavigate}
 									>
+										{category.name}
+									</a>
 								</li>
 							{/each}
 						</ul>
@@ -94,9 +97,9 @@
 	<ul aria-labelledby="{uid}-about">
 		{#each about as link (link.href)}
 			<li>
-				<a class="item" href={link.href} aria-current={here(link.href)} onclick={onnavigate}
-					>{link.label}</a
-				>
+				<a class="item" href={link.href} aria-current={here(link.href)} onclick={onnavigate}>
+					{link.label}
+				</a>
 				{@render toc(link.href)}
 			</li>
 		{/each}
@@ -110,8 +113,10 @@
 					href={link.href}
 					aria-current={here(link.href)}
 					data-sveltekit-reload={link.reload ? '' : undefined}
-					onclick={onnavigate}>{link.label}</a
+					onclick={onnavigate}
 				>
+					{link.label}
+				</a>
 				{@render toc(link.href)}
 			</li>
 		{/each}
@@ -134,7 +139,8 @@
 
 	.item {
 		display: inline-block;
-		padding: var(--nav-item-padding-y) var(--nav-item-padding-x);
+		padding-block: var(--nav-item-padding-y);
+		padding-inline: var(--nav-item-padding-x);
 		font-size: var(--type-nav-size);
 		line-height: var(--type-nav-line-height);
 		color: var(--nav-item);
@@ -157,8 +163,8 @@
 	}
 
 	.group {
-		padding: var(--nav-group-padding-top) 0 var(--nav-group-padding-bottom)
-			var(--nav-item-padding-x);
+		padding-block: var(--nav-group-padding-top) var(--nav-group-padding-bottom);
+		padding-inline: var(--nav-item-padding-x) 0;
 		font-size: var(--type-nav-size);
 		line-height: var(--type-nav-line-height);
 		color: var(--nav-group-label);
@@ -206,7 +212,8 @@
 		display: flex;
 		gap: var(--nav-group-gap);
 		align-items: center;
-		padding: var(--nav-toc-item-padding-y) 0;
+		padding-block: var(--nav-toc-item-padding-y);
+		padding-inline: 0;
 		font-size: var(--nav-toc-size);
 		line-height: var(--nav-toc-line-height);
 		color: var(--nav-item);

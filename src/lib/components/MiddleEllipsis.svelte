@@ -57,6 +57,7 @@
 	.middle-ellipsis {
 		display: block;
 		min-inline-size: 0;
+		/* stylelint-disable-next-line property-layout-mappings -- overflow-inline needs Safari 26 and Chrome 135 */
 		overflow: clip visible;
 		text-overflow: ellipsis;
 		white-space: nowrap;

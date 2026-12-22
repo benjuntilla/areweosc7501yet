@@ -5,8 +5,11 @@ role = "program"
 category = "clis"
 spec_revision = "0.4"
 note = "Mitchell built a proof of concept as a plugin or fork. Nothing upstream."
-last_checked_date = 2026-10-24
-history = []
 
 [github]
 popular = true
+
+[[history]]
+date = 2026-11-26T19:18:46Z
+state = "idle"
+source = "https://github.com/hashicorp/terraform/issues/39586"

@@ -129,9 +129,9 @@
 	{/each}
 
 	<p class="cta">
-		Missing a project, or see a state that’s out of date? <a href="/contribute"
-			>Add or fix an entry</a
-		>.
+		Missing a project, or see a state that’s out of date? <a href="/contribute">
+			Add or fix an entry
+		</a>.
 	</p>
 </section>
 

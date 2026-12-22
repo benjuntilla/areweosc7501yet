@@ -13,3 +13,8 @@ popular = true
 date = 2026-10-15T03:51:44Z
 state = "working"
 source = "https://github.com/getpaseo/paseo/pull/6962"
+
+[[history]]
+date = 2026-12-01T01:26:19Z
+state = "blocked"
+source = "https://github.com/getpaseo/paseo/pull/6962"
