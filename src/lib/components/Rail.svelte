@@ -4,7 +4,7 @@
 	import { choice } from '#lib/client/theme.svelte.ts';
 	import type { Side } from '#lib/domain/overview.ts';
 	import { MediaQuery } from 'svelte/reactivity';
-	import Icon from './Icon.svelte';
+	import { roleIcons } from './role-icons.ts';
 	import StateGlyph from './StateGlyph.svelte';
 
 	let { sides }: { sides: ReadonlyArray<Side> } = $props();
@@ -86,6 +86,7 @@
 		</filter>
 	</svg>
 	{#each sides as side (side.id)}
+		{@const RoleIcon = roleIcons[side.role]}
 		<a
 			class="segment"
 			href="/#{side.id}"
@@ -97,7 +98,7 @@
 				class={['label type-caption', { shown: !overview || cover.covered[side.id] === true }]}
 				aria-hidden="true"
 			>
-				<span class="line name" style:--i="0"><Icon name={side.role} size={12} />{side.name}</span>
+				<span class="line name" style:--i="0"><RoleIcon />{side.name}</span>
 				<span class="line" style:--i="1">
 					<StateGlyph state="done" size={12} />{side.done} of {side.featured} done
 				</span>
@@ -299,6 +300,8 @@
 	}
 
 	.name :global(svg) {
+		inline-size: var(--icon-size-xs);
+		block-size: var(--icon-size-xs);
 		color: var(--content-icon-strong);
 	}
 

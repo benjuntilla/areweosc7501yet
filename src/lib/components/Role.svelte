@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { RoleView } from '#lib/domain/overview.ts';
 	import Category from './Category.svelte';
-	import Icon from './Icon.svelte';
+	import { roleIcons } from './role-icons.ts';
 
 	interface Props {
 		role: RoleView;
@@ -10,10 +10,12 @@
 	}
 
 	let { role, expanded = $bindable(), highlight }: Props = $props();
+
+	const RoleIcon = $derived(roleIcons[role.role]);
 </script>
 
 <section class="role" id={role.id} aria-labelledby="{role.id}-head">
-	<h3 class="type-h2" id="{role.id}-head"><Icon name={role.role} size={16} />{role.name}</h3>
+	<h3 class="type-h2" id="{role.id}-head"><RoleIcon />{role.name}</h3>
 	{#each role.categories as category (category.id)}
 		<Category
 			{category}
@@ -38,6 +40,8 @@
 
 	h3 :global(svg) {
 		align-self: center;
+		inline-size: var(--icon-size-md);
+		block-size: var(--icon-size-md);
 		color: var(--heading-icon);
 	}
 </style>
