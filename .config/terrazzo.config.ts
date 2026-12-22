@@ -3,29 +3,10 @@ import css from '@terrazzo/plugin-css';
 import { Option, Schema } from 'effect';
 import { Oklch } from '../src/styles/oklch.ts';
 
-// Mode blocks carry only the collection that has the mode, so devtools shows each alias chain once.
-const semantic = [
-	'color.**',
-	'effect.**',
-	'state.**',
-	'code.**',
-	'field.**',
-	'canvas.**',
-	'browser.**'
-];
-const responsive = [
-	'space.**',
-	'radius.**',
-	'stroke.**',
-	'layout.**',
-	'type.**',
-	'opacity.hidden',
-	'opacity.hover',
-	'opacity.subtle',
-	'opacity.ghost',
-	'opacity.dim',
-	'icon.**'
-];
+// The tokens that each mode overrides. An override outside these groups wouldn't reach tokens.css.
+const dark = ['color.**', 'effect.**', 'field.**'];
+const tablet = ['layout.**'];
+const phone = ['layout.**', 'type.h1.**'];
 
 const block = (selector: string, media?: string) => (decls: string) =>
 	media === undefined
@@ -52,22 +33,22 @@ export default defineConfig({
 				{ input: { theme: 'light', size: 'desktop' }, prepare: block(':root') },
 				{
 					input: { theme: 'dark', size: 'desktop' },
-					include: semantic,
+					include: dark,
 					prepare: block(':root:not([data-theme="light"])', '@media (prefers-color-scheme: dark)')
 				},
 				{
 					input: { theme: 'dark', size: 'desktop' },
-					include: semantic,
+					include: dark,
 					prepare: block(':root[data-theme="dark"]')
 				},
 				{
 					input: { theme: 'light', size: 'tablet' },
-					include: responsive,
+					include: tablet,
 					prepare: block(':root', '@media (768px <= width < 1100px)')
 				},
 				{
 					input: { theme: 'light', size: 'phone' },
-					include: responsive,
+					include: phone,
 					prepare: block(':root', '@media (width < 768px)')
 				}
 			]
