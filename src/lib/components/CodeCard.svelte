@@ -1,7 +1,8 @@
 <script lang="ts">
-	import { Effect } from 'effect';
+	import Check from '@lucide/svelte/icons/check';
+	import Copy from '@lucide/svelte/icons/copy';
+	import X from '@lucide/svelte/icons/x';
 	import { onMount } from 'svelte';
-	import Icon from './Icon.svelte';
 
 	interface Props {
 		/** What the snippet is: a file path or the shell it runs in. */
@@ -20,22 +21,22 @@
 		scripted = true;
 	});
 
-	// Each click interrupts the previous click's feedback, so only the latest one sets and clears it.
-	let interruptPrevious: (() => void) | undefined;
-	const copy = () => {
-		interruptPrevious?.();
+	// Only the latest click sets and clears the feedback.
+	let clicks = 0;
+	let timer: ReturnType<typeof setTimeout> | undefined;
+	const copy = async () => {
+		clicks += 1;
+		const click = clicks;
+		clearTimeout(timer);
 		// The status empties first, so screen readers announce a repeated result again.
 		result = undefined;
-		interruptPrevious = Effect.runCallback(
-			Effect.gen(function* () {
-				result = yield* Effect.tryPromise(() => navigator.clipboard.writeText(code)).pipe(
-					Effect.as('copied' as const),
-					Effect.orElseSucceed(() => 'failed' as const)
-				);
-				yield* Effect.sleep('1500 millis');
-				result = undefined;
-			})
+		const copied = await navigator.clipboard?.writeText(code).then(
+			() => true,
+			() => false
 		);
+		if (click !== clicks) return;
+		result = copied ? 'copied' : 'failed';
+		timer = setTimeout(() => (result = undefined), 1500);
 	};
 </script>
 
@@ -43,7 +44,9 @@
 	<figcaption class="head">
 		<span class="label">{label}</span>
 		<button class="copy" type="button" hidden={!scripted} aria-label="Copy code" onclick={copy}>
-			<Icon name={result === 'copied' ? 'check' : result === 'failed' ? 'close' : 'copy'} />
+			{#if result === 'copied'}<Check />
+			{:else if result === 'failed'}<X />
+			{:else}<Copy />{/if}
 		</button>
 	</figcaption>
 	{@html html}

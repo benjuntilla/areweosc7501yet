@@ -502,9 +502,21 @@
 		}
 	},
 	"icon": {
+		"size-xs": {
+			"$type": "dimension",
+			"$value": "{size.12}"
+		},
 		"size-sm": {
 			"$type": "dimension",
 			"$value": "{size.14}"
+		},
+		"size-md": {
+			"$type": "dimension",
+			"$value": "{size.16}"
+		},
+		"size-lg": {
+			"$type": "dimension",
+			"$value": "{size.18}"
 		}
 	}
 }

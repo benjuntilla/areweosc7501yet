@@ -2,7 +2,7 @@
 <svelte:options css="injected" />
 
 <script lang="ts">
-	import Icon from '#lib/components/Icon.svelte';
+	import { roleIcons } from '#lib/components/role-icons.ts';
 	import StateGlyph from '#lib/components/StateGlyph.svelte';
 	import type { Site } from '#lib/domain/site.ts';
 	import { siteTitle } from '#lib/meta.ts';
@@ -10,8 +10,8 @@
 	let { verdicts }: Pick<Site, 'verdicts'> = $props();
 
 	const sides = $derived([
-		{ name: 'Programs', icon: 'program', ...verdicts.program },
-		{ name: 'Terminals', icon: 'terminal', ...verdicts.terminal }
+		{ name: 'Programs', Icon: roleIcons.program, ...verdicts.program },
+		{ name: 'Terminals', Icon: roleIcons.terminal, ...verdicts.terminal }
 	] as const);
 
 	const percent = (count: number, total: number) => `${total === 0 ? 0 : (count / total) * 100}%`;
@@ -22,7 +22,7 @@
 	<div class="sides">
 		{#each sides as side (side.name)}
 			<div class="side">
-				<div class="label"><Icon name={side.icon} size={24.3} />{side.name}:</div>
+				<div class="label"><side.Icon size={24.3} />{side.name}:</div>
 				<div class="word">{side.verdict}</div>
 				<div class="meter">
 					<div

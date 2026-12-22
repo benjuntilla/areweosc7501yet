@@ -3,9 +3,11 @@
 	import Head from '#lib/components/Head.svelte';
 	import StateGlyph from '#lib/components/StateGlyph.svelte';
 	import StateWord from '#lib/components/StateWord.svelte';
-	import { featuredStars, ladderRows } from '#lib/domain/derive.ts';
 	import type { State } from '#lib/domain/schema.ts';
 	import { methodologySections } from '#lib/toc.ts';
+	import type { PageProps } from './$types';
+
+	let { data }: PageProps = $props();
 
 	const [
 		done,
@@ -118,7 +120,7 @@
 				<tr><th scope="col">Score</th><th scope="col">Word</th></tr>
 			</thead>
 			<tbody>
-				{#each ladderRows as row (row.word)}
+				{#each data.ladderRows as row (row.word)}
 					<tr><th scope="row">{row.range}</th><td>{row.word}</td></tr>
 				{/each}
 			</tbody>
@@ -142,9 +144,9 @@
 	<section aria-labelledby={featured.id}>
 		<h2 class="type-h2" id={featured.id}>{featured.label}</h2>
 		<p>
-			An entry is featured if its project has {featuredStars.toLocaleString('en-US')} or more GitHub stars,
-			or if a major vendor makes it. Non-featured entries overflow into “+ N more” at the end of their
-			group. Maintainers MAY feature an entry manually.
+			An entry is featured if its project has {data.featuredStars.toLocaleString('en-US')} or more GitHub
+			stars, or if a major vendor makes it. Non-featured entries overflow into “+ N more” at the end of
+			their group. Maintainers MAY feature an entry manually.
 		</p>
 	</section>
 

@@ -1172,6 +1172,14 @@
 				"unit": "ms"
 			},
 			"$description": "A 404 piece bounces once after it lands."
+		},
+		"top-bar-slide-duration": {
+			"$type": "duration",
+			"$value": {
+				"value": 200,
+				"unit": "ms"
+			},
+			"$description": "Below 1,100 px, the top bar slides in when you scroll up and out when you scroll down (ease-unfold)."
 		}
 	},
 	"hero": {
