@@ -27,6 +27,18 @@ test('a deep link unfolds the tail and opens the chip’s popover', async ({ pag
 	await expect(page.getByRole('dialog', { name: 'cherry' })).toBeVisible();
 });
 
+test('a link in a note opens the other project’s popover every time', async ({ page }) => {
+	await page.goto('/', { waitUntil: 'networkidle' });
+	for (let i = 0; i < 2; i++) {
+		await page.getByRole('button', { name: /^Ghostty,/u }).press('Enter');
+		await page
+			.getByRole('dialog', { name: 'Ghostty' })
+			.getByRole('link', { name: 'kitty' })
+			.click();
+		await expect(page.getByRole('dialog', { name: 'kitty' })).toBeVisible();
+	}
+});
+
 test('a chip’s popover opens on keyboard focus and on hover, and Esc closes it', async ({
 	page,
 	isMobile

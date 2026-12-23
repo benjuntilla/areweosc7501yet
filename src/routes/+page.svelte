@@ -40,6 +40,11 @@
 
 	afterNavigate(() => void followHash());
 
+	// A link to the hash already in the address bar doesn't navigate.
+	const onclick = ({ target }: MouseEvent) => {
+		if (target instanceof Element && target.closest('a')?.href === page.url.href) void followHash();
+	};
+
 	let top: HTMLDivElement | undefined = $state();
 	let question: HTMLElement | undefined = $state();
 	let hero: HTMLElement | undefined = $state();
@@ -102,7 +107,7 @@
 	});
 </script>
 
-<svelte:window onhashchange={() => void followHash()} />
+<svelte:window onhashchange={() => void followHash()} {onclick} />
 
 <div
 	class="top"

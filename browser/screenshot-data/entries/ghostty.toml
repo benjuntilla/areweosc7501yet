@@ -4,7 +4,7 @@ repo = "ghostty-org/ghostty"
 role = "terminal"
 category = "emulators"
 spec_revision = "0.4"
-note = "libghostty-vt parses reports, but the app drops them."
+note = "See [kitty](/#kitty)."
 last_checked_date = 2026-10-24
 history = []
 
