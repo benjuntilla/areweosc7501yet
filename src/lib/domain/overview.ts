@@ -26,6 +26,8 @@ export interface Chip {
 	readonly name: string;
 	readonly url: string;
 	readonly urlLabel: string;
+	/** Its own page. Only featured entries have one. */
+	readonly page: string | undefined;
 	readonly state: State;
 	readonly sentence: string;
 	readonly note: string;
@@ -58,6 +60,7 @@ const toChip = (e: SiteEntry): Chip => ({
 	name: e.name,
 	url: e.url,
 	urlLabel: new URL(e.url).host === 'github.com' ? 'GitHub' : 'Website',
+	page: e.featured ? `/projects/${e.slug}` : undefined,
 	state: e.state,
 	sentence: e.sentence,
 	note: marked.parseInline(e.note ?? '', { async: false }),

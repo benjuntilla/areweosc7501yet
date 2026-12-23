@@ -117,6 +117,9 @@
 		{/if}
 		<div class="links">
 			<a href={chip.url}>{chip.urlLabel}</a>
+			{#if chip.page}
+				<a href={chip.page}>Details</a>
+			{/if}
 		</div>
 	</div>
 </li>

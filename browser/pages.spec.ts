@@ -2,10 +2,14 @@ import { globSync } from 'node:fs';
 import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const pages = globSync('**/*.html', { cwd: 'build' }).map((file) => {
-	const name = file.replace(/\.html$/u, '');
-	return { name, path: name === 'index' ? '/' : `/${name}` };
-});
+// The project pages share one layout, so kitty's stands for all of them.
+const pages = globSync('**/*.html', { cwd: 'build' })
+	.map((file) => file.replace(/\.html$/u, ''))
+	.filter((path) => !path.startsWith('projects/') || path === 'projects/kitty')
+	.map((path) => ({
+		name: path.replace('/', '-'),
+		path: path === 'index' ? '/' : `/${path}`
+	}));
 
 for (const { name, path } of pages) {
 	for (const colorScheme of ['light', 'dark'] as const) {
@@ -33,7 +37,9 @@ for (const [percent, standard] of [
 	[125, 20],
 	[200, 32]
 ] as const) {
-	for (const { name, path } of pages.filter((p) => ['index', 'changes'].includes(p.name))) {
+	for (const { name, path } of pages.filter((p) =>
+		['index', 'changes', 'projects-kitty'].includes(p.name)
+	)) {
 		test(`${name} fits at ${percent}% text`, async ({ page }) => {
 			const session = await page.context().newCDPSession(page);
 			await session.send('Page.setFontSizes', { fontSizes: { standard } });
