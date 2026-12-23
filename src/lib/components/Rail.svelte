@@ -238,6 +238,9 @@
 					rail-travel linear both,
 					rail-drift var(--motion-rail-drift-duration) linear infinite;
 				animation-timeline: scroll(root), auto;
+
+				/* At least two screens of scrolling, so the colors don't jump on a page that barely scrolls. */
+				animation-range-end: max(100%, 200vb), normal;
 			}
 		}
 	}
