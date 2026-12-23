@@ -85,7 +85,7 @@
 			Print the sequence with a state and, if you want, a message in base64. This shell script is
 			based on <a href="{spec}#a-shell-function">the spec’s example</a>.
 		</p>
-		<CodeCard label="any shell" code={data.snippet} html={data.html} />
+		<CodeCard label="sh, bash, or zsh" code={data.snippet} html={data.html} />
 		<p>
 			Report <StateWord state="done" /> or <StateWord state="error" /> right before your program exits,
 			and <StateWord state="idle" /> if the user cancels it. Each report replaces the last one, so repeat
