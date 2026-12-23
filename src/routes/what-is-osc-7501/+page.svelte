@@ -77,9 +77,8 @@
 			say how to turn it on.
 		</p>
 		<p>
-			If you use a multiplexer such as <a href="/projects/tmux">tmux</a> or
-			<a href="/projects/zellij">zellij</a>, it needs support too, because the reports go through
-			it.
+			If you use <a href="/#multiplexers">a multiplexer</a> such as tmux or zellij, it needs support too,
+			because the reports go through it.
 		</p>
 	</section>
 
