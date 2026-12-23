@@ -125,7 +125,7 @@ export const formatDay = (date: DateTime.Utc): string =>
 		locale: 'en-US',
 		month: 'short',
 		day: 'numeric'
-	});
+	}).replace(' ', '\u00A0');
 
 /** The popover sentence, written from the current state and its history block. */
 export const sentenceOf = (e: Entry): string =>

@@ -216,11 +216,6 @@
 		position-area: block-start span-all;
 	}
 
-	.status,
-	.note {
-		text-wrap: balance;
-	}
-
 	.status {
 		color: var(--popover-status);
 	}

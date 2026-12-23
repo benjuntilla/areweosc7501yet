@@ -170,28 +170,28 @@ const one = (b: HistoryBlock, over: Partial<SlugEntry> = {}) =>
 
 describe('popover sentence', () => {
 	it.each([
-		[block('2026-10-08', 'done', 'https://x', 'v2.1.295'), 'Shipped in v2.1.295 on Oct 8.'],
+		[block('2026-10-08', 'done', 'https://x', 'v2.1.295'), 'Shipped in v2.1.295 on Oct\u00A08.'],
 		[
 			block('2026-10-12', 'working', 'https://github.com/o/x/pull/13994'),
-			'PR #13994 has been open since Oct 12.'
+			'PR #13994 has been open since Oct\u00A012.'
 		],
 		[
 			block('2026-10-13', 'working', 'https://github.com/o/x/commit/0e1b7f4'),
-			'Merged on Oct 13, not in a release yet.'
+			'Merged on Oct\u00A013, not in a release yet.'
 		],
-		[block('2026-10-07T18:03:00Z', 'working', 'https://x.com/post'), 'Announced on Oct 7.'],
+		[block('2026-10-07T18:03:00Z', 'working', 'https://x.com/post'), 'Announced on Oct\u00A07.'],
 		[
 			block('2026-10-13', 'error', 'https://github.com/o/x/issues/5'),
-			'The maintainer closed the request on Oct 13 without adding support.'
+			'The maintainer closed the request on Oct\u00A013 without adding support.'
 		],
 		[
 			block('2026-10-10', 'idle', 'https://github.com/o/x/issues/7'),
-			'No code yet. The request has been open since Oct 10.'
+			'No code yet. The request has been open since Oct\u00A010.'
 		],
 		[block('2026-10-10', 'idle', 'https://example.com/docs'), 'No code yet.'],
 		[
 			block('2026-10-09', 'blocked', 'https://github.com/o/x/pull/9'),
-			'The implementation PR was closed on Oct 9 without merging.'
+			'The implementation PR was closed on Oct\u00A09 without merging.'
 		]
 	])('%o', (b, sentence) => {
 		expect(one(b)).toBe(sentence);
@@ -202,7 +202,7 @@ describe('popover sentence', () => {
 		const { repo: _repo, ...offGithub } = entry({ url: 'https://docs' });
 		expect(
 			sentenceOf({ ...offGithub, history: [block('2026-10-06', 'done', 'https://docs')] })
-		).toBe('In its official docs since Oct 6.');
+		).toBe('In its official docs since Oct\u00A06.');
 	});
 
 	it('dates an open PR or request from when its source was first cited', () => {
@@ -212,12 +212,12 @@ describe('popover sentence', () => {
 			sentenceOf(
 				entry({ history: [block('2026-10-12', 'working', pr), block('2026-10-20', 'working', pr)] })
 			)
-		).toBe('PR #7 has been open since Oct 12.');
+		).toBe('PR #7 has been open since Oct\u00A012.');
 		expect(
 			sentenceOf(
 				entry({ history: [block('2026-10-10', 'idle', issue), block('2026-10-18', 'idle', issue)] })
 			)
-		).toBe('No code yet. The request has been open since Oct 10.');
+		).toBe('No code yet. The request has been open since Oct\u00A010.');
 	});
 
 	it('dates closed, errored, docs and announced states from the start of their run', () => {
@@ -225,19 +225,19 @@ describe('popover sentence', () => {
 			sentenceOf(
 				entry({ history: later(block('2026-10-13', 'error', 'https://github.com/o/x/issues/5')) })
 			)
-		).toBe('The maintainer closed the request on Oct 13 without adding support.');
+		).toBe('The maintainer closed the request on Oct\u00A013 without adding support.');
 		expect(
 			sentenceOf(
 				entry({ history: later(block('2026-10-09', 'blocked', 'https://github.com/o/x/pull/9')) })
 			)
-		).toBe('The implementation PR was closed on Oct 9 without merging.');
+		).toBe('The implementation PR was closed on Oct\u00A09 without merging.');
 		expect(
 			sentenceOf(entry({ history: later(block('2026-10-07', 'working', 'https://x.com/post')) }))
-		).toBe('Announced on Oct 7.');
+		).toBe('Announced on Oct\u00A07.');
 		const { repo: _repo, ...offGithub } = entry({ url: 'https://docs' });
 		expect(
 			sentenceOf({ ...offGithub, history: later(block('2026-10-06', 'done', 'https://docs')) })
-		).toBe('In its official docs since Oct 6.');
+		).toBe('In its official docs since Oct\u00A06.');
 	});
 
 	it('says no code yet with no history', () => {
