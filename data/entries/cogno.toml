@@ -4,6 +4,7 @@ repo = "biberklatsche/Cogno"
 role = "terminal"
 category = "emulators"
 spec_revision = "0.4"
+last_checked_date = 2026-12-23
 
 [github]
 popular = false
@@ -22,3 +23,9 @@ source = "https://github.com/biberklatsche/Cogno/pull/190"
 date = 2026-12-10T07:17:35Z
 state = "working"
 source = "https://github.com/biberklatsche/Cogno/commit/6ca5f73984db16ade1c4f98ed64b5a064ac7f698"
+
+[[history]]
+date = 2026-12-21
+state = "done"
+source = "https://cogno.rocks/docs/changes/#050"
+version = "v0.5.0"
