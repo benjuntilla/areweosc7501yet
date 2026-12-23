@@ -163,10 +163,6 @@ export const refresh = (owner: string, name: string, prefix?: string) =>
 		return { popular: stargazers_count >= featuredStars, stable };
 	});
 
-/** A note's relative links as full links to the site, since GitHub would resolve them against itself. */
-const withFullLinks = (note: string) =>
-	note.replaceAll(/\]\(([^)\s]+)/gu, (_, url: string) => `](${new URL(url, siteUrl).href}`);
-
 /** Refreshes `[github]` and walks the history forward as far as the evidence goes. */
 export const checkEntry = (entry: SlugEntry, now: DateTime.Utc, lastRun: DateTime.Utc) =>
 	Effect.gen(function* () {
@@ -190,7 +186,7 @@ export const checkEntry = (entry: SlugEntry, now: DateTime.Utc, lastRun: DateTim
 		}
 		if (entry.note !== undefined && changes.some((c) => c.from !== c.to)) {
 			notes.push(
-				`${entry.slug} has a new state. Make sure its note is still true: ${withFullLinks(entry.note)}`
+				`${entry.slug} has a new state. Make sure [its note](${siteUrl.origin}/#${entry.slug}) is still true.`
 			);
 		}
 		const updated = { ...entry, github: { popular }, history };
