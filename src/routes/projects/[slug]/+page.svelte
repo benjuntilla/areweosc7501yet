@@ -119,15 +119,6 @@
 
 	/* Phones with enlarged text: the source goes below its date and state. */
 	@media (width < 20em) {
-		/* Hidden from view only, so screen readers keep the column headers. */
-		thead {
-			position: absolute;
-			inline-size: var(--visually-hidden-size);
-			block-size: var(--visually-hidden-size);
-			overflow: hidden;
-			clip-path: inset(50%);
-		}
-
 		tbody tr {
 			display: flex;
 			flex-wrap: wrap;
@@ -146,6 +137,14 @@
 
 		.source {
 			flex-basis: 100%;
+		}
+
+		/* Screen readers still read the headers. Their width is limited so they can't make the page scroll sideways. */
+		thead {
+			position: absolute;
+			inline-size: var(--visually-hidden-size);
+			overflow: hidden;
+			clip-path: inset(50%);
 		}
 	}
 </style>
