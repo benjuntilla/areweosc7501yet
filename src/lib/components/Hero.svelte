@@ -16,11 +16,12 @@
 	</div>
 	<p>
 		OSC 7501, the Program Status Protocol, is a new standard to let programs communicate status to
-		your terminal, whether they’re working, waiting on you, done, or failed. Learn more from <a
-			href="https://mitchellh.com/writing/program-status-osc7501"
+		your terminal, whether they’re working, waiting on you, done, or failed. See <a
+			href="/what-is-osc-7501"
 		>
-			Mitchell’s announcement
-		</a>
+			how it works
+		</a>, or read
+		<a href="https://mitchellh.com/writing/program-status-osc7501"> Mitchell’s announcement </a>
 		and <a href="https://www.superlogical.com/rex/docs/build/program-status">the spec</a>.
 	</p>
 </section>
