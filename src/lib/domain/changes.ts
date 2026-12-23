@@ -23,9 +23,7 @@ export interface Week {
 }
 
 /** A short name for the source: the version it shipped in, the PR or issue, the commit, or the kind of page. */
-export const shortSourceLabel = (
-	r: Pick<ChangeRow, 'name' | 'to' | 'source' | 'version'>
-): string => {
+export const sourceLabel = (r: Pick<ChangeRow, 'name' | 'to' | 'source' | 'version'>): string => {
 	const { hostname, pathname } = new URL(r.source);
 	const item = Option.getOrUndefined(Schema.decodeUnknownOption(GitHubItemPath)(pathname));
 	const host = Str.replace(/^www\./u, '')(hostname);
@@ -54,7 +52,7 @@ const entryRow = (r: ChangeRow): ChangesRow => ({
 	state: r.to,
 	change: r.from === undefined ? `added as ${r.to}` : `${r.from} → ${r.to}`,
 	source: r.source,
-	sourceLabel: shortSourceLabel(r)
+	sourceLabel: sourceLabel(r)
 });
 
 const specRow = (s: Site['spec']['revisions'][number], i: number): ChangesRow => {

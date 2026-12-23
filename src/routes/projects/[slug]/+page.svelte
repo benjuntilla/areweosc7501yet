@@ -13,8 +13,8 @@
 
 	// A link to /projects/kitty#ghostty opens Ghostty's popover.
 	afterNavigate(() => {
-		const id = `popover-${decodeURIComponent(page.url.hash.slice(1))}`;
-		document.querySelector<HTMLElement>(`#${CSS.escape(id)}`)?.showPopover();
+		const hash = CSS.escape(page.url.hash.slice(1));
+		document.querySelector<HTMLElement>(`#popover-${hash}`)?.showPopover();
 	});
 </script>
 

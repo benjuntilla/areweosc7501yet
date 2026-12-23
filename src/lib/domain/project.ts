@@ -1,5 +1,5 @@
 import { Array, DateTime, Match } from 'effect';
-import { shortSourceLabel } from './changes.ts';
+import { sourceLabel } from './changes.ts';
 import { unscoredCategories, utcDay } from './derive.ts';
 import { type Chip, overview } from './overview.ts';
 import type { Role, State } from './schema.ts';
@@ -37,17 +37,16 @@ const answerOf = (state: State): string =>
 /** The projects with a page of their own: the featured ones. */
 export const projects = (site: Site): ReadonlyArray<Project> => {
 	const histories = new Map(Array.map(site.entries, (e) => [e.slug, e.history]));
-	const roles = overview(site);
-	const slugs = roles.flatMap((r) => r.categories.flatMap((c) => c.featured.map((f) => f.slug)));
-	// On these pages, a note's link to a project with a page goes there, not to its popover on the overview.
+	const paged = site.entries.filter((e) => e.featured);
+	// A note's link to a project with a page goes to that page, not to its popover on the overview.
 	const linkPages = (chip: Chip): Chip => ({
 		...chip,
-		note: slugs.reduce(
-			(note, slug) => note.replaceAll(`href="/#${slug}"`, `href="/projects/${slug}"`),
+		note: paged.reduce(
+			(note, { slug }) => note.replaceAll(`href="/#${slug}"`, `href="/projects/${slug}"`),
 			chip.note
 		)
 	});
-	return Array.flatMap(roles, ({ role, categories }) =>
+	return Array.flatMap(overview(site), ({ role, categories }) =>
 		Array.flatMap(categories, ({ id, name, featured }) => {
 			const chips = Array.map(featured, linkPages);
 			return Array.map(chips, (chip) => ({
@@ -61,7 +60,7 @@ export const projects = (site: Site): ReadonlyArray<Project> => {
 					date: DateTime.formatUtc(b.date, { locale: 'en-US', dateStyle: 'medium' }),
 					state: b.state,
 					source: b.source,
-					sourceLabel: shortSourceLabel({
+					sourceLabel: sourceLabel({
 						name: chip.name,
 						to: b.state,
 						source: b.source,
