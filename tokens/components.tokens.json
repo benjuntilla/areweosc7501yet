@@ -349,10 +349,6 @@
 		"links-gap": {
 			"$type": "dimension",
 			"$value": "{space.8}"
-		},
-		"links-margin": {
-			"$type": "dimension",
-			"$value": "{space.2}"
 		}
 	},
 	"error-card": {

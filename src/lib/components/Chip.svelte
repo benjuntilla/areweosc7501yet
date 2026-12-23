@@ -226,10 +226,8 @@
 	.links {
 		display: flex;
 		justify-content: space-between;
-		padding-block-start: var(--popover-links-gap);
-		margin-block-start: var(--popover-links-margin);
+		margin-block-start: var(--popover-links-gap);
 		color: var(--popover-links);
-		border-block-start: var(--content-divider-width) solid var(--content-divider);
 	}
 
 	.popover a {
