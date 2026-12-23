@@ -101,7 +101,7 @@
 			<p class="note">Note: {chip.note}</p>
 		{/if}
 		<div class="links">
-			<a href={chip.url}>{new URL(chip.url).host === 'github.com' ? 'GitHub' : 'Website'}</a>
+			<a href={chip.url}>{chip.urlLabel}</a>
 		</div>
 	</div>
 </li>

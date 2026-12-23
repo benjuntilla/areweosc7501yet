@@ -24,6 +24,7 @@ export interface Chip {
 	readonly slug: string;
 	readonly name: string;
 	readonly url: string;
+	readonly urlLabel: string;
 	readonly state: State;
 	readonly sentence: string;
 	readonly note: string | undefined;
@@ -55,6 +56,7 @@ const toChip = (e: SiteEntry): Chip => ({
 	slug: e.slug,
 	name: e.name,
 	url: e.url,
+	urlLabel: new URL(e.url).host === 'github.com' ? 'GitHub' : 'Website',
 	state: e.state,
 	sentence: e.sentence,
 	note: e.note,
