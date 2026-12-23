@@ -1,6 +1,7 @@
 <script lang="ts">
 	import CodeCard from '#lib/components/CodeCard.svelte';
 	import Head from '#lib/components/Head.svelte';
+	import StateGlyph from '#lib/components/StateGlyph.svelte';
 	import StateWord from '#lib/components/StateWord.svelte';
 	import { whatIsSections } from '#lib/toc.ts';
 	import type { PageProps } from './$types';
@@ -8,6 +9,13 @@
 	let { data }: PageProps = $props();
 
 	const [states, use, add, others] = whatIsSections;
+	const meanings = [
+		['idle', 'Waiting for your next instruction'],
+		['working', 'Running, with a percentage if the program knows it'],
+		['blocked', 'Stuck until you approve something, answer a question, or log in'],
+		['done', 'Finished, and you haven’t seen the result yet'],
+		['error', 'Failed and stopped']
+	] as const;
 	const spec = 'https://www.superlogical.com/rex/docs/build/program-status';
 </script>
 
@@ -34,32 +42,21 @@
 
 	<section aria-labelledby={states.id}>
 		<h2 class="type-h2" id={states.id}>{states.label}</h2>
-		<p>Every report from a program has one of five states.</p>
+		<p>
+			Every report from a program has one of five states. This site uses the same words for
+			something else, <a href="/methodology">how far along a project’s support is</a>.
+		</p>
 		<table class="type-small">
 			<thead>
 				<tr><th scope="col">State</th><th scope="col">Meaning</th></tr>
 			</thead>
 			<tbody>
-				<tr>
-					<th scope="row"><StateWord state="idle" /></th>
-					<td>Waiting for your next instruction</td>
-				</tr>
-				<tr>
-					<th scope="row"><StateWord state="working" /></th>
-					<td>Running, with a percentage if the program knows it</td>
-				</tr>
-				<tr>
-					<th scope="row"><StateWord state="blocked" /></th>
-					<td>Stuck until you approve something, answer a question, or log in</td>
-				</tr>
-				<tr>
-					<th scope="row"><StateWord state="done" /></th>
-					<td>Finished, and you haven’t seen the result yet</td>
-				</tr>
-				<tr>
-					<th scope="row"><StateWord state="error" /></th>
-					<td>Failed and stopped</td>
-				</tr>
+				{#each meanings as [state, meaning] (state)}
+					<tr>
+						<th scope="row"><span class="state"><StateGlyph {state} />{state}</span></th>
+						<td>{meaning}</td>
+					</tr>
+				{/each}
 			</tbody>
 		</table>
 		<p>
@@ -119,7 +116,7 @@
 				</tr>
 				<tr>
 					<th scope="row">OSC 133, shell integration</th>
-					<td>Say what a command is doing, only when it starts and ends</td>
+					<td>Say what a command is doing between its start and its end</td>
 				</tr>
 				<tr>
 					<th scope="row">OSC 0 and 2, window title</th>
@@ -129,3 +126,11 @@
 		</table>
 	</section>
 </article>
+
+<style>
+	.state {
+		display: flex;
+		gap: var(--table-cell-gap);
+		align-items: center;
+	}
+</style>
