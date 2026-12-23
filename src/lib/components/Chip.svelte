@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { goto } from '$app/navigation';
 	import { hoverIntent } from '#lib/client/popover.ts';
 	import type { Chip } from '#lib/domain/overview.ts';
 	import MiddleEllipsis from './MiddleEllipsis.svelte';
@@ -20,6 +21,9 @@
 
 	const ontoggle = (event: ToggleEvent) => {
 		open = event.newState === 'open';
+		// A link to the hash that's already in the address does nothing, so a closed popover leaves none.
+		if (!open && location.hash === `#${chip.slug}`)
+			void goto(location.pathname + location.search, { replace: true, reset: false });
 	};
 
 	// Keyboard focus opens the popover; Enter or Space moves into it.

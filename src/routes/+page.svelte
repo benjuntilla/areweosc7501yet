@@ -40,13 +40,6 @@
 
 	afterNavigate(() => void followHash());
 
-	// SvelteKit doesn't navigate for a link to the current hash. It cancels a plain click on one, but
-	// not a click that opens a new tab.
-	const onclick = ({ target, defaultPrevented }: MouseEvent) => {
-		if (!defaultPrevented || !(target instanceof Element)) return;
-		if (target.closest('a')?.href === page.url.href) void followHash();
-	};
-
 	let top: HTMLDivElement | undefined = $state();
 	let question: HTMLElement | undefined = $state();
 	let hero: HTMLElement | undefined = $state();
@@ -109,7 +102,7 @@
 	});
 </script>
 
-<svelte:window onhashchange={() => void followHash()} {onclick} />
+<svelte:window onhashchange={() => void followHash()} />
 
 <div
 	class="top"

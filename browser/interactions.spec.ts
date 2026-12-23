@@ -27,12 +27,13 @@ test('a deep link unfolds the tail and opens the chip’s popover', async ({ pag
 	await expect(page.getByRole('dialog', { name: 'cherry' })).toBeVisible();
 });
 
-test('a link to the hash already in the address bar opens its popover', async ({ page }) => {
+test('closing a popover clears its hash, so a link to it opens it again', async ({ page }) => {
 	await page.goto('/#kitty', { waitUntil: 'networkidle' });
 	const kitty = page.getByRole('dialog', { name: 'kitty' });
 	await expect(kitty).toBeVisible();
 	await page.keyboard.press('Escape');
 	await expect(kitty).toBeHidden();
+	await expect(page).toHaveURL('/');
 	await page.getByRole('button', { name: /^Ghostty,/u }).click();
 	const ghostty = page.getByRole('dialog', { name: 'Ghostty' });
 	await ghostty.getByRole('link', { name: 'kitty' }).click();
