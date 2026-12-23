@@ -58,15 +58,36 @@ test('a chip’s popover opens on keyboard focus and on hover, and Esc closes it
 	await expect(popover).toBeVisible();
 });
 
+test('a click on a chip puts it in the address and keeps its popover open', async ({
+	page,
+	isMobile
+}) => {
+	test.skip(isMobile, 'Phones have no pointer to move away.');
+	await page.goto('/', { waitUntil: 'networkidle' });
+	const kitty = page.getByRole('dialog', { name: 'kitty' });
+	await page.getByRole('button', { name: /^kitty,/u }).click();
+	await expect(page).toHaveURL('/#kitty');
+	await page.getByRole('button', { name: /^Ghostty,/u }).hover();
+	// Longer than a hover takes to open or close a popover.
+	await page.waitForTimeout(600);
+	await expect(kitty).toBeVisible();
+	await expect(page.getByRole('dialog', { name: 'Ghostty' })).toBeHidden();
+	await page.keyboard.press('Escape');
+	await expect(kitty).toBeHidden();
+	await expect(page).toHaveURL('/');
+});
+
 test('a tap opens a chip’s popover, and a second tap closes it', async ({ page, isMobile }) => {
 	test.skip(!isMobile, 'Desktop opens popovers on hover.');
-	await page.goto('/');
+	await page.goto('/', { waitUntil: 'networkidle' });
 	const chip = page.getByRole('button', { name: /^kitty,/u });
 	const popover = page.getByRole('dialog', { name: 'kitty' });
 	await chip.tap();
 	await expect(popover).toBeVisible();
+	await expect(page).toHaveURL('/#kitty');
 	await chip.tap();
 	await expect(popover).toBeHidden();
+	await expect(page).toHaveURL('/');
 });
 
 test('the rail links to each side’s list, from the overview and from another page', async ({

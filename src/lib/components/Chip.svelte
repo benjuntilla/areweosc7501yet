@@ -28,6 +28,12 @@
 			void goto(location.pathname + location.search, { replace: true, reset: false });
 	};
 
+	// The hash keeps the popover open when the pointer leaves, and makes the address a link to it.
+	const pin = () => {
+		popover?.showPopover();
+		void goto(`#${chip.slug}`, { replace: true, reset: false });
+	};
+
 	// Keyboard focus opens the popover; Enter or Space moves into it.
 	const onfocus = () => {
 		if (button?.matches(':focus-visible')) popover?.showPopover();
@@ -36,18 +42,21 @@
 	const onkeydown = (event: KeyboardEvent) => {
 		if (event.key !== 'Enter' && event.key !== ' ') return;
 		event.preventDefault();
-		popover?.showPopover();
+		pin();
 		popover?.querySelector('a')?.focus();
 	};
 
-	// A mouse click on an open popover keeps it open; touch toggles it natively. The pointer type
-	// comes from the press, because iOS Safari reports a tap's click as a mouse click. A click with
-	// no press, as from a screen reader, toggles.
+	// A click pins the popover. A second one keeps it open with a mouse, and closes it with touch. The
+	// pointer type comes from the press, because iOS Safari reports a tap's click as a mouse click. A
+	// click with no press, as from a screen reader, works like touch.
 	let pointerType = '';
 
 	const onclick = (event: MouseEvent) => {
-		if (pointerType === 'mouse' && open) event.preventDefault();
+		const closes = pointerType !== 'mouse' && popover?.matches(':popover-open');
 		pointerType = '';
+		if (closes) return;
+		event.preventDefault();
+		pin();
 	};
 
 	// Tabbing past the chip and its popover closes it.

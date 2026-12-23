@@ -20,6 +20,8 @@
 	// A link to /#kitty unfolds kitty's tail, scrolls to the chip, flashes it and opens its popover.
 	const followHash = async () => {
 		const hash = decodeURIComponent(page.url.hash.slice(1));
+		// A click on a chip opens its popover itself, with no need to scroll to it.
+		if (document.querySelector(`#popover-${CSS.escape(hash)}:popover-open`)) return;
 		const all = /^(.*)-all$/u.exec(hash)?.[1];
 		if (all !== undefined) {
 			expanded[all] = true;
