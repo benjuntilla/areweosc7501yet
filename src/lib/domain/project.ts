@@ -21,7 +21,7 @@ export interface Project extends Chip {
 	/** The rest of the popover's sentence, after the answer. */
 	readonly detail: string;
 	readonly history: ReadonlyArray<HistoryRow>;
-	readonly category: { readonly id: string; readonly name: string };
+	readonly category: string;
 	/** The other featured projects in its category. */
 	readonly others: ReadonlyArray<Chip>;
 }
@@ -67,7 +67,7 @@ export const projects = (site: Site): ReadonlyArray<Project> => {
 						version: b.version
 					})
 				})),
-				category: { id, name },
+				category: name,
 				others: Array.filter(chips, (c) => c.slug !== chip.slug)
 			}));
 		})

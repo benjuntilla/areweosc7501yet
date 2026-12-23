@@ -79,9 +79,7 @@
 
 	{#if project.others.length > 0}
 		<section aria-labelledby="others">
-			<h2 class="type-h2" id="others">
-				Other <a href="/#{project.category.id}">{project.category.name}</a>
-			</h2>
+			<h2 class="type-h2" id="others">Other {project.category}</h2>
 			<ul class="others">
 				{#each project.others as chip (chip.slug)}
 					<Chip {chip} />
