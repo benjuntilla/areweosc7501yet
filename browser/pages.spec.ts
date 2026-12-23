@@ -1,15 +1,16 @@
 import { globSync } from 'node:fs';
+import { join, parse } from 'node:path';
 import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 // The project pages share one layout, so kitty's stands for all of them.
-const pages = globSync('**/*.html', { cwd: 'build' })
-	.map((file) => file.replace(/\.html$/u, ''))
-	.filter((path) => !path.startsWith('projects/') || path === 'projects/kitty')
-	.map((path) => ({
-		name: path.replace('/', '-'),
-		path: path === 'index' ? '/' : `/${path}`
-	}));
+const pages = globSync('{*,projects/kitty}.html', { cwd: 'build' }).map((file) => {
+	const { dir, name } = parse(file);
+	return {
+		name: dir === '' ? name : `${dir}-${name}`,
+		path: name === 'index' ? '/' : `/${join(dir, name)}`
+	};
+});
 
 for (const { name, path } of pages) {
 	for (const colorScheme of ['light', 'dark'] as const) {
