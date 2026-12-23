@@ -37,9 +37,20 @@ const answerOf = (state: State): string =>
 /** The projects with a page of their own: the featured ones. */
 export const projects = (site: Site): ReadonlyArray<Project> => {
 	const histories = new Map(Array.map(site.entries, (e) => [e.slug, e.history]));
-	return Array.flatMap(overview(site), ({ role, categories }) =>
-		Array.flatMap(categories, ({ id, name, featured }) =>
-			Array.map(featured, (chip) => ({
+	const roles = overview(site);
+	const slugs = roles.flatMap((r) => r.categories.flatMap((c) => c.featured.map((f) => f.slug)));
+	// On these pages, a note's link to a project with a page goes there, not to its popover on the overview.
+	const linkPages = (chip: Chip): Chip => ({
+		...chip,
+		note: slugs.reduce(
+			(note, slug) => note.replaceAll(`href="/#${slug}"`, `href="/projects/${slug}"`),
+			chip.note
+		)
+	});
+	return Array.flatMap(roles, ({ role, categories }) =>
+		Array.flatMap(categories, ({ id, name, featured }) => {
+			const chips = Array.map(featured, linkPages);
+			return Array.map(chips, (chip) => ({
 				...chip,
 				role,
 				direct: !Array.contains(unscoredCategories, id),
@@ -58,8 +69,8 @@ export const projects = (site: Site): ReadonlyArray<Project> => {
 					})
 				})),
 				category: { id, name },
-				others: Array.filter(featured, (c) => c.slug !== chip.slug)
-			}))
-		)
+				others: Array.filter(chips, (c) => c.slug !== chip.slug)
+			}));
+		})
 	);
 };

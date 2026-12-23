@@ -22,4 +22,21 @@ describe('projects', () => {
 			expect(days).toEqual(days.toSorted().toReversed());
 		})
 	);
+
+	it.effect('links a note to the pages of the projects that have one', () =>
+		Effect.gen(function* () {
+			const note = 'note = "[kitty](/#kitty) and [small](/#small)"';
+			const files = {
+				'/data/entries/kitty.toml': kittyToml(),
+				'/data/entries/other.toml': kittyToml()
+					.replace('"kitty"', '"other"')
+					.replace('[github]', `${note}\n\n[github]`),
+				'/data/entries/small.toml': kittyToml().replace('popular = true', 'popular = false')
+			};
+			const [kitty, other] = projects(buildSite(yield* loadData(files, specToml, checkerToml)));
+			const linked = '<a href="/projects/kitty">kitty</a> and <a href="/#small">small</a>';
+			expect(other?.note).toBe(linked);
+			expect(kitty?.others[0]?.note).toBe(linked);
+		})
+	);
 });
