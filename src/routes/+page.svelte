@@ -40,9 +40,11 @@
 
 	afterNavigate(() => void followHash());
 
-	// A link to the hash already in the address bar doesn't navigate.
-	const onclick = ({ target }: MouseEvent) => {
-		if (target instanceof Element && target.closest('a')?.href === page.url.href) void followHash();
+	// SvelteKit doesn't navigate for a link to the current hash. It cancels a plain click on one, but
+	// not a click that opens a new tab.
+	const onclick = ({ target, defaultPrevented }: MouseEvent) => {
+		if (!defaultPrevented || !(target instanceof Element)) return;
+		if (target.closest('a')?.href === page.url.href) void followHash();
 	};
 
 	let top: HTMLDivElement | undefined = $state();
