@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
+	import { navigating } from '$app/state';
 	import { hoverIntent } from '#lib/client/popover.ts';
 	import type { Chip } from '#lib/domain/overview.ts';
 	import MiddleEllipsis from './MiddleEllipsis.svelte';
@@ -22,7 +23,8 @@
 	const ontoggle = (event: ToggleEvent) => {
 		open = event.newState === 'open';
 		// A link to the hash that's already in the address does nothing, so a closed popover leaves none.
-		if (!open && location.hash === `#${chip.slug}`)
+		// While another page loads, the hash stays, because goto would cancel that navigation.
+		if (!open && !navigating.to && location.hash === `#${chip.slug}`)
 			void goto(location.pathname + location.search, { replace: true, reset: false });
 	};
 
