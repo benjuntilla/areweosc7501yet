@@ -27,16 +27,16 @@ test('a deep link unfolds the tail and opens the chip’s popover', async ({ pag
 	await expect(page.getByRole('dialog', { name: 'cherry' })).toBeVisible();
 });
 
-test('a link in a note opens the other project’s popover every time', async ({ page }) => {
-	await page.goto('/', { waitUntil: 'networkidle' });
-	for (let i = 0; i < 2; i++) {
-		await page.getByRole('button', { name: /^Ghostty,/u }).press('Enter');
-		await page
-			.getByRole('dialog', { name: 'Ghostty' })
-			.getByRole('link', { name: 'kitty' })
-			.click();
-		await expect(page.getByRole('dialog', { name: 'kitty' })).toBeVisible();
-	}
+test('a link to the hash already in the address bar opens its popover', async ({ page }) => {
+	await page.goto('/#kitty', { waitUntil: 'networkidle' });
+	const kitty = page.getByRole('dialog', { name: 'kitty' });
+	await expect(kitty).toBeVisible();
+	await page.keyboard.press('Escape');
+	await expect(kitty).toBeHidden();
+	await page.getByRole('button', { name: /^Ghostty,/u }).click();
+	const ghostty = page.getByRole('dialog', { name: 'Ghostty' });
+	await ghostty.getByRole('link', { name: 'kitty' }).click();
+	await expect(kitty).toBeVisible();
 });
 
 test('a chip’s popover opens on keyboard focus and on hover, and Esc closes it', async ({
