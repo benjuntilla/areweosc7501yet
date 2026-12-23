@@ -5,7 +5,6 @@ import { Array, DateTime, Effect, Option } from 'effect';
 import { markdownTable } from 'markdown-table';
 import { sameRepo } from '../../src/lib/domain/formats.ts';
 import type { SlugEntry } from '../../src/lib/domain/load.ts';
-import { siteUrl } from '../../src/lib/meta.ts';
 import { type Checked, followable } from './check.ts';
 
 const queries = ['"OSC 7501"', '"Program Status Protocol"'];
@@ -113,7 +112,5 @@ export const body = (
 	].join('\n\n');
 	// GitHub adds a "mentioned this" event to each issue or PR that a PR body links to.
 	// redirect.github.com links don't add one, which is why Dependabot uses them.
-	return text
-		.replaceAll('https://github.com/', 'https://redirect.github.com/')
-		.replaceAll('](/', `](${siteUrl.origin}/`);
+	return text.replaceAll('https://github.com/', 'https://redirect.github.com/');
 };

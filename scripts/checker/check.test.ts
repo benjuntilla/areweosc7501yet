@@ -205,6 +205,21 @@ describe('checkEntry', () => {
 		})
 	);
 
+	it.effect("uses full links in a changed entry's note", () =>
+		Effect.gen(function* () {
+			const e = yield* entry({
+				repo: 'kovidgoyal/kitty',
+				history: [block('working', 'https://github.com/kovidgoyal/kitty/pull/10657')]
+			});
+			const note =
+				'[a](/#a), [b](#b), [c](projects/c), [d](//example.com/d), [e](https://example.com/e)';
+			const r = yield* run({ ...e, note }, kitty);
+			expect(r.notes[0]).toContain(
+				'[a](https://areweosc7501yet.com/#a), [b](https://areweosc7501yet.com/#b), [c](https://areweosc7501yet.com/projects/c), [d](https://example.com/d), [e](https://example.com/e)'
+			);
+		})
+	);
+
 	it.effect('marks a request closed as not planned as error, dated from the close', () =>
 		Effect.gen(function* () {
 			const r = yield* idleTmuxClosedAs('not_planned');
