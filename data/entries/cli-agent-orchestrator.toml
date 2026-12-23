@@ -5,7 +5,7 @@ role = "terminal"
 category = "multiplexers"
 aliases = ["CAO"]
 spec_revision = "0.4"
-note = "Only reads reports from Kiro CLI and OMP."
+note = "Only reads reports from [Kiro CLI](/#kiro-cli) and [OMP](/#omp)."
 
 [[history]]
 date = 2026-11-15T20:43:47Z

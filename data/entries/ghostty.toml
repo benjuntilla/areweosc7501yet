@@ -4,7 +4,7 @@ repo = "ghostty-org/ghostty"
 role = "terminal"
 category = "emulators"
 spec_revision = "0.4"
-note = "libghostty-vt parses reports, but the app drops them. The draft PR covers Linux only."
+note = "[libghostty-vt](/#libghostty-vt) parses reports, but the app drops them. The draft PR covers Linux only."
 
 [github]
 popular = true

@@ -4,7 +4,7 @@ repo = "microsoft/vscode"
 role = "terminal"
 category = "emulators"
 spec_revision = "0.4"
-note = "Its terminal is xterm.js, but it doesn’t use the add-on for this."
+note = "Its terminal is [xterm.js](/#xterm-js), but it doesn’t use the add-on for this."
 last_checked_date = 2026-12-22
 history = []
 

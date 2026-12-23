@@ -5,7 +5,7 @@ role = "terminal"
 category = "multiplexers"
 aliases = ["hc"]
 spec_revision = "0.4"
-note = "Runs the terminals of the Herdr app."
+note = "Runs the terminals of the [Herdr app](/#herdr-app)."
 
 [[history]]
 date = 2026-10-23T16:15:24Z

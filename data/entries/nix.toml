@@ -4,7 +4,7 @@ repo = "NixOS/nix"
 role = "program"
 category = "clis"
 spec_revision = "0.4"
-note = "Determinate Nix, a Nix distribution, has its own entry."
+note = "[Determinate Nix](/#determinate-nix), a Nix distribution, has its own entry."
 
 [github]
 popular = true

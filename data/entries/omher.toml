@@ -6,7 +6,7 @@ role = "terminal"
 category = "multiplexers"
 aliases = ["Oh My Hermes desktop"]
 spec_revision = "0.4"
-note = "The desktop app from oh-my-hermes, which has its own entry."
+note = "The desktop app from [oh-my-hermes](/#oh-my-hermes), which has its own entry."
 
 [[history]]
 date = 2026-12-03T08:31:59Z

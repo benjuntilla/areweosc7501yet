@@ -5,7 +5,7 @@ role = "terminal"
 category = "multiplexers"
 is_featured = false
 spec_revision = "0.4"
-note = "Reads Claude Code’s reports"
+note = "Reads [Claude Code](/#claude-code)’s reports"
 
 [github]
 popular = true

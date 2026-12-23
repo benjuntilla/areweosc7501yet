@@ -4,7 +4,7 @@ repo = "herdrdev/herdr-app"
 role = "terminal"
 category = "multiplexers"
 spec_revision = "0.4"
-note = "The desktop app. The Herdr TUI has its own entry."
+note = "The desktop app. The [Herdr TUI](/#herdr) has its own entry."
 
 [[history]]
 date = 2026-10-23T17:14:40Z

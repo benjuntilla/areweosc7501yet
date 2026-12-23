@@ -6,7 +6,7 @@ role = "program"
 category = "coding-agents"
 aliases = ["OMH"]
 spec_revision = "0.4"
-note = "On by default only in the Herdr app. Set OMH_TUI_PROGRAM_STATUS=1 to turn it on in other terminals."
+note = "On by default only in the [Herdr app](/#herdr-app). Set OMH_TUI_PROGRAM_STATUS=1 to turn it on in other terminals."
 
 [[history]]
 date = 2026-12-10T05:58:12Z

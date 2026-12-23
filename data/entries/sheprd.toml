@@ -5,7 +5,7 @@ role = "terminal"
 category = "multiplexers"
 aliases = ["Shepherd", "Herdr UI"]
 spec_revision = "0.4"
-note = "Only in Herdr 2 (herdr-core) and tmux terminals. Choose one in Settings → Tabs → Terminal backend."
+note = "Only in Herdr 2 ([herdr-core](/#herdr-core)) and [tmux](/#tmux) terminals. Choose one in Settings → Tabs → Terminal backend."
 
 [[history]]
 date = 2026-10-30T04:25:02Z

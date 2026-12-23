@@ -4,7 +4,7 @@ repo = "charmbracelet/bubbletea"
 role = "program"
 category = "libraries"
 spec_revision = "0.4"
-note = "A fix for stale reports after quit or suspend, #1845, is still open."
+note = "A fix for stale reports after quit or suspend, [#1845](https://github.com/charmbracelet/bubbletea/pull/1845), is still open."
 
 [github]
 popular = true

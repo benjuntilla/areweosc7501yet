@@ -4,7 +4,7 @@ repo = "warpdotdev/warp"
 role = "terminal"
 category = "emulators"
 spec_revision = "0.4"
-note = "An outside contributor’s #16460 only adds specs."
+note = "An outside contributor’s [#16460](https://github.com/warpdotdev/warp/pull/16460) only adds specs."
 
 [github]
 popular = true

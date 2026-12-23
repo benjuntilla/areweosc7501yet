@@ -4,7 +4,7 @@ repo = "herdrdev/herdr"
 role = "terminal"
 category = "multiplexers"
 spec_revision = "0.4"
-note = "The TUI. The Herdr app has its own entry."
+note = "The TUI. The [Herdr app](/#herdr-app) has its own entry."
 
 [github]
 popular = true

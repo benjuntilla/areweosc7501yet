@@ -4,7 +4,7 @@ repo = "DeadWaveWave/opencove"
 role = "terminal"
 category = "multiplexers"
 spec_revision = "0.4"
-note = "Only reads reports from Antigravity CLI."
+note = "Only reads reports from [Antigravity CLI](/#antigravity-cli)."
 
 [[history]]
 date = 2026-12-16T19:41:39Z

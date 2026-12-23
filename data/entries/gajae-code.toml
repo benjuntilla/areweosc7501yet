@@ -5,7 +5,7 @@ role = "program"
 category = "coding-agents"
 aliases = ["gjc"]
 spec_revision = "0.4"
-note = "Only sends in the Herdr app."
+note = "Only sends in the [Herdr app](/#herdr-app)."
 
 [[history]]
 date = 2026-11-03T03:44:46Z
