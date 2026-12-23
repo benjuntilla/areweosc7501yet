@@ -119,8 +119,13 @@
 
 	/* Phones with enlarged text: the source goes below its date and state. */
 	@media (width < 20em) {
+		/* Hidden from view only, so screen readers keep the column headers. */
 		thead {
-			display: none;
+			position: absolute;
+			inline-size: var(--visually-hidden-size);
+			block-size: var(--visually-hidden-size);
+			overflow: hidden;
+			clip-path: inset(50%);
 		}
 
 		tbody tr {
