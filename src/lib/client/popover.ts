@@ -18,9 +18,9 @@ export const hoverIntent = (popover: HTMLElement) => {
 	return {
 		enter: (event: PointerEvent) => {
 			if (event.pointerType !== 'mouse') return;
-			const shown = document.querySelector(':popover-open');
-			if (shown && shown !== popover && isPinned(shown)) return;
-			later(shown ? 0 : openDelay, () => {
+			later(document.querySelector(':popover-open') ? 0 : openDelay, () => {
+				const shown = document.querySelector(':popover-open');
+				if (shown && shown !== popover && isPinned(shown)) return;
 				popover.showPopover();
 				if (shown && shown !== popover)
 					for (const fade of [...popover.getAnimations(), ...shown.getAnimations()]) fade.finish();
