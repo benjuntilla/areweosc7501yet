@@ -385,9 +385,8 @@
 	--pink-196: oklch(80.4% 0.097 0.8);
 	--popover-background: var(--color-surface);
 	--popover-body: var(--color-soft);
-	--popover-gap: var(--space-6);
+	--popover-gap: var(--space-10);
 	--popover-links: var(--color-muted);
-	--popover-links-gap: var(--space-8);
 	--popover-offset: var(--space-8);
 	--popover-padding-x: var(--space-14);
 	--popover-padding-y: var(--space-12);

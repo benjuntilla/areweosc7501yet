@@ -332,7 +332,7 @@
 		},
 		"gap": {
 			"$type": "dimension",
-			"$value": "{space.6}"
+			"$value": "{space.10}"
 		},
 		"radius": {
 			"$type": "dimension",
@@ -343,10 +343,6 @@
 			"$value": "{size.300}"
 		},
 		"offset": {
-			"$type": "dimension",
-			"$value": "{space.8}"
-		},
-		"links-gap": {
 			"$type": "dimension",
 			"$value": "{space.8}"
 		}

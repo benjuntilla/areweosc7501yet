@@ -79,7 +79,7 @@
 	<div
 		bind:this={popover}
 		id="popover-{chip.slug}"
-		class="popover"
+		class="popover type-small"
 		style:position-anchor="--chip-{chip.slug}"
 		popover="auto"
 		role="dialog"
@@ -90,7 +90,7 @@
 		{ontoggle}
 		{onfocusout}
 	>
-		<p class="status type-caption">
+		<p class="status">
 			{#if chip.source}
 				<a href={chip.source}>{chip.sentence}</a>
 			{:else}
@@ -98,9 +98,9 @@
 			{/if}
 		</p>
 		{#if chip.note}
-			<p class="note type-caption">Note: {chip.note}</p>
+			<p class="note">Note: {chip.note}</p>
 		{/if}
-		<div class="links type-caption">
+		<div class="links">
 			<a href={chip.url}>{new URL(chip.url).host === 'github.com' ? 'GitHub' : 'Website'}</a>
 		</div>
 	</div>
@@ -226,7 +226,6 @@
 	.links {
 		display: flex;
 		justify-content: space-between;
-		margin-block-start: var(--popover-links-gap);
 		color: var(--popover-links);
 	}
 
