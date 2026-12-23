@@ -2,8 +2,8 @@ import { highlight } from '#lib/server/highlight.ts';
 import { Effect } from 'effect';
 
 const snippet = String.raw`status() {
-  msg=$(printf %s "$2" | base64 | tr -d '\n')
-  printf '\033]7501;state=%s:msg=%s\033\\' "$1" "$msg"
+  printf '\033]7501;state=%s:msg=%s\033\\' "$1" \
+    "$(printf %s "$2" | base64 | tr -d '\n')"
 }
 
 status working 'Syncing photos'
