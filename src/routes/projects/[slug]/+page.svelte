@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { afterNavigate } from '$app/navigation';
+	import { page } from '$app/state';
 	import Chip from '#lib/components/Chip.svelte';
 	import Head from '#lib/components/Head.svelte';
 	import StateGlyph from '#lib/components/StateGlyph.svelte';
@@ -8,6 +10,12 @@
 
 	const project = $derived(data.project);
 	const question = $derived(`Does ${project.name} support OSC 7501?`);
+
+	// A link to /projects/kitty#ghostty opens Ghostty's popover.
+	afterNavigate(() => {
+		const id = `popover-${decodeURIComponent(page.url.hash.slice(1))}`;
+		document.querySelector<HTMLElement>(`#${CSS.escape(id)}`)?.showPopover();
+	});
 </script>
 
 <Head
