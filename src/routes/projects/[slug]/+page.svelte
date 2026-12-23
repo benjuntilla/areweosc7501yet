@@ -1,7 +1,6 @@
 <script lang="ts">
 	import Chip from '#lib/components/Chip.svelte';
 	import Head from '#lib/components/Head.svelte';
-	import Note from '#lib/components/Note.svelte';
 	import StateGlyph from '#lib/components/StateGlyph.svelte';
 	import type { PageProps } from './$types';
 
@@ -19,7 +18,7 @@
 <article class="page">
 	<div class="page-head">
 		<h1 class="type-h1">{question}</h1>
-		<p class="status">
+		<p>
 			<strong class="state-inline"><StateGlyph state={project.state} />{project.answer}</strong>
 			{#if project.source && project.detail}
 				<a href={project.source}>{project.detail}</a>
@@ -28,7 +27,7 @@
 			{/if}
 		</p>
 		{#if project.note}
-			<p><Note note={project.note} /></p>
+			<p>Note: {@html project.note}</p>
 		{/if}
 		<p>
 			OSC 7501, the Program Status Protocol, lets programs tell your terminal whether they’re
@@ -85,10 +84,6 @@
 </article>
 
 <style>
-	.status {
-		text-wrap: balance;
-	}
-
 	.state {
 		display: flex;
 		gap: var(--table-cell-gap);
