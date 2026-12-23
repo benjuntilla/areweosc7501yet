@@ -2,7 +2,6 @@
 	import { hoverIntent } from '#lib/client/popover.ts';
 	import type { Chip } from '#lib/domain/overview.ts';
 	import MiddleEllipsis from './MiddleEllipsis.svelte';
-	import Note from './Note.svelte';
 	import StateGlyph from './StateGlyph.svelte';
 
 	let { chip, highlight = false }: { chip: Chip; highlight?: boolean } = $props();
@@ -99,7 +98,7 @@
 			{/if}
 		</p>
 		{#if chip.note}
-			<p class="note"><Note note={chip.note} /></p>
+			<p class="note">Note: {@html chip.note}</p>
 		{/if}
 		<div class="links">
 			<a href={chip.url}>{chip.urlLabel}</a>
