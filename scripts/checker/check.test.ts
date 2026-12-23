@@ -213,7 +213,7 @@ describe('checkEntry', () => {
 			});
 			const r = yield* run({ ...e, note: 'Off by default.' }, kitty);
 			expect(r.notes).toEqual([
-				'x has a new state. Make sure [its note](https://areweosc7501yet.com/#x) is still true.'
+				'x has a new state. Make sure the note in data/entries/x.toml is still true.'
 			]);
 		})
 	);

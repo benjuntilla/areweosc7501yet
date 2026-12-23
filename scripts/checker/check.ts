@@ -6,7 +6,6 @@ import { featuredStars } from '../../src/lib/domain/derive.ts';
 import { githubRepoOf, sameRepo } from '../../src/lib/domain/formats.ts';
 import type { SlugEntry } from '../../src/lib/domain/load.ts';
 import type { Entry, HistoryBlock, State } from '../../src/lib/domain/schema.ts';
-import { siteUrl } from '../../src/lib/meta.ts';
 
 interface Change {
 	readonly slug: string;
@@ -186,7 +185,7 @@ export const checkEntry = (entry: SlugEntry, now: DateTime.Utc, lastRun: DateTim
 		}
 		if (entry.note !== undefined && changes.some((c) => c.from !== c.to)) {
 			notes.push(
-				`${entry.slug} has a new state. Make sure [its note](${siteUrl.origin}/#${entry.slug}) is still true.`
+				`${entry.slug} has a new state. Make sure the note in data/entries/${entry.slug}.toml is still true.`
 			);
 		}
 		const updated = { ...entry, github: { popular }, history };
