@@ -79,7 +79,7 @@
 	<div
 		bind:this={popover}
 		id="popover-{chip.slug}"
-		class="popover type-small"
+		class="popover"
 		style:position-anchor="--chip-{chip.slug}"
 		popover="auto"
 		role="dialog"
@@ -157,6 +157,8 @@
 		inline-size: min(var(--popover-width), 100vi - var(--layout-page-padding-x) * 2);
 		padding-block: var(--popover-padding-y);
 		padding-inline: var(--popover-padding-x);
+		font-size: var(--popover-text-size);
+		line-height: var(--popover-text-line-height);
 		color: var(--popover-body);
 		background: var(--popover-background);
 		border: 0;

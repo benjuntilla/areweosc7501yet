@@ -345,6 +345,14 @@
 		"offset": {
 			"$type": "dimension",
 			"$value": "{space.8}"
+		},
+		"text-size": {
+			"$type": "dimension",
+			"$value": "{font.size.13}"
+		},
+		"text-line-height": {
+			"$type": "dimension",
+			"$value": "{font.line-height.18}"
 		}
 	},
 	"error-card": {

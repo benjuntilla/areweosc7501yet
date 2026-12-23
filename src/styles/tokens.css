@@ -393,6 +393,8 @@
 	--popover-radius: var(--radius-12);
 	--popover-shadow: var(--effect-shadow-surface);
 	--popover-status: var(--color-ink);
+	--popover-text-line-height: var(--font-line-height-18);
+	--popover-text-size: var(--font-size-13);
 	--popover-width: var(--size-300);
 	--radius-2: var(--size-2);
 	--radius-4: var(--size-4);
