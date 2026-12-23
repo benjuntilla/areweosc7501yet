@@ -94,7 +94,7 @@ export const entryFields = {
 		Schema.String.pipe(
 			Schema.annotateEncoded({
 				description:
-					'A caveat that the popover shows, such as how to turn support on. Links are written in Markdown. For a web page, write [the docs](https://example.com). For another project on this site, write [kitty](/#kitty), using the name of its file without .toml.'
+					'A caveat that the popover shows, such as how to turn support on. It can have Markdown links with absolute or relative URLs, for example [the docs](https://example.com) or [kitty](/#kitty).'
 			})
 		)
 	),
