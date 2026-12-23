@@ -28,7 +28,6 @@ export interface Chip {
 	readonly urlLabel: string;
 	readonly state: State;
 	readonly sentence: string;
-	/** HTML, from the entry's Markdown. */
 	readonly note: string | undefined;
 	readonly source: string | undefined;
 }
