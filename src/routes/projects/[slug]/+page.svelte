@@ -38,8 +38,8 @@
 			<p>Note: {@html project.note}</p>
 		{/if}
 		<p>
-			OSC 7501, the Program Status Protocol, lets programs tell your terminal whether they’re
-			working, waiting on you, done, or failed.
+			<a href="/what-is-osc-7501">OSC 7501</a>, the Program Status Protocol, lets programs tell your
+			terminal whether they’re working, waiting on you, done, or failed.
 			{#if project.state === 'done' && project.direct}
 				{#if project.role === 'program'}
 					To see reports from {project.name}, you also need

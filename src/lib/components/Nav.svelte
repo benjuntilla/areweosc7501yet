@@ -17,6 +17,7 @@
 	const uid = $props.id();
 
 	const about = [
+		{ href: '/what-is-osc-7501', label: 'What is OSC 7501?' },
 		{ href: '/test', label: 'Test your terminal' },
 		{ href: '/methodology', label: 'Methodology' },
 		{ href: '/contribute', label: 'Contribute' }

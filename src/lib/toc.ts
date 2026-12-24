@@ -7,6 +7,13 @@ export interface TocEntry {
 	readonly state?: State;
 }
 
+export const whatIsSections = [
+	{ id: 'states', label: 'The five states' },
+	{ id: 'use-it', label: 'Use it' },
+	{ id: 'add-it', label: 'Add it to your program' },
+	{ id: 'other-sequences', label: 'Other sequences' }
+] as const satisfies ReadonlyArray<TocEntry>;
+
 export const contributeSections = [
 	{ id: 'report-a-change', label: 'Report a change' },
 	{ id: 'edit-the-data', label: 'Edit the data' },
@@ -29,6 +36,7 @@ export const methodologySections = [
 
 /** Each text page's sections, in page order. The nav unfolds them under the current page. */
 export const tocs: Readonly<Record<string, ReadonlyArray<TocEntry>>> = {
+	'/what-is-osc-7501': whatIsSections,
 	'/methodology': methodologySections,
 	'/contribute': contributeSections
 };
