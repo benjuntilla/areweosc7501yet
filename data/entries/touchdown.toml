@@ -1,0 +1,12 @@
+name = "Touchdown"
+url = "https://github.com/deepvariance/touchdown"
+repo = "deepvariance/touchdown"
+role = "program"
+category = "coding-agents"
+spec_revision = "0.4"
+
+[[history]]
+date = 2026-12-27
+state = "done"
+source = "https://github.com/deepvariance/touchdown/releases/tag/v0.6.0"
+version = "v0.6.0"
