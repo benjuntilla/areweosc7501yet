@@ -13,3 +13,8 @@ popular = true
 date = 2026-11-17
 state = "idle"
 source = "https://github.com/CodebuffAI/freebuff/issues/1676"
+
+[[history]]
+date = 2026-12-26T17:24:37Z
+state = "error"
+source = "https://github.com/CodebuffAI/freebuff/issues/1676"

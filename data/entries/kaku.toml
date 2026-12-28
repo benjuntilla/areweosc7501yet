@@ -5,6 +5,9 @@ role = "terminal"
 category = "emulators"
 spec_revision = "0.4"
 
+[github]
+popular = true
+
 [[history]]
 date = 2026-10-17T14:35:56Z
 state = "working"

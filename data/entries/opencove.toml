@@ -6,6 +6,9 @@ category = "multiplexers"
 spec_revision = "0.4"
 note = "Only reads reports from [Antigravity CLI](/#antigravity-cli)."
 
+[github]
+popular = true
+
 [[history]]
 date = 2026-12-16T19:41:39Z
 state = "working"

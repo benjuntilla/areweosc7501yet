@@ -6,6 +6,9 @@ category = "multiplexers"
 spec_revision = "0.4"
 note = "The desktop app. The [Herdr TUI](/#herdr) has its own entry."
 
+[github]
+popular = true
+
 [[history]]
 date = 2026-10-23T17:14:40Z
 state = "done"

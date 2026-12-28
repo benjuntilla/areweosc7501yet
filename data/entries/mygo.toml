@@ -6,6 +6,9 @@ category = "engines"
 spec_revision = "0.4"
 note = "In the terminal plugin. Set Options.OnProgramStatus to turn it on."
 
+[github]
+popular = true
+
 [[history]]
 date = 2026-12-09T17:44:21Z
 state = "idle"

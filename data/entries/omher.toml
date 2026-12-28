@@ -8,6 +8,9 @@ aliases = ["Oh My Hermes desktop"]
 spec_revision = "0.4"
 note = "The desktop app from [oh-my-hermes](/#oh-my-hermes), which has its own entry."
 
+[github]
+popular = true
+
 [[history]]
 date = 2026-12-03T08:31:59Z
 state = "working"

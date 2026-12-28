@@ -6,6 +6,9 @@ category = "coding-agents"
 aliases = ["Octo"]
 spec_revision = "0.4"
 
+[github]
+popular = true
+
 [[history]]
 date = 2026-12-18T22:38:12Z
 state = "working"
