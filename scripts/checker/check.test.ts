@@ -218,10 +218,13 @@ describe('checkEntry', () => {
 		})
 	);
 
-	it.effect('marks a request closed as not planned as error, dated from the close', () =>
+	it.effect('leaves a request closed as not planned for a person', () =>
 		Effect.gen(function* () {
 			const r = yield* idleTmuxClosedAs('not_planned');
-			expect(tail(r.entry)).toMatchObject({ state: 'error', date: '2026-10-13T07:50:10.000Z' });
+			expect(r.entry.history).toHaveLength(1);
+			expect(r.notes).toEqual([
+				'https://github.com/tmux/tmux/issues/5713 was closed as not planned'
+			]);
 		})
 	);
 
