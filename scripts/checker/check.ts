@@ -116,11 +116,10 @@ const fromIssue = (current: HistoryBlock, n: number, url: string, ctx: Context) 
 			return to({ date: yield* reopenedAt(n, ctx), state: 'idle', source: url });
 		}
 		if (current.state === 'idle' && issue.state === 'closed') {
-			if (issue.state_reason !== 'not_planned') {
-				return { note: `${url} was closed as ${issue.state_reason ?? 'closed'}` };
-			}
-			const date = DateTime.makeUnsafe(issue.closed_at ?? ctx.now);
-			return to({ date, state: 'error', source: url });
+			// Stale bots close requests as not planned too, often from a normal user account, so a person
+			// decides whether a maintainer declined it.
+			const reason = issue.state_reason?.replace('_', ' ') ?? 'closed';
+			return { note: `${url} was closed as ${reason}` };
 		}
 		return none;
 	});
