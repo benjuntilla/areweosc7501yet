@@ -10,6 +10,6 @@ note = "No lifecycle reporting. State in third-party tools is inferred from its 
 popular = true
 
 [[history]]
-date = 2026-11-17
-state = "idle"
-source = "https://github.com/CodebuffAI/freebuff/issues/1676"
+date = 2026-11-14T11:53:08Z
+state = "working"
+source = "https://github.com/CodebuffAI/freebuff/pull/1663"

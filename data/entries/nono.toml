@@ -6,6 +6,9 @@ category = "clis"
 spec_revision = "0.4"
 note = "The PR covers approval prompts only."
 
+[github]
+popular = true
+
 [[history]]
 date = 2026-12-12T20:50:38Z
 state = "idle"

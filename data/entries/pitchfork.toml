@@ -6,6 +6,9 @@ category = "multiplexers"
 spec_revision = "0.4"
 note = "Ignores reports that have an id."
 
+[github]
+popular = false
+
 [[history]]
 date = 2026-11-10T18:52:28Z
 state = "working"

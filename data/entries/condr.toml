@@ -7,6 +7,9 @@ category = "multiplexers"
 spec_revision = "0.4"
 note = "Only shows states for coding agents it recognizes. Other programs just get a progress bar, if they report a percentage."
 
+[github]
+popular = false
+
 [[history]]
 date = 2026-10-19T09:31:37Z
 state = "working"

@@ -7,6 +7,9 @@ aliases = ["dotnet CLI"]
 spec_revision = "0.4"
 note = "Covers dotnet test with Microsoft.Testing.Platform only. [MSBuild](/#msbuild) has its own entry."
 
+[github]
+popular = true
+
 [[history]]
 date = 2026-12-10T12:26:02Z
 state = "working"

@@ -6,6 +6,9 @@ category = "clis"
 spec_revision = "0.4"
 note = "The PR covers image pull and push only."
 
+[github]
+popular = true
+
 [[history]]
 date = 2026-11-14T01:16:06Z
 state = "idle"
